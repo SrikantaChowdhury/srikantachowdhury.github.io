@@ -38,27 +38,27 @@ note='<small>* Equal contribution.</small>'
 download=link('Chowdhury-CV.pdf','Download CV ↓')
 themes=s['themes']
 index=''.join(f'<a href="research.html#theme-{i}"><span>0{i}</span>{e(t["title"])}<span>↗</span></a>' for i,t in enumerate(themes,1))
-summary=bio[0].split('. ',1)[1].replace('He studies','Srikanta Chowdhury studies')
-identity=e(s['title']) if s['lab'] else e(s['name'])+' <span>PhD</span>'
+summary=s['summary']
+identity=e(s['title']) if s['lab'] else e(s['name'])+', <span>PhD</span>'
 home=f"""<div class="hero"><div class="wrap split"><div>
 <div class="label">Columbia University Irving Medical Center</div>
 <h1>{identity}</h1>
-<div class="position">{e(s['role'].split(', Columbia')[0]).replace(', Department','<br>Department')}</div>
-<div class="links">{download}{email}</div><div class="profiles">{profiles}</div></div>
-<section><h2>Research</h2><p>{e(summary)}</p><div class="index">{index}</div></section>
+<div class="position">{e(s['role'].split(', Columbia')[0]).replace(', Department','<br>Department')}</div></div>
+<div class="actions"><div class="links">{download}{email}</div><div class="profiles">{profiles}</div></div>
 </div></div>
-<div class="wrap"><section class="section"><div class="bar"><h2>Selected publications</h2>{link('publications.html','All publications →')}</div>
+<div class="wrap"><section class="focus"><div><h2>Research</h2><p>{e(summary)}</p></div><div class="index">{index}</div></section>
+<section class="section"><div class="bar"><h2>Selected publications</h2>{link('publications.html','All publications →')}</div>
 <div class="features">{''.join(paper(x,True) for x in pubs if x['selected'])}</div>{note}</section>"""
 if not s['lab']:
+    home+='<section class="block"><div>'+heading('News')+link('news.html','All news →')+'</div><div>'+rows(read('news')[:2])+'</div></section>'
     home+='<section class="block"><div>'+heading('Biography')+'</div><div>'+para('He received'+bio[1].replace(' His research is supported','</p><p>His research is supported')).replace('&lt;/p&gt;&lt;p&gt;','</p><p>')+'</div></section>'
-home+='<section class="block"><div>'+heading('News')+link('news.html','All news →')+'</div><div>'+rows(read('news')[:2])+'</div></section></div>'
+home+='</div>'
 def block(title,body,anchor=''):
     return f'<section class="block" id="{anchor or title.lower().replace(" ","-")}">{heading(title)}<div>{body}</div></section>'
 research=block('Overview',para(s['overview']))
 for i,t in enumerate(themes,1):
-    refs=['','10.1016/j.cell.2025.01.018','','10.7554/eLife.44928','']
-    ref=link('https://doi.org/'+refs[i],('Cell, 2025 ↗' if i==1 else 'eLife, 2019 ↗')) if refs[i] else ''
-    research+=block(t['title'],para(t['body'])+ref,'theme-'+str(i))
+    refs=''.join(link('https://doi.org/'+doi,label+' ↗') for label,doi in t.get('papers',[]))
+    research+=block(t['title'],para(t['body'])+('<div class="refs">'+refs+'</div>' if refs else ''),'theme-'+str(i))
 years=list(dict.fromkeys(x['year'] for x in pubs))
 papers='<div class="years">'+''.join(link('#year-'+str(y),str(y)) for y in years)+'</div>'+note
 papers+=''.join(block(str(y),''.join(map(paper,g)),'year-'+str(y)) for y,g in itertools.groupby(pubs,lambda x:x['year']))
@@ -80,7 +80,7 @@ for name,body in pages.items():
     Path(filename(name)).write_text(f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{e(s['name'])}, PhD | {name} · {title}</title><meta name="description" content="{e(summary)}">
-<link rel="stylesheet" href="style.css?v=3"></head><body>
+<link rel="stylesheet" href="style.css?v=5"></head><body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="wrap"><a class="brand" href="index.html"><span aria-hidden="true">SC</span>{title}</a><nav>{nav}</nav></header>
 <main id="main">{body}</main>
