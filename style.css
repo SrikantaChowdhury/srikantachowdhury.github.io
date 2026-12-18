@@ -41,9 +41,8 @@ footer small{font-weight:400}
 .hero .links a[download]{color:var(--ink);background:var(--sky)}
 .focus{grid-template-columns:1fr 1.03fr;gap:6%;padding:42px 0;border-bottom:1px solid var(--line)}
 .focus p{margin:15px 0 0}
-.index a{display:grid;grid-template-columns:24px 1fr 23px;gap:10px;align-items:center;border-top:1px solid var(--line);color:var(--ink);padding:16px 0;font-size:17px;font-weight:570;line-height:1.45;text-wrap:pretty}
+.index a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;border-top:1px solid var(--line);color:var(--ink);padding:16px 0;font-size:17px;font-weight:570;line-height:1.45;text-wrap:pretty}
 .index a:last-child{border-bottom:1px solid var(--line)}
-.index .number{font-size:13px;letter-spacing:.05em;color:var(--blue);font-variant-numeric:tabular-nums}
 .index .out{text-align:right;font-size:18px}
 .section{padding:40px 0}
 .features{grid-template-columns:repeat(3,minmax(0,1fr));gap:3.5%;margin:29px 0 18px}
@@ -127,5 +126,4 @@ address{font-style:normal;margin:24px 0;line-height:1.7}
  .hero .links,.hero .profiles{font-size:14px}.hero .links a[download]{padding:8px 12px}
  .hero .label{font-size:10.5px}.hero h1{font-size:7.4vw}
  .map-links{font-size:15px;column-gap:16px}
- .index a{grid-template-columns:20px 1fr 20px}
 }

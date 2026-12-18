@@ -40,8 +40,13 @@
       "title": "Brainstem control of cardiometabolic output",
       "studies": [
         {
-          "heading": "",
-          "body": "I investigate how the brainstem regulates heart rate, cardiac rhythm, and blood glucose through the autonomic nervous system. I am interested in when the brain adjusts circulation and glucose availability together and when it regulates them independently.",
+          "heading": "Coordinating circulation and glucose availability",
+          "body": "When an animal detects a threat, its brain can increase heart rate and signal the liver to release glucose into the bloodstream. Together, these responses help deliver fuel to working muscles. At rest, the liver continues to supply glucose between meals even as the demands on the heart fall.\n\nI study how the brainstem coordinates these responses through the autonomic nervous system. I investigate whether the same neurons regulate heart rate and glucose availability, and under what conditions the brain can adjust one independently of the other.",
+          "papers": []
+        },
+        {
+          "heading": "Stress and cardiac rhythm",
+          "body": "Emotional stress can speed up the heart while preserving its regular rhythm. In people with certain inherited heart conditions, even a brief episode of stress can trigger a dangerous arrhythmia despite a normal rhythm at rest.\n\nI study how the brain’s response to a perceived threat can disrupt the electrical activity of a susceptible heart. I focus on the neural signals that precede the first abnormal beat. My goal is to determine whether the signals that trigger an arrhythmia can be separated from those that help the body respond to danger.",
           "papers": []
         }
       ]

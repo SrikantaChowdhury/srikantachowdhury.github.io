@@ -77,7 +77,7 @@ bio=s['bio'].split(' He received',1)
 note='<small>* Equal contribution.</small>'
 download=link('Chowdhury-CV.pdf','Download CV',download=True)
 themes=s['themes']
-index=''.join(link(f'research.html#theme-{i}',f'<span class="number" aria-hidden="true">0{i}</span><span>{e(t["title"])}</span>',new_tab=True,markup=True) for i,t in enumerate(themes,1))
+index=''.join(link(f'research.html#theme-{i}',t['title'],new_tab=True) for i,t in enumerate(themes,1))
 summary=''.join(para(part) for part in s['summary'].split('\n\n'))
 home_name=s.get('home_name',s['name'])
 identity=e(s['title']) if s['lab'] else e(home_name)+', <span>PhD</span>'
@@ -94,11 +94,8 @@ if not s['lab']:
     home+='<section class="block"><div>'+heading('News')+link('news.html','All news →')+'</div><div>'+news_rows(news[:3],preview=True)+'</div></section>'
     home+='<section class="block"><div>'+heading('Biography')+'</div><div>'+para('He received'+bio[1].replace(' His research is supported','</p><p>His research is supported')).replace('&lt;/p&gt;&lt;p&gt;','</p><p>')+'</div></section>'
 home+='</div>'
-def block(title,body,anchor='',*,number=None):
-    label=heading(title)
-    if number is not None:
-        label=f'<div><div class="label" aria-hidden="true">{number:02d}</div>{label}</div>'
-    return f'<section class="block" id="{anchor or title.lower().replace(" ","-")}">{label}<div>{body}</div></section>'
+def block(title,body,anchor=''):
+    return f'<section class="block" id="{anchor or title.lower().replace(" ","-")}">{heading(title)}<div>{body}</div></section>'
 def paragraphs(body):
     return ''.join(para(part) for part in body.split('\n\n'))
 def study(entry):
@@ -111,7 +108,7 @@ def study(entry):
     return '<article>'+title+paragraphs(entry['body'])+refs+'</article>'
 research=block('Overview',paragraphs(s['overview']))
 for i,t in enumerate(themes,1):
-    research+=block(t['title'],''.join(map(study,t['studies'])),'theme-'+str(i),number=i)
+    research+=block(t['title'],''.join(map(study,t['studies'])),'theme-'+str(i))
 years=list(dict.fromkeys(x['year'] for x in pubs))
 papers='<div class="years">'+''.join(link('#year-'+str(y),str(y)) for y in years)+'</div>'+note
 papers+=''.join(block(str(y),''.join(map(paper,g)),'year-'+str(y)) for y,g in itertools.groupby(pubs,lambda x:x['year']))
@@ -156,7 +153,7 @@ for name,body in pages.items():
     Path(filename(name)).write_text(f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{display_name}, PhD | {name} · {title}</title><meta name="description" content="{description}">
-<link rel="stylesheet" href="style.css?v=8"></head><body>
+<link rel="stylesheet" href="style.css?v=9"></head><body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="wrap"><a class="brand" href="index.html"><span aria-hidden="true">SC</span>{title}</a><nav>{nav}</nav></header>
 <main id="main">{body}</main>
