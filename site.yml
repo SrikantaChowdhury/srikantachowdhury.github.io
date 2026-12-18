@@ -9,11 +9,11 @@
   "pubmed": "",
   "lab": false,
   "bio": "Srikanta Chowdhury is an Associate Research Scientist in the Department of Medicine at Columbia University Irving Medical Center. He studies how brainstem and autonomic circuits detect signals from the body and translate these signals into physiological responses. His work focuses on meal termination, glucose homeostasis, and cardiovascular regulation. He received his PhD in Neuroscience from Nagoya University, Japan, under Akihiro Yamanaka. There, he developed genetic tools for cell-type-specific circuit manipulation and identified midbrain neurons that regulate sleep. He joined Columbia in 2020 as a postdoctoral research fellow in the lab of Alexander Nectow. He became an Associate Research Scientist in 2024. His research is supported by an American Diabetes Association Postdoctoral Fellowship and a New York Nutrition Obesity Research Center (NYNORC) Pilot and Feasibility Award. Before his doctoral training, he served on the faculty of the Department of Biochemistry and Molecular Biology at the University of Chittagong, Bangladesh.",
-  "overview": "The brain continuously monitors the internal state of the body. Signals from the gut, the blood, and the cardiovascular system reach the brainstem, which uses this information to adjust feeding, metabolism, and heart function. I investigate the neural circuits that carry out this process. My work examines how molecularly defined brainstem neurons detect peripheral signals, such as gut hormones, glucose, and osmolarity, and how these neurons regulate whole-body physiology. Using cell-type-specific genetic tools, fiber photometry, in vivo electrophysiology, and physiological measurements in mice, I connect the activity of identified neurons to their effects on peripheral organs.",
+  "overview": "The brain continuously receives information about the physiological state of the body. I investigate how neural circuits integrate this information to determine when an animal initiates or terminates a behavior and how the brain coordinates the physiological responses of peripheral organs.",
   "themes": [
     {
       "title": "Brainstem control of ingestive behavior",
-      "body": "I study how the brainstem controls when a meal begins and ends. We found that CCK-expressing neurons in the brainstem respond to a hormonal signal from the gut and drive meal termination. I also study how motivational state affects the probability of starting a meal.",
+      "body": "Hunger develops gradually, yet the decision to begin eating occurs at a discrete moment. I investigate how motivational state influences the probability of meal initiation.\n\nI also study how the brain determines when to stop eating. We identified a population of cholecystokinin-expressing neurons in the dorsal raphe nucleus that integrates sensory information about food with circulating metabolic signals. These neurons track ingestion from bite to bite and regulate meal size through a delayed signal that promotes meal termination.",
       "papers": [
         [
           "Cell, 2025",
@@ -23,24 +23,24 @@
     },
     {
       "title": "Autonomic regulation of cardiovascular function",
-      "body": "I study how the brain integrates signals from the body to regulate cardiovascular function. I am extending this work to examine how autonomic circuits regulate glucose homeostasis.",
+      "body": "The heart generates its own rhythm. The brain continuously adjusts cardiac activity to accommodate changes in physiological and behavioral state. I investigate how the central nervous system coordinates cardiovascular responses through the autonomic nervous system.",
       "papers": []
     },
     {
-      "title": "Neural circuits of sleep and memory",
-      "body": "I studied how GABA neurons in the ventral tegmental area regulate non-rapid eye movement sleep. With colleagues, I examined how neurons active during REM sleep contribute to forgetting hippocampus-dependent memories. I also developed Orexin-Flp knock-in mice to distinguish the effects of orexin from other functions of orexin neurons.",
+      "title": "Neural mechanisms of sleep, wakefulness, and memory",
+      "body": "During my doctoral training, I investigated how distinct neuronal populations regulate transitions between sleep and wakefulness. We identified GABAergic neurons in the ventral tegmental area that promote non-REM sleep through direct inhibition of wake-promoting orexin neurons.\n\nI developed a genetic mouse model to distinguish the physiological functions of orexin from those of other neurotransmitters released by orexin neurons. In complementary work, we identified a role for REM sleep-active hypothalamic neurons in the active forgetting of hippocampus-dependent memories.",
       "papers": [
         [
           "Sleep regulation · eLife, 2019",
           "10.7554/eLife.44928"
         ],
         [
-          "Memory · Science, 2019",
-          "10.1126/science.aax9238"
-        ],
-        [
           "Orexin-Flp mice · eLife, 2019",
           "10.7554/eLife.44927"
+        ],
+        [
+          "Memory · Science, 2019",
+          "10.1126/science.aax9238"
         ]
       ]
     }

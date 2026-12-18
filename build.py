@@ -58,7 +58,8 @@ def block(title,body,anchor=''):
 research=block('Overview',para(s['overview']))
 for i,t in enumerate(themes,1):
     refs=''.join(link('https://doi.org/'+doi,label+' ↗') for label,doi in t.get('papers',[]))
-    research+=block(t['title'],para(t['body'])+('<div class="refs">'+refs+'</div>' if refs else ''),'theme-'+str(i))
+    paragraphs=''.join(para(part) for part in t['body'].split('\n\n'))
+    research+=block(t['title'],paragraphs+('<div class="refs">'+refs+'</div>' if refs else ''),'theme-'+str(i))
 years=list(dict.fromkeys(x['year'] for x in pubs))
 papers='<div class="years">'+''.join(link('#year-'+str(y),str(y)) for y in years)+'</div>'+note
 papers+=''.join(block(str(y),''.join(map(paper,g)),'year-'+str(y)) for y,g in itertools.groupby(pubs,lambda x:x['year']))
