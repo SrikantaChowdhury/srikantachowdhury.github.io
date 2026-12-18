@@ -3,6 +3,7 @@ import json, itertools
 from pathlib import Path
 from urllib.parse import quote_plus
 from html import escape as e
+from datetime import datetime
 def read(name):
     return json.loads(Path(name+'.yml').read_text())
 s=read('site')
@@ -44,6 +45,22 @@ def rows(items):
         date,body=item.split(': ',1)
         out+='<article class="row"><b>'+e(date)+'</b><span>'+e(body).replace('*Cell*','<i>Cell</i>')+'</span></article>'
     return out
+def news_rows(items):
+    out=[]
+    for item in items:
+        date=item['date']
+        iso=next(datetime.strptime(date,fmt).strftime(code) for fmt,code in
+                 [('%Y','%Y'),('%b %Y','%Y-%m'),('%b %d, %Y','%Y-%m-%d')]
+                 if fmt.count(' ')==date.count(' '))
+        body=e(item['text'])
+        if item.get('url'):
+            label=item['label']
+            if label not in item['text']:
+                raise ValueError(f'Missing news link label: {label}')
+            body=body.replace(e(label),link(item['url'],label),1)
+        out.append(f'<article class="row"><b><time datetime="{iso}">{e(date)}</time></b><span>{body}</span></article>')
+    return ''.join(out)
+news=read('news')
 email=link('mailto:'+s['email'] if s['email'] else '',s['email'])
 profiles=''.join(link(s[k],t) for k,t in [('scholar','Google Scholar'),('orcid','ORCID'),('pubmed','PubMed')] if s[k])
 bio=s['bio'].split(' He received',1)
@@ -63,12 +80,12 @@ home=f"""<div class="hero"><div class="wrap split"><div>
 <section class="section"><div class="bar"><h2>Selected publications</h2>{link('publications.html','All publications →')}</div>
 <div class="features">{''.join(paper(x,True) for x in pubs if x['selected'])}</div>{note}</section>"""
 if not s['lab']:
-    home+='<section class="block"><div>'+heading('News')+link('news.html','All news →')+'</div><div>'+rows(read('news')[:2])+'</div></section>'
+    home+='<section class="block"><div>'+heading('News')+link('news.html','All news →')+'</div><div>'+news_rows(news[:3])+'</div></section>'
     home+='<section class="block"><div>'+heading('Biography')+'</div><div>'+para('He received'+bio[1].replace(' His research is supported','</p><p>His research is supported')).replace('&lt;/p&gt;&lt;p&gt;','</p><p>')+'</div></section>'
 home+='</div>'
 def block(title,body,anchor=''):
     return f'<section class="block" id="{anchor or title.lower().replace(" ","-")}">{heading(title)}<div>{body}</div></section>'
-research=block('Overview',para(s['overview']))
+research=block('Overview',''.join(para(part) for part in s['overview'].split('\n\n')))
 for i,t in enumerate(themes,1):
     refs=''.join(link('https://doi.org/'+doi,label) for label,doi in t.get('papers',[]))
     paragraphs=''.join(para(part) for part in t['body'].split('\n\n'))
@@ -76,7 +93,7 @@ for i,t in enumerate(themes,1):
 years=list(dict.fromkeys(x['year'] for x in pubs))
 papers='<div class="years">'+''.join(link('#year-'+str(y),str(y)) for y in years)+'</div>'+note
 papers+=''.join(block(str(y),''.join(map(paper,g)),'year-'+str(y)) for y,g in itertools.groupby(pubs,lambda x:x['year']))
-cv=block('Appointments',rows(s['career'][:5]))+block('Education',rows(s['career'][5:]))+block('Funding and awards',''.join('<article>'+e(a)+'</article>' for a in read('awards')))+block('Mentoring and teaching',''.join(map(para,s['mentoring'])))
+cv=block('Appointments',rows(s['appointments']))+block('Education',rows(s['education']))+block('Funding and awards',''.join('<article>'+e(a)+'</article>' for a in read('awards')))+block('Mentoring and teaching',''.join(map(para,s['mentoring'])))
 department, institution, street, city=s['address'].split(', ',3)
 maps='https://www.google.com/maps/search/?api=1&query='+quote_plus(street+', '+city)
 map_image=f'<img src="campus.svg" width="600" height="400" alt="{e(s["map_alt"])}">'
@@ -89,7 +106,7 @@ contact=f"""<div class="contact">
   </div>
   <div class="locator">{link(maps,map_image,new_tab=True,markup=True)}</div>
 </div>"""
-pages={'Home':home,'Research':research,'Publications':papers,'CV':cv,'News':rows(read('news')),'Contact':contact}
+pages={'Home':home,'Research':research,'Publications':papers,'CV':cv,'News':news_rows(news),'Contact':contact}
 for name in ['people','join']:
     if not s['lab']:
         Path(name+'.html').unlink(missing_ok=True)
