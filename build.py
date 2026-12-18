@@ -94,8 +94,11 @@ if not s['lab']:
     home+='<section class="block"><div>'+heading('News')+link('news.html','All news →')+'</div><div>'+news_rows(news[:3],preview=True)+'</div></section>'
     home+='<section class="block"><div>'+heading('Biography')+'</div><div>'+para('He received'+bio[1].replace(' His research is supported','</p><p>His research is supported')).replace('&lt;/p&gt;&lt;p&gt;','</p><p>')+'</div></section>'
 home+='</div>'
-def block(title,body,anchor=''):
-    return f'<section class="block" id="{anchor or title.lower().replace(" ","-")}">{heading(title)}<div>{body}</div></section>'
+def block(title,body,anchor='',*,number=None):
+    label=heading(title)
+    if number is not None:
+        label=f'<div><div class="label" aria-hidden="true">{number:02d}</div>{label}</div>'
+    return f'<section class="block" id="{anchor or title.lower().replace(" ","-")}">{label}<div>{body}</div></section>'
 def paragraphs(body):
     return ''.join(para(part) for part in body.split('\n\n'))
 def study(entry):
@@ -108,7 +111,7 @@ def study(entry):
     return '<article>'+title+paragraphs(entry['body'])+refs+'</article>'
 research=block('Overview',paragraphs(s['overview']))
 for i,t in enumerate(themes,1):
-    research+=block(t['title'],''.join(map(study,t['studies'])),'theme-'+str(i))
+    research+=block(t['title'],''.join(map(study,t['studies'])),'theme-'+str(i),number=i)
 years=list(dict.fromkeys(x['year'] for x in pubs))
 papers='<div class="years">'+''.join(link('#year-'+str(y),str(y)) for y in years)+'</div>'+note
 papers+=''.join(block(str(y),''.join(map(paper,g)),'year-'+str(y)) for y,g in itertools.groupby(pubs,lambda x:x['year']))
