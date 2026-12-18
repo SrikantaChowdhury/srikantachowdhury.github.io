@@ -8,3 +8,9 @@ Edit the .yml files in a local checkout. These use JSON syntax, a subset of YAML
 - CV uses career and mentoring in site.yml. Replace Chowdhury-CV.pdf with a public-safe PDF using the same filename. Check all pages and metadata first.
 - For a lab, change title and set lab to true in site.yml. Fill join and add member descriptions as strings in people.yml. Rebuild and commit the new pages. The bio moves to People under Principal investigator. With lab false, neither page is built.
 - For a custom domain, configure DNS and the Pages domain and add CNAME at the root. Links are relative.
+
+## Contact and link behavior
+
+Contact uses the department, institution, street and city from site.yml. Only the street and city go into the Google Maps URL. The locally hosted campus.svg is a schematic based on [Columbia’s campus map](https://publicsafety.columbia.edu/sites/publicsafety.columbia.edu/files/content/cuimccampusmap.pdf). Update the diagram and map_alt if the location changes. The interactive university map uses campus_map.
+
+The link helper gives web links and the three research shortcuts a visible ↗ and a screen reader announcement. These links open in a new tab. Use → for ordinary same-tab navigation and ↓ for downloads.

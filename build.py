@@ -1,13 +1,26 @@
 """Build the static site with Python 3. Data uses the JSON subset of YAML."""
 import json, itertools
 from pathlib import Path
+from urllib.parse import quote_plus
 from html import escape as e
 def read(name):
     return json.loads(Path(name+'.yml').read_text())
 s=read('site')
 pubs=sorted(read('publications'),key=lambda x:-x['year'])
-def link(url,label):
-    return f'<a href="{e(url)}">{e(label)}</a>' if url else '[['+label+']]'
+def link(url, label, *, new_tab=None, download=False, markup=False):
+    if not url:
+        return ''
+    if new_tab is None:
+        new_tab=url.startswith(('https://', 'http://'))
+    content=label if markup else e(label)
+    attrs=''
+    if new_tab:
+        attrs=' target="_blank" rel="noopener noreferrer"'
+        content+='<span class="out" aria-hidden="true">&nbsp;↗</span><span class="sr"> (opens in a new tab)</span>'
+    elif download:
+        attrs=' download'
+        content+='<span aria-hidden="true"> ↓</span>'
+    return f'<a href="{e(url)}"{attrs}>{content}</a>'
 def heading(t):
     return '<h2>'+e(t)+'</h2>'
 def para(t):
@@ -31,13 +44,13 @@ def rows(items):
         date,body=item.split(': ',1)
         out+='<article class="row"><b>'+e(date)+'</b><span>'+e(body).replace('*Cell*','<i>Cell</i>')+'</span></article>'
     return out
-email=link('mailto:'+s['email'] if s['email'] else '',s['email'] or 'Work email')
-profiles=''.join(link(s[k],t+' ↗') for k,t in [('scholar','Google Scholar'),('orcid','ORCID'),('pubmed','PubMed')] if s[k])
+email=link('mailto:'+s['email'] if s['email'] else '',s['email'])
+profiles=''.join(link(s[k],t) for k,t in [('scholar','Google Scholar'),('orcid','ORCID'),('pubmed','PubMed')] if s[k])
 bio=s['bio'].split(' He received',1)
 note='<small>* Equal contribution.</small>'
-download=link('Chowdhury-CV.pdf','Download CV ↓')
+download=link('Chowdhury-CV.pdf','Download CV',download=True)
 themes=s['themes']
-index=''.join(f'<a href="research.html#theme-{i}"><span>0{i}</span>{e(t["title"])}<span>↗</span></a>' for i,t in enumerate(themes,1))
+index=''.join(link(f'research.html#theme-{i}',f'<span class="number" aria-hidden="true">0{i}</span><span>{e(t["title"])}</span>',new_tab=True,markup=True) for i,t in enumerate(themes,1))
 summary=s['summary']
 identity=e(s['title']) if s['lab'] else e(s['name'])+', <span>PhD</span>'
 home=f"""<div class="hero"><div class="wrap split"><div>
@@ -57,14 +70,26 @@ def block(title,body,anchor=''):
     return f'<section class="block" id="{anchor or title.lower().replace(" ","-")}">{heading(title)}<div>{body}</div></section>'
 research=block('Overview',para(s['overview']))
 for i,t in enumerate(themes,1):
-    refs=''.join(link('https://doi.org/'+doi,label+' ↗') for label,doi in t.get('papers',[]))
+    refs=''.join(link('https://doi.org/'+doi,label) for label,doi in t.get('papers',[]))
     paragraphs=''.join(para(part) for part in t['body'].split('\n\n'))
     research+=block(t['title'],paragraphs+('<div class="refs">'+refs+'</div>' if refs else ''),'theme-'+str(i))
 years=list(dict.fromkeys(x['year'] for x in pubs))
 papers='<div class="years">'+''.join(link('#year-'+str(y),str(y)) for y in years)+'</div>'+note
 papers+=''.join(block(str(y),''.join(map(paper,g)),'year-'+str(y)) for y,g in itertools.groupby(pubs,lambda x:x['year']))
-cv='<div class="links">'+download+'</div>'+block('Appointments',rows(s['career'][:5]))+block('Education',rows(s['career'][5:]))+block('Funding and awards',''.join('<article>'+e(a)+'</article>' for a in read('awards')))+block('Mentoring and teaching',''.join(map(para,s['mentoring'])))
-pages={'Home':home,'Research':research,'Publications':papers,'CV':cv,'News':rows(read('news')),'Contact':block('Work email',email)+block('Department address','<address>'+e(s['address']).replace(', ','<br>',3)+'</address>')}
+cv=block('Appointments',rows(s['career'][:5]))+block('Education',rows(s['career'][5:]))+block('Funding and awards',''.join('<article>'+e(a)+'</article>' for a in read('awards')))+block('Mentoring and teaching',''.join(map(para,s['mentoring'])))
+department, institution, street, city=s['address'].split(', ',3)
+maps='https://www.google.com/maps/search/?api=1&query='+quote_plus(street+', '+city)
+map_image=f'<img src="campus.svg" width="600" height="400" alt="{e(s["map_alt"])}">'
+contact=f"""<div class="contact">
+  <div class="contact-info">
+    <h1>Contact</h1>
+    {email}
+    <address><strong>{e(department)}</strong><br>{e(institution)}<br>{e(street)}<br>{e(city)}</address>
+    <div class="map-links">{link(maps,'Google Maps')}{link(s['campus_map'],'CUIMC campus map')}</div>
+  </div>
+  <div class="locator">{link(maps,map_image,new_tab=True,markup=True)}</div>
+</div>"""
+pages={'Home':home,'Research':research,'Publications':papers,'CV':cv,'News':rows(read('news')),'Contact':contact}
 for name in ['people','join']:
     if not s['lab']:
         Path(name+'.html').unlink(missing_ok=True)
@@ -77,11 +102,16 @@ for name,body in pages.items():
     nav=''.join(f'<a href="{filename(k)}" '+('aria-current="page"' if k==name else '')+'>'+k+'</a>' for k in pages)
     title=e(s['title'])
     if name!='Home':
-        body='<div class="wrap inside"><h1>'+('Curriculum vitae' if name=='CV' else name)+'</h1>'+body+'</div>'
+        head=f'<h1>{e(name)}</h1>'
+        if name=='CV':
+            head=f'<div class="page-title"><h1>Curriculum vitae</h1><div class="links">{download}</div></div>'
+        if name=='Contact':
+            head=''
+        body=f'<div class="wrap inside {name.lower()}-page">{head}{body}</div>'
     Path(filename(name)).write_text(f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{e(s['name'])}, PhD | {name} · {title}</title><meta name="description" content="{e(summary)}">
-<link rel="stylesheet" href="style.css?v=5"></head><body>
+<link rel="stylesheet" href="style.css?v=7"></head><body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="wrap"><a class="brand" href="index.html"><span aria-hidden="true">SC</span>{title}</a><nav>{nav}</nav></header>
 <main id="main">{body}</main>

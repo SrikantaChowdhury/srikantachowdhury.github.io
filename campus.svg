@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" role="img" aria-labelledby="title desc">
+  <title id="title">630 West 168th Street, New York</title>
+  <desc id="desc">Campus locator, not to scale. The address is on the south side of West 168th Street, between Fort Washington Avenue and Broadway, west of the 168th Street subway station.</desc>
+  <style>
+    text{font-family:system-ui,sans-serif;fill:#3c556c;font-size:15px;font-weight:550;text-anchor:middle}
+    .street{letter-spacing:.04em}
+    .name{font-size:16px;fill:#143f68;font-weight:650}
+    .train{fill:white;font-size:18px;font-weight:700}
+    @media(max-width:470px){text{font-size:18px}.name{font-size:19px}.minor{display:none}}
+  </style>
+  <rect width="600" height="400" fill="#edf1f4"/>
+  <!-- Simplified surrounding blocks and campus footprints. -->
+  <g fill="#dee5eb" stroke="#d3dfe7" stroke-width="1.4">
+    <path d="M-8 16H63V136H41V158H-8Z M-6 351H66V408H-6Z"/>
+    <path d="M127 -8H197V41H127Z M206 -8H313V41H206Z M324 -8H419V41H324Z"/>
+    <rect x="128" y="81" width="282" height="91" rx="5"/>
+    <path d="M500 -8H552V41H500Z M562 -8H608V41H562Z M500 80H560V166H500Z M569 80H610V166H569Z M500 249H540V314H500Z M548 249H587V314H548Z M500 359H555V407H500Z M564 359H606V407H564Z"/>
+  </g>
+  <g fill="#c5ddf1" stroke="#b5d1e8" stroke-width="1.5">
+    <path d="M-5 241H60V286H74V331H-5Z M124 242H170V263H203V242H302V348H190V381H126Z"/>
+    <path d="M312 242H333V263H357V242H406V282H424V407H338V376H312Z M203 362H300V404H203Z M124 393H188V406H124Z"/>
+  </g>
+  <g fill="none" stroke="#fff" stroke-width="27">
+    <path d="M-1 60H601 M462 338H610"/>
+    <path d="M95 -5V405" stroke-width="34"/>
+    <path d="M461 -6V406" stroke-width="46"/>
+    <path d="M-4 207H610" stroke-width="43"/>
+  </g>
+  <g stroke="#c3d1db" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="4 6">
+    <path d="M438 183H485M438 231H485M435 186V228M487 186V228"/>
+    <path d="M78 183H112M78 231H112M75 186V228M115 186V228"/>
+  </g>
+  <text class="street" transform="translate(100 274) rotate(-90)">Fort Washington Ave</text>
+  <text class="street" transform="translate(467 102) rotate(-90)">Broadway</text>
+  <text class="street" transform="translate(467 308) rotate(-90)">Broadway</text>
+  <text class="street minor" x="540" y="65">W 169th St</text>
+  <text class="street minor" x="540" y="343">W 167th St</text>
+  <text class="street" x="355" y="213">W 168th St</text>
+  <text x="270" y="116">The Armory</text>
+  <g transform="translate(242 231)">
+    <ellipse rx="16" ry="4" cy="1" fill="#162f54" opacity=".17"/>
+    <path d="M0 0C-5-8-24-26-24-42a24 24 0 1 1 48 0C24-26 5-8 0 0Z" fill="#125ea4" stroke="white" stroke-width="3"/>
+    <circle cy="-42" r="8" fill="white"/>
+  </g>
+  <g transform="translate(276 291)">
+    <rect x="-131" y="-30" width="262" height="66" rx="6" fill="#102b48"/>
+    <text style="fill:white;font-weight:700;font-size:20px" y="-2">630 W 168th St</text>
+    <text style="fill:#dceefe;letter-spacing:.09em;font-size:15px" y="21">CUIMC</text>
+  </g>
+  <g transform="translate(542 205)">
+    <rect x="-53" y="-37" width="106" height="75" rx="5" fill="#fff"/>
+    <text class="name" y="-11">168 St</text>
+    <g transform="translate(0 13)">
+      <circle cx="-33" r="15" fill="#c43337"/><circle r="15" fill="#155ba6"/><circle cx="33" r="15" fill="#155ba6"/>
+      <text class="train" x="-33" y="6">1</text><text class="train" y="6">A</text><text class="train" x="33" y="6">C</text>
+    </g>
+  </g>
+</svg>
