@@ -1,6 +1,7 @@
 {
   "title": "srichowdhury",
   "name": "Sri Chowdhury",
+  "home_name": "Srikanta Chowdhury",
   "role": "Associate Research Scientist, Department of Medicine, Vagelos College of Physicians and Surgeons, Columbia University Irving Medical Center",
   "address": "Department of Medicine, Columbia University Irving Medical Center, 630 West 168th Street, New York, NY 10032",
   "email": "sc4846@cumc.columbia.edu",
@@ -55,7 +56,15 @@
     "Member, National Young Academy of Bangladesh (since 2020), part of the Global Young Academy network."
   ],
   "join": "",
-  "summary": "Sri studies how the brain integrates sensory and metabolic signals to regulate feeding. His work examines how brainstem circuits control meal initiation and meal size. He also investigates autonomic control of cardiac function. His earlier research focused on sleep, wakefulness, and memory.",
+  "summary": "Sri studies how the brain and body communicate to regulate feeding, sleep, and cardiovascular function. A central question in his research is how the brain determines when a meal begins and ends.\n\nSri and his colleagues identified neurons in the mouse brainstem that combine sensory feedback from each bite with slower hormonal signals from the gut. Activating these neurons caused mice to eat more slowly and stop sooner.",
+  "descriptions": {
+    "Home": "Srikanta Chowdhury, PhD, studies the neural circuits that regulate feeding, sleep, and cardiovascular function at Columbia University Irving Medical Center.",
+    "Research": "Sri Chowdhury’s research on brainstem control of feeding, autonomic regulation of heart function, and the neural circuits of sleep and memory.",
+    "Publications": "Scientific publications by Sri Chowdhury and colleagues on feeding, sleep, wakefulness, and memory, with links to the original studies.",
+    "CV": "Sri Chowdhury’s academic appointments, education, research funding, awards, and mentoring at Columbia and other institutions. Includes a downloadable CV.",
+    "News": "Publications, invited seminars, conference presentations, grants, and awards from Sri Chowdhury’s research career.",
+    "Contact": "Email, office address, and campus maps for Sri Chowdhury in the Department of Medicine at Columbia University Irving Medical Center."
+  },
   "campus_map": "https://www.cuimc.columbia.edu/about-us/explore-cuimc/visiting-cuimc/campus-map-cuimc",
   "map_alt": "630 West 168th Street is between Fort Washington Avenue and Broadway, west of the 168th Street subway station on the 1, A and C lines.",
   "appointments": [

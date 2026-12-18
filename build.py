@@ -68,15 +68,16 @@ note='<small>* Equal contribution.</small>'
 download=link('Chowdhury-CV.pdf','Download CV',download=True)
 themes=s['themes']
 index=''.join(link(f'research.html#theme-{i}',f'<span class="number" aria-hidden="true">0{i}</span><span>{e(t["title"])}</span>',new_tab=True,markup=True) for i,t in enumerate(themes,1))
-summary=s['summary']
-identity=e(s['title']) if s['lab'] else e(s['name'])+', <span>PhD</span>'
+summary=''.join(para(part) for part in s['summary'].split('\n\n'))
+home_name=s.get('home_name',s['name'])
+identity=e(s['title']) if s['lab'] else e(home_name)+', <span>PhD</span>'
 home=f"""<div class="hero"><div class="wrap split"><div>
 <div class="label">Columbia University Irving Medical Center</div>
 <h1>{identity}</h1>
 <div class="position">{e(s['role'].split(', Columbia')[0]).replace(', Department','<br>Department')}</div></div>
 <div class="actions"><div class="links">{download}{email}</div><div class="profiles">{profiles}</div></div>
 </div></div>
-<div class="wrap"><section class="focus"><div><h2>Research</h2><p>{e(summary)}</p></div><div class="index">{index}</div></section>
+<div class="wrap"><section class="focus"><div><h2>Research</h2>{summary}</div><div class="index">{index}</div></section>
 <section class="section"><div class="bar"><h2>Selected publications</h2>{link('publications.html','All publications →')}</div>
 <div class="features">{''.join(paper(x,True) for x in pubs if x['selected'])}</div>{note}</section>"""
 if not s['lab']:
@@ -118,6 +119,8 @@ def filename(k):
 for name,body in pages.items():
     nav=''.join(f'<a href="{filename(k)}" '+('aria-current="page"' if k==name else '')+'>'+k+'</a>' for k in pages)
     title=e(s['title'])
+    display_name=e(home_name if name=='Home' and not s['lab'] else s['name'])
+    description=e(s.get('descriptions',{}).get(name,s['summary'].split('\n\n')[0]))
     if name!='Home':
         head=f'<h1>{e(name)}</h1>'
         if name=='CV':
@@ -127,9 +130,9 @@ for name,body in pages.items():
         body=f'<div class="wrap inside {name.lower()}-page">{head}{body}</div>'
     Path(filename(name)).write_text(f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{e(s['name'])}, PhD | {name} · {title}</title><meta name="description" content="{e(summary)}">
+<title>{display_name}, PhD | {name} · {title}</title><meta name="description" content="{description}">
 <link rel="stylesheet" href="style.css?v=7"></head><body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="wrap"><a class="brand" href="index.html"><span aria-hidden="true">SC</span>{title}</a><nav>{nav}</nav></header>
 <main id="main">{body}</main>
-<footer><div class="wrap bar"><div>{e(s['name'])}, PhD<br><small>Department of Medicine · Columbia University Irving Medical Center</small></div><div class="profiles">{profiles}</div></div></footer></body></html>""")
+<footer><div class="wrap bar"><div>{display_name}, PhD<br><small>Department of Medicine · Columbia University Irving Medical Center</small></div><div class="profiles">{profiles}</div></div></footer></body></html>""")
