@@ -124,7 +124,6 @@ maps='https://www.google.com/maps/search/?api=1&query='+quote_plus(street+', '+c
 map_image=f'<img src="campus.svg" width="600" height="400" alt="{e(s["map_alt"])}">'
 contact=f"""<div class="contact">
   <div class="contact-info">
-    <h1>Contact</h1>
     {email}
     <address><strong>{e(department)}</strong><br>{e(institution)}<br>{e(street)}<br>{e(city)}</address>
     <div class="map-links">{link(maps,'Google Maps')}{link(s['campus_map'],'CUIMC campus map')}</div>
@@ -140,8 +139,14 @@ if s['lab']:
     pages['Join']=para(s['join'])
 def filename(k):
     return ('index' if k=='Home' else k.lower())+'.html'
+navigation=[page for page in pages if page!='CV']
+copyright_year=datetime.now().year
+footer=f"""<footer><div class="wrap footer-inner">
+<small>© {copyright_year} {e(home_name)}, PhD</small>
+<div class="profiles">{profiles}</div>
+</div></footer>"""
 for name,body in pages.items():
-    nav=''.join(link(cv_pdf,'CV',new_tab=True) if k=='CV' else f'<a href="{filename(k)}" '+('aria-current="page"' if k==name else '')+'>'+k+'</a>' for k in pages)
+    nav=''.join(f'<a href="{filename(k)}"'+(' aria-current="page"' if k==name else '')+'>'+k+'</a>' for k in navigation)
     title=e(s['title'])
     display_name=e(home_name if name=='Home' and not s['lab'] else s['name'])
     description=e(s.get('descriptions',{}).get(name,s['summary'].split('\n\n')[0]))
@@ -149,14 +154,12 @@ for name,body in pages.items():
         head=f'<h1>{e(name)}</h1>'
         if name=='CV':
             head=f'<div class="page-title"><h1>Curriculum vitae</h1><div class="links">{open_cv}{download}</div></div>'
-        if name=='Contact':
-            head=''
         body=f'<div class="wrap inside {name.lower()}-page">{head}{body}</div>'
     Path(filename(name)).write_text(f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{display_name}, PhD | {name} · {title}</title><meta name="description" content="{description}">
-<link rel="stylesheet" href="style.css?v=11"></head><body>
+<link rel="stylesheet" href="style.css?v=12"></head><body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="wrap"><a class="brand" href="index.html"><span aria-hidden="true">SC</span>{title}</a><nav>{nav}</nav></header>
+<header class="wrap"><a class="brand" href="index.html" aria-label="{title} home"><span aria-hidden="true">SC</span>{title}</a><nav aria-label="Main">{nav}</nav></header>
 <main id="main">{body}</main>
-<footer><div class="wrap bar"><div>{display_name}, PhD<br><small>Department of Medicine · Columbia University Irving Medical Center</small></div><div class="profiles">{profiles}</div></div></footer></body></html>""")
+{footer}</body></html>""")
