@@ -45,10 +45,10 @@ def filename(k):
 for name,body in pages.items():
     nav=''.join(f'<a href="{filename(k)}" '+('aria-current="page"' if k==name else '')+'>'+k+'</a>' for k in pages)
     title=e(s['title'])
-    h=title+(', PhD' if not s['lab'] else '') if name=='Home' else name
+    h=(title if s['lab'] else e(s['name'])+', PhD') if name=='Home' else name
     Path(filename(name)).write_text(f"""<!doctype html>
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{name} | {title}</title><link rel="stylesheet" href="style.css">
-<header><a href="index.html">{title}</a><nav>{nav}</nav></header>
+<header><a class="brand" href="index.html">{title}</a><nav>{nav}</nav></header>
 <main><h1>{h}</h1>{body}</main>
 <footer>Department of Medicine · Columbia University Irving Medical Center</footer></html>""")
