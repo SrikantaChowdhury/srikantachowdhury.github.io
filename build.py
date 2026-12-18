@@ -119,7 +119,6 @@ cv+=block('Funding and awards',''.join('<article>'+e(a)+'</article>' for a in re
 for item in s['cv_sections']:
     body=rows([item['date']+': '+item['body']]) if item.get('date') else paragraphs(item['body'])
     cv+=block(item['title'],body,item.get('anchor',''))
-cv=f'<object class="cv-document" data="{cv_pdf}#view=FitH" type="application/pdf" aria-label="Srikanta Chowdhury’s four-page curriculum vitae">{cv}</object>'
 department, institution, street, city=s['address'].split(', ',3)
 maps='https://www.google.com/maps/search/?api=1&query='+quote_plus(street+', '+city)
 map_image=f'<img src="campus.svg" width="600" height="400" alt="{e(s["map_alt"])}">'
@@ -142,7 +141,7 @@ if s['lab']:
 def filename(k):
     return ('index' if k=='Home' else k.lower())+'.html'
 for name,body in pages.items():
-    nav=''.join(f'<a href="{filename(k)}" '+('aria-current="page"' if k==name else '')+'>'+k+'</a>' for k in pages)
+    nav=''.join(link(cv_pdf,'CV',new_tab=True) if k=='CV' else f'<a href="{filename(k)}" '+('aria-current="page"' if k==name else '')+'>'+k+'</a>' for k in pages)
     title=e(s['title'])
     display_name=e(home_name if name=='Home' and not s['lab'] else s['name'])
     description=e(s.get('descriptions',{}).get(name,s['summary'].split('\n\n')[0]))
@@ -156,7 +155,7 @@ for name,body in pages.items():
     Path(filename(name)).write_text(f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{display_name}, PhD | {name} · {title}</title><meta name="description" content="{description}">
-<link rel="stylesheet" href="style.css?v=10"></head><body>
+<link rel="stylesheet" href="style.css?v=11"></head><body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="wrap"><a class="brand" href="index.html"><span aria-hidden="true">SC</span>{title}</a><nav>{nav}</nav></header>
 <main id="main">{body}</main>
