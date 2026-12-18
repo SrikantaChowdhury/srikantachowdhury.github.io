@@ -1,4 +1,4 @@
-# Srikanta Chowdhury
+# Sri Chowdhury
 
 Edit the .yml files in a local checkout. These use JSON syntax, a subset of YAML. Keep double quotes and commas between entries. Run `python3 build.py` here, open index.html to check, then commit the edited data and generated HTML together and push to main. GitHub Pages serves the root directory.
 
