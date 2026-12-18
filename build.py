@@ -26,6 +26,8 @@ def heading(t):
     return '<h2>'+e(t)+'</h2>'
 def para(t):
     return '<p>'+e(t)+'</p>'
+def paragraphs(body):
+    return ''.join(para(part) for part in body.split('\n\n'))
 def paper(x,featured=False):
     parts=x['citation'].split('. ',2)
     if len(parts)!=3: return '<article>'+e(x['citation'])+'</article>'
@@ -73,12 +75,14 @@ def news_rows(items, *, preview=False):
 news=read('news')
 email=link('mailto:'+s['email'] if s['email'] else '',s['email'])
 profiles=''.join(link(s[k],t) for k,t in [('scholar','Google Scholar'),('orcid','ORCID'),('pubmed','PubMed')] if s[k])
-bio=s['bio'].split(' He received',1)
+bio=paragraphs(s['bio'])
 note='<small>* Equal contribution.</small>'
-download=link('Chowdhury-CV.pdf','Download CV',download=True)
+cv_pdf='Chowdhury-CV.pdf?v=4'
+download=link(cv_pdf,'Download CV',download=True)
+open_cv=link(cv_pdf,'Open PDF (4 pages)',new_tab=True)
 themes=s['themes']
 index=''.join(link(f'research.html#theme-{i}',t['title'],new_tab=True) for i,t in enumerate(themes,1))
-summary=''.join(para(part) for part in s['summary'].split('\n\n'))
+summary=paragraphs(s['summary'])
 home_name=s.get('home_name',s['name'])
 identity=e(s['title']) if s['lab'] else e(home_name)+', <span>PhD</span>'
 home=f"""<div class="hero"><div class="wrap split"><div>
@@ -92,12 +96,10 @@ home=f"""<div class="hero"><div class="wrap split"><div>
 <div class="features">{''.join(paper(x,True) for x in pubs if x['selected'])}</div>{note}</section>"""
 if not s['lab']:
     home+='<section class="block"><div>'+heading('News')+link('news.html','All news →')+'</div><div>'+news_rows(news[:3],preview=True)+'</div></section>'
-    home+='<section class="block"><div>'+heading('Biography')+'</div><div>'+para('He received'+bio[1].replace(' His research is supported','</p><p>His research is supported')).replace('&lt;/p&gt;&lt;p&gt;','</p><p>')+'</div></section>'
+    home+='<section class="block">'+heading('Biography')+'<div>'+bio+'</div></section>'
 home+='</div>'
 def block(title,body,anchor=''):
     return f'<section class="block" id="{anchor or title.lower().replace(" ","-")}">{heading(title)}<div>{body}</div></section>'
-def paragraphs(body):
-    return ''.join(para(part) for part in body.split('\n\n'))
 def study(entry):
     title='<h3>'+e(entry['heading'])+'</h3>' if entry.get('heading') else ''
     links=[link('https://doi.org/'+doi,label) for label,doi in entry.get('papers',[])]
@@ -117,6 +119,7 @@ cv+=block('Funding and awards',''.join('<article>'+e(a)+'</article>' for a in re
 for item in s['cv_sections']:
     body=rows([item['date']+': '+item['body']]) if item.get('date') else paragraphs(item['body'])
     cv+=block(item['title'],body,item.get('anchor',''))
+cv=f'<object class="cv-document" data="{cv_pdf}#view=FitH" type="application/pdf" aria-label="Srikanta Chowdhury’s four-page curriculum vitae">{cv}</object>'
 department, institution, street, city=s['address'].split(', ',3)
 maps='https://www.google.com/maps/search/?api=1&query='+quote_plus(street+', '+city)
 map_image=f'<img src="campus.svg" width="600" height="400" alt="{e(s["map_alt"])}">'
@@ -134,7 +137,7 @@ for name in ['people','join']:
     if not s['lab']:
         Path(name+'.html').unlink(missing_ok=True)
 if s['lab']:
-    pages['People']=heading('Principal investigator')+para(s['bio'])+''.join(map(para,read('people')))
+    pages['People']=heading('Principal investigator')+bio+''.join(map(para,read('people')))
     pages['Join']=para(s['join'])
 def filename(k):
     return ('index' if k=='Home' else k.lower())+'.html'
@@ -146,14 +149,14 @@ for name,body in pages.items():
     if name!='Home':
         head=f'<h1>{e(name)}</h1>'
         if name=='CV':
-            head=f'<div class="page-title"><h1>Curriculum vitae</h1><div class="links">{download}</div></div>'
+            head=f'<div class="page-title"><h1>Curriculum vitae</h1><div class="links">{open_cv}{download}</div></div>'
         if name=='Contact':
             head=''
         body=f'<div class="wrap inside {name.lower()}-page">{head}{body}</div>'
     Path(filename(name)).write_text(f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{display_name}, PhD | {name} · {title}</title><meta name="description" content="{description}">
-<link rel="stylesheet" href="style.css?v=9"></head><body>
+<link rel="stylesheet" href="style.css?v=10"></head><body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="wrap"><a class="brand" href="index.html"><span aria-hidden="true">SC</span>{title}</a><nav>{nav}</nav></header>
 <main id="main">{body}</main>
