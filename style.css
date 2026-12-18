@@ -63,9 +63,14 @@ main>.wrap>.block:last-child{padding-bottom:52px}
 .refs{display:grid;gap:7px;font-size:16px}
 .years{margin-bottom:14px;gap:10px 24px;font-variant-numeric:tabular-nums}
 .inside small{display:block;margin-bottom:24px}
-.publications-page .block{grid-template-columns:15% minmax(0,1fr);gap:4%;padding:28px 0}
-.publications-page .block>div{max-width:850px}
-.publications-page h2{color:var(--blue);font-size:25px}
+:is(.publications-page,.news-page) .block{grid-template-columns:15% minmax(0,1fr);gap:4%;padding:28px 0}
+:is(.publications-page,.news-page) .block>div{max-width:850px}
+:is(.publications-page,.news-page) h2{color:var(--blue);font-size:25px}
+.news-preview{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6%}
+.news-preview+.news-preview{border-top:1px solid var(--line);padding-top:20px;margin-top:20px}
+.news-preview h3{color:var(--blue);margin:0;font-size:20px;line-height:1.46}
+.news-page .years{margin-bottom:28px}
+.news-page article,.news-preview article{padding:16px 0;text-wrap:pretty}
 .publications-page .authors{font-size:16px}
 .cv-page .block{grid-template-columns:24% minmax(0,1fr);gap:5%}
 .row{grid-template-columns:138px minmax(0,1fr);gap:20px}.row b{color:var(--blue);font-weight:570;font-variant-numeric:tabular-nums}
@@ -100,10 +105,11 @@ address{font-style:normal;margin:24px 0;line-height:1.7}
 @media(max-width:780px){
  header{padding:15px 0;gap:12px}
  nav{font-size:15px;justify-content:space-between;width:100%;gap:6px 14px}
- .features,.block,.cv-page .block,.publications-page .block,.contact{grid-template-columns:1fr;gap:18px}
+ .features,.block,.cv-page .block,:is(.publications-page,.news-page) .block,.contact{grid-template-columns:1fr;gap:18px}
  .features,.contact{gap:26px}
  .section,.inside{padding:32px 0}
- .block,.publications-page .block{padding:26px 0}
+ .block,:is(.publications-page,.news-page) .block{padding:26px 0}
+ .news-preview{grid-template-columns:1fr;gap:8px}
  .inside>h1,.page-title{margin-bottom:24px}
  .page-title,.bar{gap:15px}
  .row{grid-template-columns:1fr;gap:5px}

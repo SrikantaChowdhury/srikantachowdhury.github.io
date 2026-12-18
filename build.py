@@ -45,20 +45,30 @@ def rows(items):
         date,body=item.split(': ',1)
         out+='<article class="row"><b>'+e(date)+'</b><span>'+e(body).replace('*Cell*','<i>Cell</i>')+'</span></article>'
     return out
-def news_rows(items):
-    out=[]
+def news_rows(items, *, preview=False):
+    by_year={}
     for item in items:
         date=item['date']
-        iso=next(datetime.strptime(date,fmt).strftime(code) for fmt,code in
-                 [('%Y','%Y'),('%b %Y','%Y-%m'),('%b %d, %Y','%Y-%m-%d')]
-                 if fmt.count(' ')==date.count(' '))
+        fmt=('%Y','%b %Y','%b %d, %Y')[date.count(' ')]
+        year=datetime.strptime(date,fmt).strftime('%Y')
         body=e(item['text'])
         if item.get('url'):
             label=item['label']
             if label not in item['text']:
                 raise ValueError(f'Missing news link label: {label}')
             body=body.replace(e(label),link(item['url'],label),1)
-        out.append(f'<article class="row"><b><time datetime="{iso}">{e(date)}</time></b><span>{body}</span></article>')
+        by_year.setdefault(year,[]).append(f'<article>{body}</article>')
+    out=[]
+    years=sorted(by_year,reverse=True)
+    if not preview and len(years)>1:
+        links=''.join(link('#year-'+year,year) for year in years)
+        out.append(f'<div class="years" role="navigation" aria-label="News by year">{links}</div>')
+    tag='h3' if preview else 'h2'
+    layout='news-preview' if preview else 'block'
+    for year in years:
+        label=f'<{tag}><time datetime="{year}">{year}</time></{tag}>'
+        stories=''.join(by_year[year])
+        out.append(f'<section class="{layout}" id="year-{year}">{label}<div>{stories}</div></section>')
     return ''.join(out)
 news=read('news')
 email=link('mailto:'+s['email'] if s['email'] else '',s['email'])
@@ -81,7 +91,7 @@ home=f"""<div class="hero"><div class="wrap split"><div>
 <section class="section"><div class="bar"><h2>Selected publications</h2>{link('publications.html','All publications →')}</div>
 <div class="features">{''.join(paper(x,True) for x in pubs if x['selected'])}</div>{note}</section>"""
 if not s['lab']:
-    home+='<section class="block"><div>'+heading('News')+link('news.html','All news →')+'</div><div>'+news_rows(news[:3])+'</div></section>'
+    home+='<section class="block"><div>'+heading('News')+link('news.html','All news →')+'</div><div>'+news_rows(news[:3],preview=True)+'</div></section>'
     home+='<section class="block"><div>'+heading('Biography')+'</div><div>'+para('He received'+bio[1].replace(' His research is supported','</p><p>His research is supported')).replace('&lt;/p&gt;&lt;p&gt;','</p><p>')+'</div></section>'
 home+='</div>'
 def block(title,body,anchor=''):
@@ -131,7 +141,7 @@ for name,body in pages.items():
     Path(filename(name)).write_text(f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{display_name}, PhD | {name} · {title}</title><meta name="description" content="{description}">
-<link rel="stylesheet" href="style.css?v=7"></head><body>
+<link rel="stylesheet" href="style.css?v=8"></head><body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="wrap"><a class="brand" href="index.html"><span aria-hidden="true">SC</span>{title}</a><nav>{nav}</nav></header>
 <main id="main">{body}</main>
