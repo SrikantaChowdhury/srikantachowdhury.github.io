@@ -14,6 +14,7 @@ def para(t):
     return '<p>'+e(t)+'</p>'
 def paper(x):
     cite=e(x['citation']).replace('Chowdhury S,','<b>Chowdhury S</b>,').replace('Chowdhury S*','<b>Chowdhury S</b>*').replace('Chowdhury S.','<b>Chowdhury S</b>.')
+    if not x['doi']: return '<article>'+cite+'</article>'
     return '<article>'+cite+'<br>'+link('https://doi.org/'+x['doi'],'doi:'+x['doi'])+'</article>'
 def rows(items):
     out=''
