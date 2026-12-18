@@ -12,10 +12,19 @@ def heading(t):
     return '<h2>'+e(t)+'</h2>'
 def para(t):
     return '<p>'+e(t)+'</p>'
-def paper(x):
-    cite=e(x['citation']).replace('Chowdhury S,','<b>Chowdhury S</b>,').replace('Chowdhury S*','<b>Chowdhury S</b>*').replace('Chowdhury S.','<b>Chowdhury S</b>.')
-    if not x['doi']: return '<article>'+cite+'</article>'
-    return '<article>'+cite+'<br>'+link('https://doi.org/'+x['doi'],'doi:'+x['doi'])+'</article>'
+def paper(x,featured=False):
+    parts=x['citation'].split('. ',2)
+    if len(parts)!=3: return '<article>'+e(x['citation'])+'</article>'
+    authors,title,source=map(e,parts)
+    authors=authors.replace('Chowdhury S','<b>Chowdhury S</b>')
+    doi=x['doi']
+    url='https://doi.org/'+doi if doi else ''
+    title=link(url,parts[1]) if url else title
+    if featured:
+        journal=source.split('.')[0].split(',')[0]
+        return f'<article><div class="label">{journal} &nbsp; / &nbsp; {x["year"]}</div><h3>{title}</h3><div class="authors">{authors}.</div></article>'
+    identifier=link(url,'doi:'+doi) if doi else ''
+    return f'<article><h3>{title}</h3><div class="authors">{authors}.</div><div class="source">{source} {identifier}</div></article>'
 def rows(items):
     out=''
     for item in items:
@@ -23,17 +32,38 @@ def rows(items):
         out+='<article class="row"><b>'+e(date)+'</b><span>'+e(body).replace('*Cell*','<i>Cell</i>')+'</span></article>'
     return out
 email=link('mailto:'+s['email'] if s['email'] else '',s['email'] or 'Work email')
-profiles=' '.join([email,link(s['scholar'],'Google Scholar'),link(s['orcid'],'ORCID'),link(s['pubmed'],'PubMed URL' if not s['pubmed'] else 'PubMed')])
+profiles=''.join(link(s[k],t+' ↗') for k,t in [('scholar','Google Scholar'),('orcid','ORCID'),('pubmed','PubMed')] if s[k])
 bio=s['bio'].split(' He received',1)
 note='<small>* Equal contribution.</small>'
-home='<div class="role">'+e(s['role'])+'</div><div class="intro">'+e(bio[0])+'</div><div class="links">'+profiles+'</div>'
+download=link('Chowdhury-CV.pdf','Download CV ↓')
+themes=s['themes']
+index=''.join(f'<a href="research.html#theme-{i}"><span>0{i}</span>{e(t["title"])}<span>↗</span></a>' for i,t in enumerate(themes,1))
+summary=bio[0].split('. ',1)[1].replace('He studies','Srikanta Chowdhury studies')
+identity=e(s['title']) if s['lab'] else e(s['name'])+' <span>PhD</span>'
+home=f"""<div class="hero"><div class="wrap split"><div>
+<div class="label">Columbia University Irving Medical Center</div>
+<h1>{identity}</h1>
+<div class="position">{e(s['role'].split(', Columbia')[0]).replace(', Department','<br>Department')}</div>
+<div class="links">{download}{email}</div><div class="profiles">{profiles}</div></div>
+<section><h2>Research</h2><p>{e(summary)}</p><div class="index">{index}</div></section>
+</div></div>
+<div class="wrap"><section class="section"><div class="bar"><h2>Selected publications</h2>{link('publications.html','All publications →')}</div>
+<div class="features">{''.join(paper(x,True) for x in pubs if x['selected'])}</div>{note}</section>"""
 if not s['lab']:
-    home+=heading('Biography')+para('He received'+bio[1])
-home+=heading('Selected publications')+''.join(paper(x) for x in pubs if x['selected'])+note+'<p>'+link('publications.html','All publications →')+'</p>'
-research=para(s['overview'])+''.join(heading(x['title'])+para(x['body']) for x in s['themes'])
-papers=note+''.join(heading(str(y))+''.join(map(paper,g)) for y,g in itertools.groupby(pubs,lambda x:x['year']))
-cv=link('Chowdhury-CV.pdf','Download public CV (PDF)')+heading('Appointments')+rows(s['career'][:5])+heading('Education')+rows(s['career'][5:])+heading('Funding and awards')+''.join('<article>'+e(a)+'</article>' for a in read('awards'))+heading('Mentoring and teaching')+''.join(map(para,s['mentoring']))
-pages={'Home':home,'Research':research,'Publications':papers,'CV':cv,'News':rows(read('news')),'Contact':email+'<address>'+e(s['address']).replace(', ','<br>',3)+'</address>'}
+    home+='<section class="block"><div>'+heading('Biography')+'</div><div>'+para('He received'+bio[1].replace(' His research is supported','</p><p>His research is supported')).replace('&lt;/p&gt;&lt;p&gt;','</p><p>')+'</div></section>'
+home+='<section class="block"><div>'+heading('News')+link('news.html','All news →')+'</div><div>'+rows(read('news')[:2])+'</div></section></div>'
+def block(title,body,anchor=''):
+    return f'<section class="block" id="{anchor or title.lower().replace(" ","-")}">{heading(title)}<div>{body}</div></section>'
+research=block('Overview',para(s['overview']))
+for i,t in enumerate(themes,1):
+    refs=['','10.1016/j.cell.2025.01.018','','10.7554/eLife.44928','']
+    ref=link('https://doi.org/'+refs[i],('Cell, 2025 ↗' if i==1 else 'eLife, 2019 ↗')) if refs[i] else ''
+    research+=block(t['title'],para(t['body'])+ref,'theme-'+str(i))
+years=list(dict.fromkeys(x['year'] for x in pubs))
+papers='<div class="years">'+''.join(link('#year-'+str(y),str(y)) for y in years)+'</div>'+note
+papers+=''.join(block(str(y),''.join(map(paper,g)),'year-'+str(y)) for y,g in itertools.groupby(pubs,lambda x:x['year']))
+cv='<div class="links">'+download+'</div>'+block('Appointments',rows(s['career'][:5]))+block('Education',rows(s['career'][5:]))+block('Funding and awards',''.join('<article>'+e(a)+'</article>' for a in read('awards')))+block('Mentoring and teaching',''.join(map(para,s['mentoring'])))
+pages={'Home':home,'Research':research,'Publications':papers,'CV':cv,'News':rows(read('news')),'Contact':block('Work email',email)+block('Department address','<address>'+e(s['address']).replace(', ','<br>',3)+'</address>')}
 for name in ['people','join']:
     if not s['lab']:
         Path(name+'.html').unlink(missing_ok=True)
@@ -45,10 +75,13 @@ def filename(k):
 for name,body in pages.items():
     nav=''.join(f'<a href="{filename(k)}" '+('aria-current="page"' if k==name else '')+'>'+k+'</a>' for k in pages)
     title=e(s['title'])
-    h=(title if s['lab'] else e(s['name'])+', PhD') if name=='Home' else name
+    if name!='Home':
+        body='<div class="wrap inside"><h1>'+('Curriculum vitae' if name=='CV' else name)+'</h1>'+body+'</div>'
     Path(filename(name)).write_text(f"""<!doctype html>
-<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{name} | {title}</title><link rel="stylesheet" href="style.css">
-<header><a class="brand" href="index.html">{title}</a><nav>{nav}</nav></header>
-<main><h1>{h}</h1>{body}</main>
-<footer>Department of Medicine · Columbia University Irving Medical Center</footer></html>""")
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{e(s['name'])}, PhD | {name} · {title}</title><meta name="description" content="{e(summary)}">
+<link rel="stylesheet" href="style.css?v=3"></head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="wrap"><a class="brand" href="index.html"><span aria-hidden="true">SC</span>{title}</a><nav>{nav}</nav></header>
+<main id="main">{body}</main>
+<footer><div class="wrap bar"><div>{e(s['name'])}, PhD<br><small>Department of Medicine · Columbia University Irving Medical Center</small></div><div class="profiles">{profiles}</div></div></footer></body></html>""")
