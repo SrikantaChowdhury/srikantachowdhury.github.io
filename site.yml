@@ -1,0 +1,46 @@
+{
+  "title": "Srikanta Chowdhury",
+  "role": "Associate Research Scientist, Department of Medicine, Vagelos College of Physicians and Surgeons, Columbia University Irving Medical Center",
+  "address": "Department of Medicine, Columbia University Irving Medical Center, 630 West 168th Street, New York, NY 10032",
+  "email": "",
+  "scholar": "https://scholar.google.com/citations?hl=en&user=xzMPqM0AAAAJ",
+  "orcid": "https://orcid.org/0000-0002-2216-5960",
+  "pubmed": "",
+  "lab": false,
+  "bio": "Srikanta Chowdhury is an Associate Research Scientist in the Department of Medicine at Columbia University Irving Medical Center. He studies how brainstem and autonomic circuits detect signals from the body and translate these signals into physiological responses. His work focuses on meal termination, glucose homeostasis, and cardiovascular regulation. He received his PhD in Neuroscience from Nagoya University, Japan, under Akihiro Yamanaka. There, he developed genetic tools for cell-type-specific circuit manipulation and identified midbrain neurons that regulate sleep. He joined Columbia in 2020 as a postdoctoral research fellow and became an Associate Research Scientist in 2024. His research is supported by an American Diabetes Association Postdoctoral Fellowship and a New York Nutrition Obesity Research Center (NYNORC) Pilot and Feasibility Award. Before his doctoral training, he served on the faculty of the Department of Biochemistry and Molecular Biology at the University of Chittagong, Bangladesh.",
+  "overview": "The brain continuously monitors the internal state of the body. Signals from the gut, the blood, and the cardiovascular system reach the brainstem, which uses this information to adjust feeding, metabolism, and heart function. I investigate the neural circuits that carry out this process. My work examines how molecularly defined brainstem neurons detect peripheral signals, such as gut hormones, glucose, and osmolarity, and how these neurons regulate whole-body physiology. Using cell-type-specific genetic tools, fiber photometry, in vivo electrophysiology, and physiological measurements in mice, I connect the activity of identified neurons to their effects on peripheral organs.",
+  "themes": [
+    {
+      "title": "Brainstem control of meal termination",
+      "body": "I study how signals from the gut bring a meal to an end. In the brainstem, CCK-expressing neurons respond to a gut-derived hormonal signal. We found that these neurons drive meal termination."
+    },
+    {
+      "title": "Motivational state and meal initiation",
+      "body": "I study when a meal begins. I ask how motivational state affects the probability of starting a meal. Our manuscript is in revision at Neuron."
+    },
+    {
+      "title": "Sleep, arousal, and genetic tools",
+      "body": "I developed Orexin-Flp knock-in mice to distinguish the functions of orexin from other functions of orexin neurons. I studied how serotonergic input affects inhibition of orexin neurons. I also studied how GABA neurons in the ventral tegmental area regulate non-rapid eye movement sleep. With colleagues, I examined the role of REM sleep-active MCH neurons in forgetting hippocampus-dependent memories."
+    },
+    {
+      "title": "Autonomic control of metabolism and the heart",
+      "body": "I am extending this circuit approach to the autonomic regulation of glucose homeostasis and cardiovascular function."
+    }
+  ],
+  "career": [
+    "2024–present: Associate Research Scientist, Department of Medicine, Columbia University Irving Medical Center",
+    "2020–2024: Postdoctoral Research Fellow, Department of Medicine, Columbia University Irving Medical Center",
+    "2019–2020: Assistant Professor (Teaching Appointment), Department of Biochemistry and Molecular Biology, University of Chittagong",
+    "2011–2013: Lecturer (Teaching Appointment), Department of Biochemistry and Molecular Biology, University of Chittagong",
+    "2011: Lecturer, Department of Pharmacy, BGC Trust University Bangladesh",
+    "2018: PhD in Neuroscience, Nagoya University, Japan (advisor: Akihiro Yamanaka)",
+    "2010: MS in Biochemistry and Molecular Biology, University of Chittagong",
+    "2009: BSc in Biochemistry and Molecular Biology, University of Chittagong"
+  ],
+  "mentoring": [
+    "During his doctoral and postdoctoral training, he mentored more than 20 trainees across three countries. Fourteen earned fellowships, and several co-authored his papers.",
+    "Taught Advanced Molecular Biology, Cell Physiology, Human Physiology, Neurochemistry, and Bioenergetics at the University of Chittagong.",
+    "Member, National Young Academy of Bangladesh (since 2020), part of the Global Young Academy network."
+  ],
+  "join": ""
+}

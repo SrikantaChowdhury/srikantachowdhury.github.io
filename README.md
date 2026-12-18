@@ -1,0 +1,10 @@
+# Srikanta Chowdhury
+
+Edit the .yml files in a local checkout. These use JSON syntax, a subset of YAML. Keep double quotes and commas between entries. Run `python3 build.py` here, open index.html to check, then commit the edited data and generated HTML together and push to main. GitHub Pages serves the root directory.
+
+- Home, Research and Contact use site.yml. Keep the first three bio sentences before “He received” or adjust the split in build.py.
+- Add a paper by duplicating a publications.yml object. Set year, citation, bare DOI and selected (true for the home page). Use * for equal authorship. Years sort automatically.
+- Prepend a "YYYY: Text" entry to news.yml. Edit awards.yml in display order.
+- CV uses career and mentoring in site.yml. Replace Chowdhury-CV.pdf with a public-safe PDF using the same filename. Check all pages and metadata first.
+- For a lab, change title and set lab to true in site.yml. Fill join and add member descriptions as strings in people.yml. Rebuild and commit the new pages. The bio moves to People under Principal investigator. With lab false, neither page is built.
+- For a custom domain, configure DNS and the Pages domain and add CNAME at the root. Links are relative.
