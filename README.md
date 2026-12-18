@@ -3,9 +3,10 @@
 Edit the .yml files in a local checkout. These use JSON syntax, a subset of YAML. Keep double quotes and commas between entries. Run `python3 build.py` here, open index.html to check, then commit the edited data and generated HTML together and push to main. GitHub Pages serves the root directory.
 
 - Home, Research and Contact use site.yml. Keep the first three bio sentences before “He received” or adjust the split in build.py.
+- Research uses overview and the studies list in each theme. Each study has a heading, body, and optional papers as pairs of link text and DOI. Separate paragraphs with a blank line encoded as `\n\n`. A publication pair links to a year on the Publications page.
 - Add a paper by duplicating a publications.yml object. Set year, citation, bare DOI and selected (true for the home page). Use * for equal authorship. Years sort automatically.
 - Add a news.yml entry in reverse chronological order, using date and text. Dates may be “2026”, “Jan 2026” or “Jan 7, 2026”. Home and News display a single year heading per group and preserve the order within each year. Use label and url to link an exact phrase within text. The first three entries also appear on Home. Edit awards.yml in display order.
-- CV uses appointments, education and mentoring in site.yml. Replace Chowdhury-CV.pdf with a public-safe PDF using the same filename. Check all pages and metadata first.
+- CV uses appointments, education and cv_sections in site.yml. Each additional section has a title and body, with an optional date and anchor. Replace Chowdhury-CV.pdf with a public-safe PDF using the same filename. Check all pages and metadata first.
 - For a lab, change title and set lab to true in site.yml. Fill join and add member descriptions as strings in people.yml. Rebuild and commit the new pages. The bio moves to People under Principal investigator. With lab false, neither page is built.
 - For a custom domain, configure DNS and the Pages domain and add CNAME at the root. Links are relative.
 

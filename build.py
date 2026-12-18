@@ -96,15 +96,27 @@ if not s['lab']:
 home+='</div>'
 def block(title,body,anchor=''):
     return f'<section class="block" id="{anchor or title.lower().replace(" ","-")}">{heading(title)}<div>{body}</div></section>'
-research=block('Overview',''.join(para(part) for part in s['overview'].split('\n\n')))
+def paragraphs(body):
+    return ''.join(para(part) for part in body.split('\n\n'))
+def study(entry):
+    title='<h3>'+e(entry['heading'])+'</h3>' if entry.get('heading') else ''
+    links=[link('https://doi.org/'+doi,label) for label,doi in entry.get('papers',[])]
+    if entry.get('publication'):
+        label,year=entry['publication']
+        links.append(link('publications.html#year-'+str(year),label+' →'))
+    refs='<div class="refs">'+''.join(links)+'</div>' if links else ''
+    return '<article>'+title+paragraphs(entry['body'])+refs+'</article>'
+research=block('Overview',paragraphs(s['overview']))
 for i,t in enumerate(themes,1):
-    refs=''.join(link('https://doi.org/'+doi,label) for label,doi in t.get('papers',[]))
-    paragraphs=''.join(para(part) for part in t['body'].split('\n\n'))
-    research+=block(t['title'],paragraphs+('<div class="refs">'+refs+'</div>' if refs else ''),'theme-'+str(i))
+    research+=block(t['title'],''.join(map(study,t['studies'])),'theme-'+str(i))
 years=list(dict.fromkeys(x['year'] for x in pubs))
 papers='<div class="years">'+''.join(link('#year-'+str(y),str(y)) for y in years)+'</div>'+note
 papers+=''.join(block(str(y),''.join(map(paper,g)),'year-'+str(y)) for y,g in itertools.groupby(pubs,lambda x:x['year']))
-cv=block('Appointments',rows(s['appointments']))+block('Education',rows(s['education']))+block('Funding and awards',''.join('<article>'+e(a)+'</article>' for a in read('awards')))+block('Mentoring and teaching',''.join(map(para,s['mentoring'])))
+cv=block('Appointments',rows(s['appointments']))+block('Education',rows(s['education']))
+cv+=block('Funding and awards',''.join('<article>'+e(a)+'</article>' for a in read('awards')))
+for item in s['cv_sections']:
+    body=rows([item['date']+': '+item['body']]) if item.get('date') else paragraphs(item['body'])
+    cv+=block(item['title'],body,item.get('anchor',''))
 department, institution, street, city=s['address'].split(', ',3)
 maps='https://www.google.com/maps/search/?api=1&query='+quote_plus(street+', '+city)
 map_image=f'<img src="campus.svg" width="600" height="400" alt="{e(s["map_alt"])}">'

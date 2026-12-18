@@ -10,50 +10,81 @@
   "pubmed": "",
   "lab": false,
   "bio": "Sri Chowdhury is an Associate Research Scientist in the Department of Medicine at Columbia University Irving Medical Center. He studies how brainstem and autonomic circuits detect signals from the body and translate these signals into physiological responses. His work focuses on meal termination, glucose homeostasis, and cardiovascular regulation. He received his PhD in Neuroscience from Nagoya University, Japan, under Akihiro Yamanaka. There, he developed genetic tools for cell-type-specific circuit manipulation and identified midbrain neurons that regulate sleep. He joined Columbia in 2020 as a postdoctoral research fellow in the lab of Alexander Nectow. He became an Associate Research Scientist in 2024. His research is supported by an American Diabetes Association Postdoctoral Fellowship and a New York Nutrition Obesity Research Center (NYNORC) Pilot and Feasibility Award. Before his doctoral training, he served on the faculty of the Department of Biochemistry and Molecular Biology at the University of Chittagong, Bangladesh.",
-  "overview": "I study how the nervous system coordinates behavior and organ function as the physiological needs of the body change. My research examines both directions of communication between the brain and the body. I investigate how the brain integrates sensory information with hormonal and metabolic signals from peripheral organs. I also study how the brain regulates peripheral physiology through the autonomic nervous system, with a particular focus on cardiovascular function.\n\nMy work on feeding and sleep addresses a common question about the organization of behavior. I investigate how neural circuits control the transition into a behavioral state, how long that state persists, and what brings it to an end. In feeding studies, I examine the timing, size, and frequency of individual meals. In sleep studies, I distinguish changes in the frequency of awakening from changes in the duration of wakefulness.\n\nIn mice, I combine cell-type-specific genetic approaches with fiber photometry, electrophysiology, and physiological recordings. I relate the activity of identified neurons to changes in behavior and organ function. I then test which of those changes I can reproduce or prevent by activating or inhibiting the same neurons.",
+  "overview": "I study how the brain coordinates behavior and organ function as the body’s needs change. My work on feeding examines how the brainstem combines sensory information about food with feedback from the gut and circulation. I also investigate how the brain regulates the heart through the autonomic nervous system.\n\nMy studies of sleep and feeding share a focus on how the brain organizes behavior over time. During my doctoral research at Nagoya University, we found that mice could spend more time awake without an increase in the average duration of a waking episode. At Columbia, we found that mice could eat larger meals without increasing their total food intake. They compensated by eating less often.\n\nI analyze the sequence of events within individual meals and sleep episodes to distinguish the signals that initiate a behavior from those that sustain it or bring it to an end. In mice, I align fiber photometry and electrophysiological recordings with individual bites of food and transitions between sleep and wakefulness. I then test how activating or silencing genetically defined populations of neurons changes the timing and duration of these behaviors.",
   "themes": [
     {
       "title": "Brainstem control of ingestive behavior",
-      "body": "I use meal size, meal frequency, and intermeal intervals to distinguish satiation, which terminates an ongoing meal, from satiety, which suppresses feeding between meals.\n\nWe identified a population of cholecystokinin (CCK) neurons in the dorsal raphe nucleus that integrates sensory cues associated with food, gastrointestinal nutrient signals, and circulating hormones. Using fiber photometry, we found that the activity of these neurons tracked individual bites. Their activation produced a delayed, sustained signal for meal termination.\n\nActivating dorsal raphe CCK neurons reduced meal size without changing meal frequency. Inhibiting these neurons increased meal size. A compensatory decrease in meal frequency left total food intake unchanged.\n\nMy ongoing work examines how the brainstem links motivational state to the timing of meal initiation.",
-      "papers": [
-        [
-          "Brainstem CCK neurons and satiation · Cell, 2025",
-          "10.1016/j.cell.2025.01.018"
-        ]
+      "studies": [
+        {
+          "heading": "From individual bites to meal termination",
+          "body": "We identified cholecystokinin (CCK) neurons in the dorsal raphe nucleus that integrate sensory cues from food with nutrient signals from the gut and circulating hormones. In our fiber photometry recordings, CCK neuron activity rose each time a mouse retrieved a food pellet and returned to baseline within 20 to 30 seconds.\n\nThe behavioral effect of activating CCK neurons emerged over minutes and persisted for about half an hour. Mice ate smaller meals without changing how often they ate. Inhibiting the same neurons increased meal size, implicating this population in satiation, the process that brings a meal to an end.",
+          "papers": [
+            [
+              "Brainstem CCK neurons and satiation · Cell, 2025",
+              "10.1016/j.cell.2025.01.018"
+            ]
+          ]
+        },
+        {
+          "heading": "Meal initiation",
+          "body": "I study how motivational state shapes the probability of meal initiation and how the brainstem computes that probability.",
+          "papers": [],
+          "publication": [
+            "A probabilistic brainstem computation controlling meal initiation · Neuron, in revision",
+            2026
+          ]
+        }
       ]
     },
     {
       "title": "Autonomic regulation of cardiovascular function",
-      "body": "I study how the central nervous system regulates cardiac rate and rhythm across behavioral states. I investigate how changes in sympathetic drive and vagal tone interact to determine the onset, magnitude, and duration of cardiac responses.",
-      "papers": []
+      "studies": [
+        {
+          "heading": "",
+          "body": "I investigate how the brain coordinates sympathetic and vagal control of heart rate and rhythm as animals transition between behavioral states. I am particularly interested in how the relative timing of these inputs shapes the initial change in heart rate and its subsequent recovery.",
+          "papers": []
+        }
+      ]
     },
     {
       "title": "Neural mechanisms of sleep, wakefulness, and memory",
-      "body": "I studied how inhibitory inputs to hypothalamic orexin neurons regulate sleep and wakefulness. We found that GAD67-expressing neurons in the ventral tegmental area directly inhibit orexin neurons in the lateral hypothalamus. Chemogenetic activation of this GABAergic population increased non-REM sleep and enhanced EEG delta power. Optogenetic inhibition of the same population triggered rapid awakening from non-REM sleep but had no effect on awakening from REM sleep.\n\nI developed Orexin-Flp knock-in mice to separate the effects of the orexin peptide from those of co-transmitters released by the same neurons. We found that co-transmitters could increase time awake in the absence of orexin. Sustained wakefulness required orexin.\n\nIn a separate study, we found that hypothalamic melanin-concentrating hormone (MCH) neurons active during REM sleep contribute to forgetting hippocampus-dependent memories. Activating MCH terminals in the hippocampus increased inhibitory input to pyramidal neurons and reduced their firing. In behavioral experiments, activation of MCH neurons impaired hippocampus-dependent memory, whereas inhibition improved retention.",
-      "papers": [
-        [
-          "GABAergic regulation of non-REM sleep · eLife, 2019",
-          "10.7554/eLife.44928"
-        ],
-        [
-          "Orexin and sustained wakefulness · eLife, 2019",
-          "10.7554/eLife.44927"
-        ],
-        [
-          "REM sleep and forgetting · Science, 2019",
-          "10.1126/science.aax9238"
-        ],
-        [
-          "Serotonergic modulation of orexin neurons · Scientific Reports, 2016",
-          "10.1038/srep36039"
-        ]
+      "studies": [
+        {
+          "heading": "Orexin and sustained wakefulness",
+          "body": "I developed Orexin-Flp mice to distinguish the effects of orexin from those of other transmitters released by the same hypothalamic neurons. The other transmitters could increase total wake time, but the orexin peptide was necessary to prolong individual waking episodes.",
+          "papers": [
+            [
+              "Orexin and wake duration · eLife, 2019",
+              "10.7554/eLife.44927"
+            ]
+          ]
+        },
+        {
+          "heading": "Inhibitory control of arousal",
+          "body": "We found that GAD67-expressing neurons in the ventral tegmental area release GABA directly onto wake-promoting orexin neurons in the lateral hypothalamus. Silencing these midbrain neurons with light rapidly awakened mice from non-REM sleep but had no effect on arousal from REM sleep.",
+          "papers": [
+            [
+              "Ventral tegmental GABA neurons · eLife, 2019",
+              "10.7554/eLife.44928"
+            ],
+            [
+              "Serotonergic inputs to orexin neurons · Scientific Reports, 2016",
+              "10.1038/srep36039"
+            ]
+          ]
+        },
+        {
+          "heading": "Forgetting during REM sleep",
+          "body": "In a collaborative study, we found that hypothalamic neurons producing melanin-concentrating hormone (MCH) contribute to forgetting during REM sleep. Activating MCH terminals in the hippocampus increased inhibitory input to pyramidal neurons. Silencing MCH neurons specifically during REM sleep improved recognition memory in mice.",
+          "papers": [
+            [
+              "Hippocampal memory and REM sleep · Science, 2019",
+              "10.1126/science.aax9238"
+            ]
+          ]
+        }
       ]
     }
-  ],
-  "mentoring": [
-    "During his doctoral and postdoctoral training, he mentored more than 20 trainees across three countries. Fourteen earned fellowships, and several co-authored his papers.",
-    "Taught Advanced Molecular Biology, Cell Physiology, Human Physiology, Neurochemistry, and Bioenergetics at the University of Chittagong.",
-    "Member, National Young Academy of Bangladesh (since 2020), part of the Global Young Academy network."
   ],
   "join": "",
   "summary": "Sri studies how the brain and body communicate to regulate feeding, sleep, and cardiovascular function. A central question in his research is how the brain determines when a meal begins and ends.\n\nSri and his colleagues identified neurons in the mouse brainstem that combine sensory feedback from each bite with slower hormonal signals from the gut. Activating these neurons caused mice to eat more slowly and stop sooner.",
@@ -76,5 +107,21 @@
     "2018: PhD in Neuroscience, Nagoya University, Japan (advisor: Akihiro Yamanaka)",
     "2010: MS in Biochemistry and Molecular Biology, University of Chittagong",
     "2009: BSc in Biochemistry and Molecular Biology, University of Chittagong"
+  ],
+  "cv_sections": [
+    {
+      "title": "Research mentoring",
+      "body": "During my doctoral and postdoctoral training, I mentored more than 20 undergraduate and graduate students in three countries. Fourteen earned fellowships, and several coauthored research papers with me.",
+      "anchor": "mentoring-and-teaching"
+    },
+    {
+      "title": "University teaching",
+      "body": "At the University of Chittagong, I taught Advanced Molecular Biology, Cell Physiology, Human Physiology, Neurochemistry, and Bioenergetics. During my 2019–2020 appointment as assistant professor, I provided 90 hours of instruction, evaluated student work, and contributed to curriculum review."
+    },
+    {
+      "title": "Academy membership",
+      "date": "2020",
+      "body": "Selected for membership in the National Young Academy of Bangladesh."
+    }
   ]
 }
