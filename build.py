@@ -91,7 +91,7 @@ home=f"""<div class="hero"><div class="wrap split"><div>
 <div class="position">{e(s['role'].split(', Columbia')[0]).replace(', Department','<br>Department')}</div></div>
 <div class="actions"><div class="links">{download}{email}</div><div class="profiles">{profiles}</div></div>
 </div></div>
-<div class="wrap"><section class="focus"><div><h2>Research</h2>{summary}</div><div class="index">{index}</div></section>
+<div class="wrap"><section class="focus" aria-label="Research"><div>{summary}</div><div class="index">{index}</div></section>
 <section class="section"><div class="bar"><h2>Selected publications</h2>{link('publications.html','All publications →')}</div>
 <div class="features">{''.join(paper(x,True) for x in pubs if x['selected'])}</div>{note}</section>"""
 if not s['lab']:
@@ -163,7 +163,7 @@ for name,body in pages.items():
     Path(filename(name)).write_text(f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{display_name}, PhD | {name} · {title}</title><meta name="description" content="{description}">
-<link rel="stylesheet" href="style.css?v=12">{extra_css}</head><body>
+<link rel="stylesheet" href="style.css?v=13">{extra_css}</head><body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="wrap"><a class="brand" href="index.html" aria-label="{title} home"><span aria-hidden="true">SC</span>{title}</a><nav aria-label="Main">{nav}</nav></header>
 <main id="main">{body}</main>
