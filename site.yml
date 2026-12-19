@@ -10,83 +10,119 @@
   "pubmed": "",
   "lab": false,
   "bio": "Srikanta Chowdhury received his PhD in Neuroscience from Nagoya University in Japan, where he trained with Akihiro Yamanaka. His graduate work on arousal and memory examined how chemical signals in the brain sustain wakefulness and influence which memories persist after sleep.\n\nSri was an assistant professor in the Department of Biochemistry and Molecular Biology at the University of Chittagong in Bangladesh. He joined Columbia University in 2020 as a postdoctoral research fellow in the laboratory of Alexander Nectow. In 2024, he became an Associate Research Scientist in the Department of Medicine at Columbia University Irving Medical Center.\n\nHis research is supported by an American Diabetes Association Postdoctoral Fellowship and a Pilot and Feasibility Award from the New York Nutrition and Obesity Research Center.",
-  "overview": "I study how the brain coordinates behavior with the body’s changing physiological needs. My research examines both directions of communication between the brain and peripheral organs. I investigate how signals from the gut and circulation influence how much an animal eats and when it starts a meal. I also study how the brainstem regulates heart function and blood glucose through the autonomic nervous system.\n\nA common theme in my work on feeding and sleep is the control of behavior over time. Brainstem neurons can respond to a single bite of food within seconds, yet their effect on feeding unfolds over minutes. In my studies of arousal, I distinguish the signals that trigger awakening from those that sustain wakefulness. I am particularly interested in neuromodulators, chemical messengers that change how neurons respond to their inputs. My work examines how these messengers influence transitions between sleep and wakefulness and how neural activity during sleep affects memory.\n\nIn mice, I use genetic tools to identify groups of neurons by the molecules they produce. I record their activity during feeding, sleep, and wakefulness alongside measures of behavior and physiology. By activating or silencing these neurons at specific times, I test how they influence meal size, the duration of wakefulness, or memory after sleep.",
-  "themes": [
+  "research": [
     {
-      "title": "Central regulation of ingestive behavior",
+      "id": "overview",
+      "title": "Overview",
       "studies": [
         {
-          "heading": "Satiation and meal size",
-          "body": "I study satiation, the process by which signals generated during eating bring a meal to an end. In the dorsal raphe nucleus (DRN) of the mouse brainstem, we identified neurons that produce the peptide cholecystokinin (CCK). These neurons track individual bites and integrate this rapid sensory feedback with slower signals from the gut and circulating hormones.\n\nActivating DRN CCK neurons reduced meal size without changing meal frequency. When we inhibited these neurons, mice ate larger meals but compensated by eating less often, leaving total food intake unchanged.",
+          "body": "How does the brain anticipate what the body will need?\n\nWe often stop eating long before we have absorbed most of the nutrients in a meal. At the first sign of danger, the heart can beat faster and the liver can release glucose in preparation for escape.\n\nI study how brainstem circuits combine feedback from the body with predictions based on experience. I ask how signals from the gut and bloodstream help the brain decide when to end a meal. During stress and recovery, I follow signals in the other direction, from the brain to the heart and liver.\n\nIn mice, I record neural activity alongside individual bites, heartbeats, and changes in blood glucose. By activating or silencing specific groups of neurons at different times, I can pinpoint when they influence meal size or the body’s response to stress."
+        }
+      ]
+    },
+    {
+      "id": "theme-1",
+      "title": "Central regulation of ingestive behavior",
+      "label": "Current work",
+      "studies": [
+        {
+          "heading": "From a single bite to satiation",
+          "body": "In the dorsal raphe nucleus (DRN) of the mouse brainstem, we identified neurons that produce the neuropeptide cholecystokinin (CCK). These neurons respond within seconds to individual bites and integrate this rapid feedback with slower signals from the gut and circulating hormones. Over minutes, their activity helps bring the meal to an end, a process called satiation.\n\nActivating DRN CCK neurons reduced meal size without changing how often mice ate. When we inhibited these neurons, mice ate larger meals. They compensated by eating less often, so total food intake stayed the same.",
           "papers": [
             [
-              "DRN CCK neurons and satiation · Cell, 2025",
+              "Cell, 2025",
               "10.1016/j.cell.2025.01.018"
             ]
           ]
         },
         {
-          "heading": "Meal timing and initiation",
-          "body": "In a separate study, we found that inhibitory neurons in the midbrain regulate the probability that a mouse will start a meal at any given moment. These neurons adjust that probability according to the animal’s need for food. This finding helps explain how hunger influences when an animal begins to eat.",
-          "papers": [],
+          "heading": "What the brain expects from a meal",
+          "body": "DRN CCK neurons respond even before the first bite. Once mice learn that a cue predicts food, the cue alone evokes a response. We also see a weaker response to a familiar food that provides no calories. I am testing whether mice learn to anticipate a food’s energy content and use that information to adjust meal size.",
+          "status": "In preparation"
+        },
+        {
+          "heading": "How hunger shapes meal timing",
+          "body": "We found that inhibitory neurons in the midbrain help determine how likely a mouse is to start eating at any given moment. As the animal’s need for food changes, these neurons adjust that probability.",
           "publication": [
-            "A probabilistic brainstem computation controlling meal initiation · In revision",
+            "In revision",
             2026
           ]
         }
       ]
     },
     {
+      "id": "theme-2",
       "title": "Brainstem control of cardiometabolic output",
+      "label": "Current work",
       "studies": [
         {
-          "heading": "Neural control of heart rhythm during stress",
-          "body": "When an animal detects a threat, its heart can beat faster while maintaining a regular rhythm. I investigate how a brief episode of stress can disrupt that rhythm in a susceptible heart.\n\nIn an unpublished study in mice, my colleagues and I traced a pathway that links the midbrain to the heart through a series of neural relays. Long-range projections from the midbrain carry signals to circuits that control sympathetic input to the heart.\n\nWithin seconds of seeing a shape that mimicked an approaching predator, genetically susceptible mice developed ventricular tachycardia, a dangerously fast rhythm that starts in the heart’s lower chambers. I am investigating whether the signals that trigger the first abnormal beat can be interrupted while preserving the body’s normal response to danger.",
-          "papers": []
-        },
-        {
-          "heading": "Coordinating circulation and glucose availability",
-          "body": "During acute stress, the brain can increase heart rate and stimulate the liver to release glucose. Together, these responses help deliver fuel to working muscles. Between meals, the liver continues to supply glucose even when the animal is at rest.\n\nI investigate whether the brainstem uses a common set of neurons to regulate heart rate and blood glucose. One way to distinguish shared and independent control is to study recovery from stress. I am interested in how the brain adjusts the supply of glucose as heart rate returns to baseline.",
-          "papers": []
+          "heading": "Coordinating the heart and liver during stress",
+          "body": "During acute stress, the liver releases glucose into the bloodstream and the heart beats faster, helping deliver fuel to working muscles. Do the same brainstem neurons drive both responses?\n\nOur preliminary pharmacological findings point to a pathway through sympathetic nerves that supply the liver. This pathway may allow the brain to mobilize glucose independently of adrenal hormones. In parallel, my colleagues in cardiology and I traced long-range projections from the midbrain to circuits that control sympathetic input to the heart.\n\nI am particularly interested in what happens as the threat passes. Does the signal that slows the heart also tell the liver to release less glucose, or can the brain adjust each response independently?",
+          "status": "In preparation"
         }
       ]
     },
     {
-      "title": "Neuromodulatory control of arousal and memory",
+      "id": "next-questions",
+      "title": "The next questions",
       "studies": [
         {
-          "heading": "Sustaining wakefulness",
-          "body": "Neurons in the hypothalamus release orexin, a peptide that promotes wakefulness, along with several other chemical messengers. I developed Orexin-Flp mice to isolate the contribution of orexin. When we activated these neurons in mice lacking orexin, the mice spent more time awake. Extending individual periods of wakefulness required orexin.",
+          "heading": "When does nutrient selectivity emerge?",
+          "body": "Weaning marks a shift from milk to a more varied diet. I am asking when DRN CCK neurons begin to respond differently to sugars, fats, and proteins, and whether the first foods an animal eats shape those responses."
+        },
+        {
+          "heading": "Which pathways carry signals from the gut?",
+          "body": "A meal rich in sugar and one rich in fat can provide the same number of calories. The gut can distinguish between them. I want to identify the pathways that carry these signals to the dorsal raphe and learn whether they preserve that distinction."
+        },
+        {
+          "heading": "Which signals from the body wake us?",
+          "body": "The sleeping brain continually adjusts breathing, circulation, and metabolism. Most of these adjustments leave sleep undisturbed. A sharp drop in blood glucose or a rise in carbon dioxide can wake us.\n\nWhat determines when the brain recruits the circuits that trigger awakening? This question matters in type 1 diabetes, where low blood glucose can go unnoticed overnight, and in obstructive sleep apnea, where repeated arousals disrupt sleep."
+        }
+      ]
+    },
+    {
+      "id": "theme-3",
+      "title": "Neuromodulatory control of arousal and memory",
+      "label": "Earlier work",
+      "studies": [
+        {
+          "heading": "What sustains wakefulness?",
+          "body": "During my doctoral research, I developed Orexin-Flp mice to distinguish the effects of orexin from those of other chemical messengers released by the same neurons. Activating these neurons increased the total time mice spent awake even in the absence of orexin. Extending individual periods of wakefulness required orexin.",
           "papers": [
             [
-              "Orexin and wake duration · eLife, 2019",
+              "eLife, 2019",
               "10.7554/eLife.44927"
             ]
           ]
         },
         {
-          "heading": "Transitions from sleep to wakefulness",
-          "body": "We found that serotonin inhibits orexin neurons directly and strengthens the inhibitory signals they receive from neurons that release GABA.\n\nIn a separate study, we identified a group of GABA neurons in the ventral tegmental area of the midbrain that directly inhibit orexin neurons. Silencing these midbrain neurons during rapid eye movement (REM) sleep had little effect on arousal. The same intervention during non-REM sleep rapidly awakened the mice.",
+          "heading": "Waking from sleep",
+          "body": "We identified neurons in the ventral tegmental area that release GABA and directly inhibit orexin neurons. Silencing these GABA neurons had little effect during rapid eye movement (REM) sleep. During non-REM sleep, the same intervention woke mice almost immediately.",
           "papers": [
             [
-              "Serotonergic inputs to orexin neurons · Scientific Reports, 2016",
-              "10.1038/srep36039"
-            ],
-            [
-              "Ventral tegmental GABA neurons · eLife, 2019",
+              "eLife, 2019",
               "10.7554/eLife.44928"
             ]
           ]
         },
         {
-          "heading": "Memory and forgetting during REM sleep",
-          "body": "We found that hypothalamic neurons producing melanin-concentrating hormone (MCH) contribute to forgetting during REM sleep. These neurons project to the hippocampus, a region important for memory.\n\nIn one experiment, mice explored an object before sleeping. We silenced MCH neurons only during REM sleep. On a later test, these mice were better able to distinguish the familiar object from a new one.",
+          "heading": "Forgetting during REM sleep",
+          "body": "A group of neurons in the hypothalamus produces melanin-concentrating hormone (MCH) and sends projections to the hippocampus. We found that these neurons contribute to active forgetting during REM sleep.",
           "papers": [
             [
-              "Hippocampal memory and REM sleep · Science, 2019",
+              "Science, 2019",
               "10.1126/science.aax9238"
             ]
           ]
+        }
+      ]
+    },
+    {
+      "id": "approach",
+      "title": "Approach",
+      "studies": [
+        {
+          "body": "I use single-cell and spatial transcriptomics to identify distinct neuronal populations. With intersectional genetics and viral tracing, I target these cells and map their connections.\n\nIn freely behaving mice, I record neural activity with fiber photometry and high-density electrophysiology. I then use optogenetics and chemogenetics to test how these circuits influence behavior and physiology. I pair quantitative behavioral analysis with ECG telemetry and continuous glucose monitoring."
         }
       ]
     }

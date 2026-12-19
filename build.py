@@ -80,8 +80,8 @@ note='<small>* Equal contribution.</small>'
 cv_pdf='Chowdhury-CV.pdf?v=4'
 download=link(cv_pdf,'Download CV',download=True)
 open_cv=link(cv_pdf,'Open PDF (4 pages)',new_tab=True)
-themes=s['themes']
-index=''.join(link(f'research.html#theme-{i}',t['title'],new_tab=True) for i,t in enumerate(themes,1))
+themes=[section for section in s['research'] if section['id'].startswith('theme-')]
+index=''.join(link('research.html#'+t['id'],t['title'],new_tab=True) for t in themes)
 summary=paragraphs(s['summary'])
 home_name=s.get('home_name',s['name'])
 identity=e(s['title']) if s['lab'] else e(home_name)+', <span>PhD</span>'
@@ -107,10 +107,14 @@ def study(entry):
         label,year=entry['publication']
         links.append(link('publications.html#year-'+str(year),label+' →'))
     refs='<div class="refs">'+''.join(links)+'</div>' if links else ''
-    return '<article>'+title+paragraphs(entry['body'])+refs+'</article>'
-research=block('Overview',paragraphs(s['overview']))
-for i,t in enumerate(themes,1):
-    research+=block(t['title'],''.join(map(study,t['studies'])),'theme-'+str(i))
+    status='<p class="status">'+e(entry['status'])+'</p>' if entry.get('status') else ''
+    return '<article>'+title+paragraphs(entry['body'])+refs+status+'</article>'
+def research_section(section):
+    label='<div class="label">'+e(section['label'])+'</div>' if section.get('label') else ''
+    title=label+heading(section['title'])
+    body=''.join(map(study,section['studies']))
+    return '<section class="block" id="'+e(section['id'])+'"><div>'+title+'</div><div>'+body+'</div></section>'
+research='\n'.join(map(research_section,s['research']))
 years=list(dict.fromkeys(x['year'] for x in pubs))
 papers='<div class="years">'+''.join(link('#year-'+str(y),str(y)) for y in years)+'</div>'+note
 papers+=''.join(block(str(y),''.join(map(paper,g)),'year-'+str(y)) for y,g in itertools.groupby(pubs,lambda x:x['year']))
@@ -155,10 +159,11 @@ for name,body in pages.items():
         if name=='CV':
             head=f'<div class="page-title"><h1>Curriculum vitae</h1><div class="links">{open_cv}{download}</div></div>'
         body=f'<div class="wrap inside {name.lower()}-page">{head}{body}</div>'
+    extra_css='<link rel="stylesheet" href="research.css">' if name=='Research' else ''
     Path(filename(name)).write_text(f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{display_name}, PhD | {name} · {title}</title><meta name="description" content="{description}">
-<link rel="stylesheet" href="style.css?v=12"></head><body>
+<link rel="stylesheet" href="style.css?v=12">{extra_css}</head><body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="wrap"><a class="brand" href="index.html" aria-label="{title} home"><span aria-hidden="true">SC</span>{title}</a><nav aria-label="Main">{nav}</nav></header>
 <main id="main">{body}</main>
