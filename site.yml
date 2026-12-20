@@ -149,7 +149,8 @@
           "id": "readouts",
           "heading": "Behavioral and physiological readouts",
           "body": "We measure how the interval between meals varies with the size of the preceding meal. During stress and recovery, we pair ECG telemetry with continuous glucose monitoring to ask whether heart rate and blood glucose rise and fall together.",
-          "diagram": "A mouse above an electrocardiogram trace."
+          "diagram_height": 106,
+          "diagram": "A mouse eats a small pellet held in its forepaws. Three more lie on the floor. The blue ECG and teal blood glucose curves below are schematic and use different time scales."
         }
       ]
     }

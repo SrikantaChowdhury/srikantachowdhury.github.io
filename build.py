@@ -98,7 +98,7 @@ if not s['lab']:
     home+='<section class="block"><div>'+heading('News')+link('news.html','All news →')+'</div><div>'+news_rows(news[:3],preview=True)+'</div></section>'
     home+=f"""<section class="block biography" id="biography">
 <h2>Biography</h2>
-<img class="portrait" src="assets/srikanta-chowdhury.jpg" alt="{e(home_name)}" width="1130" height="1130" decoding="async">
+<span class="portrait"><img src="assets/sri-chowdhury.webp" alt="{e(home_name)}" width="1130" height="1130" decoding="async"></span>
 <div>{bio}</div></section>"""
 def funder(item):
     asset=e(item['logo'])
@@ -134,7 +134,7 @@ research+=block('Research areas','<div class="index">'+''.join(map(project_link,
 projects='\n'.join(research_section(t) for t in s['research'] if t['id'] not in ('overview','approach'))
 def method(item):
     anchor=e(item['id'])
-    diagram=f'<img src="assets/methods/{anchor}.svg?v=5" alt="{e(item["diagram"])}" width="136" height="86">'
+    diagram=f'<img src="assets/methods/{anchor}.svg?v=6" alt="{e(item["diagram"])}" width="136" height="{item.get("diagram_height",86)}">'
     return (f'<section class="method" id="{anchor}">{diagram}'
             f'{heading(item["heading"])}{para(item["body"])}</section>')
 methods=areas['approach']
@@ -210,7 +210,7 @@ for name,body in pages.items():
     Path(filename(name)).write_text(f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{display_name}, PhD | {name} · {title}</title><meta name="description" content="{description}">
-<link rel="stylesheet" href="style.css?v=20">{extra_css}{behavior}</head><body>
+<link rel="stylesheet" href="style.css?v=21">{extra_css}{behavior}</head><body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="wrap"><a class="brand" href="index.html" aria-label="{title} home"><span aria-hidden="true">SC</span>{title}</a><nav aria-label="Main">{nav}</nav></header>{bar}
 <main id="main">{body}</main>
