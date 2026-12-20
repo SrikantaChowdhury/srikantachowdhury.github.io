@@ -129,7 +129,7 @@ research+=block('Research areas','<div class="index">'+''.join(map(project_link,
 projects='\n'.join(research_section(t) for t in s['research'] if t['id'] not in ('overview','approach'))
 def method(item):
     anchor=e(item['id'])
-    diagram=f'<img src="assets/methods/{anchor}.svg?v=4" alt="{e(item["diagram"])}" width="136" height="86">'
+    diagram=f'<img src="assets/methods/{anchor}.svg?v=5" alt="{e(item["diagram"])}" width="136" height="86">'
     return (f'<section class="method" id="{anchor}">{diagram}'
             f'{heading(item["heading"])}{para(item["body"])}</section>')
 methods=areas['approach']
@@ -195,19 +195,17 @@ for name,body in pages.items():
     description=e(s['descriptions'].get(name,s['descriptions']['Home']))
     if name!='Home':
         head=f'<h1>{e(name)}</h1>'
-        if name=='Approach':
-            head=f'<div class="methods-heading">{head}{para(methods["intro"])}</div>'
         if name=='CV':
             head=f'<div class="page-title"><h1>Curriculum vitae</h1><div class="links">{open_cv}{download}</div></div>'
         body=f'<div class="wrap inside {name.lower()}-page">{head}{body}</div>'
-    extra_css='<link rel="stylesheet" href="research.css?v=4">' if name in ('Research','Projects','Approach') else ''
+    extra_css='<link rel="stylesheet" href="research.css?v=5">' if name in ('Research','Projects','Approach') else ''
     behavior='<script src="navigation.js?v=2" defer></script>'
     if name=='Research':
         behavior+='<script src="research-links.js"></script>'
     Path(filename(name)).write_text(f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{display_name}, PhD | {name} · {title}</title><meta name="description" content="{description}">
-<link rel="stylesheet" href="style.css?v=17">{extra_css}{behavior}</head><body>
+<link rel="stylesheet" href="style.css?v=18">{extra_css}{behavior}</head><body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="wrap"><a class="brand" href="index.html" aria-label="{title} home"><span aria-hidden="true">SC</span>{title}</a><nav aria-label="Main">{nav}</nav></header>{bar}
 <main id="main">{body}</main>
