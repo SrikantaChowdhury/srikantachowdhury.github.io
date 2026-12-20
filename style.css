@@ -153,7 +153,7 @@ address{font-style:normal;margin:24px 0;line-height:1.7}
 }
 /* The research pages share a second level of navigation. */
 nav .in-research{text-decoration:underline}
-.research-bar{background:#f1f6fb;border-block:1px solid var(--line)}
+.research-bar{background:#fff;border-bottom:1px solid var(--line)}
 .research-bar nav{justify-content:flex-end;gap:clamp(22px,3vw,42px)}
 .research-bar a{min-height:43px;font-size:16px;position:relative;color:#365772;font-weight:530}
 .research-bar a[aria-current]{color:var(--blue);font-weight:650;text-decoration:none}

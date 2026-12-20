@@ -125,31 +125,31 @@
         {
           "id": "mapping",
           "heading": "Circuit mapping",
-          "body": "We use single-cell and spatial transcriptomics to identify brainstem cell types. With monosynaptic and polysynaptic viral tracing, we map their direct connections and follow the relays that link the brainstem to the heart and liver.",
+          "body": "Do pathways from the brainstem to the heart and liver share a relay? We map projections with AAV and CAV, identify direct inputs with monosynaptic rabies tracing, and follow polysynaptic pathways with PRV and HSV.",
           "diagram": "A direct connection above and a two-synapse pathway through one relay neuron below."
         },
         {
           "id": "recordings",
-          "heading": "In vivo imaging and recording",
-          "body": "We track neural activity in freely moving mice with calcium imaging, fiber photometry, and high-density electrophysiology. We align the recordings with food cues and individual bites to distinguish anticipation from feedback during a meal.",
-          "diagram": "Neurons in an imaging field above a calcium trace."
+          "heading": "In vivo imaging",
+          "body": "We follow dorsal raphe activity from the first cue that predicts food to the last bite of a meal. In freely moving mice, we align signals from fiber photometry and calcium imaging with the timing of each cue and bite.",
+          "diagram": "Neurons in an imaging field above a calcium signal that changes over time."
         },
         {
           "id": "manipulation",
           "heading": "Neuronal manipulation",
-          "body": "We test whether a circuit influences the likelihood of starting a meal, the amount eaten, or both. We use intersectional genetics to target specific neurons and optogenetics or chemogenetics to activate or silence them.",
+          "body": "Single-cell and spatial transcriptomics help us identify and locate distinct neuron types in the brainstem. We use intersectional genetics to target these cells and optogenetics or chemogenetics to test how they control meal timing and size.",
           "diagram": "An optical fiber illuminates one of two connected neurons."
         },
         {
           "id": "electrophysiology",
           "heading": "Slice electrophysiology",
-          "body": "To study arousal, we examine how inhibitory signals from the midbrain change the firing of orexin neurons. Whole-cell patch-clamp recordings in brain slices reveal the strength and timing of these inputs.",
-          "diagram": "A patch pipette records from a neuron receiving a synaptic input."
+          "body": "Orexin neurons in the hypothalamus help sustain wakefulness. Using whole-cell patch-clamp recordings in brain slices, we measure how strongly inputs from the ventral tegmental area inhibit these neurons.",
+          "diagram": "A glass patch pipette approaches the receiving neuron at a 45-degree angle."
         },
         {
           "id": "readouts",
           "heading": "Behavioral and physiological readouts",
-          "body": "We measure how the size of one meal influences the timing of the next. During stress and recovery, we pair ECG telemetry with continuous glucose monitoring to ask whether heart rate and blood glucose rise and fall together.",
+          "body": "We measure how the interval between meals varies with the size of the preceding meal. During stress and recovery, we pair ECG telemetry with continuous glucose monitoring to ask whether heart rate and blood glucose rise and fall together.",
           "diagram": "A mouse above an electrocardiogram trace."
         }
       ]

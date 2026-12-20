@@ -1,13 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="-16 0 120 76" stroke-linecap="round" stroke-linejoin="round" fill="none">
-  <title>Mouse and electrocardiogram</title>
-  <path d="M25 33C14 33 23 45 10 43S2 21 15 25" stroke="#102943" stroke-width="2.05"/>
-  <g stroke="#102943" stroke-width="2.35">
-    <path d="M35 43c-8 0-12-4-12-10 0-11 11-19 22-18 7 0 10 2 16 5 9 0 16 11 22 13-2 3-8 4-13 5-4 1-6 3-7 4l3 1H56l-2-3c-5 1-10 1-14 0" fill="#e0f2fd"/>
-    <path d="M35 43h12c-1-3-4-4-7-4 5-5 1-13-5-12" fill="#e0f2fd"/>
-    <path d="M57 26c-6-1-8-6-7-11s6-7 11-5 6 8 3 12" fill="#b5def8"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 136 86" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Behavior and physiology</title>
+  <desc>A mouse in profile above an ECG trace.</desc>
+  <path stroke="#102943" stroke-width="2.6" d="M44 40C38 41 35 49 24 49C15 49 7 43 9 35C11 26 23 28 21 20"/>
+  <g stroke="#102943" stroke-width="2.8">
+    <path d="M88 19C89 10 95 5 101 9S106 16 104 21" fill="#92caef"/>
+    <path d="M51 49C44 48 39 44 39 36C39 22 54 12 69 12C78 12 83 15 88 17C95 15 101 16 107 20C113 24 116 30 125 34Q126 36 122 38C116 41 106 40 98 43Q104 44 104 48H92L88 44C79 46 70 46 63 43" fill="#e0f2fd"/>
+    <path d="M51 49H71Q71 45 64 44C69 36 64 27 56 28" fill="#e0f2fd"/>
+    <path d="M92 27C84 26 80 20 81 13C82 6 89 3 95 6C101 9 101 16 98 21" fill="#b5def8"/>
   </g>
-  <g fill="#102943">
-    <circle cx="70" cy="28" r="1.9"/><circle cx="82.5" cy="33" r="1.85"/>
-  </g>
-  <path d="M6 61h8l4-3 4 6 4-13 4 18 4-9 6 1h10l4-3 4 6 4-13 4 18 4-9 6 1h6" stroke="#146ba9" stroke-width="2.5"/>
+  <circle cx="108" cy="28" r="2.45" fill="#102943"/>
+  <circle cx="124" cy="34.5" r="2.35" fill="#102943"/>
+  <path stroke="#146ba9" stroke-width="2.8" d="M17 70h8q4-7 8 0h4l2 4 4-16 4 21 3-9h4q5-9 10 0h11q4-7 8 0h4l2 4 4-16 4 21 3-9h4q5-9 10 0h5"/>
 </svg>
