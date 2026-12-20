@@ -1,6 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 136 86" fill="none" stroke-linecap="round" stroke-linejoin="round" role="img" aria-labelledby="imaging-title imaging-desc">
   <title id="imaging-title">In vivo calcium imaging</title>
-  <desc id="imaging-desc">The five short marks indicate pellet retrievals. Each is aligned with the beginning of a rise in the schematic calcium signal below.</desc>
-  <path stroke="#384e64" stroke-width="2.2" d="M22 12v10M36 12v10M52 12v10M82 12v10M99 12v10"/>
-  <path stroke="#146ba9" stroke-width="3" d="M7 69H22C24 69 24 40 27 40S30 56 36 56C38 56 38 33 41 33S45 53 52 53C54 53 54 30 57 30S61 68 80 68H82C84 68 84 40 87 40S91 57 99 57C101 57 101 34 104 34S109 69 126 69H129"/>
+  <desc id="imaging-desc">Two schematic calcium transients. The gray raster below shows seven pellet retrievals during the first meal and four during the second.</desc>
+  <path stroke="#146ba9" stroke-width="3" d="M7 56H17C23 56 22 13 29 13C36 13 32 56 64 56H79C85 56 84 20 91 20C98 20 94 56 123 56H129"/>
+  <g stroke="#898f96" stroke-width="1.9">
+    <path d="M20 65v9 M24 65v9 M28 65v9 M32 65v9 M36 65v9 M40 65v9 M44 65v9"/>
+    <path d="M82 65v9 M86 65v9 M90 65v9 M94 65v9"/>
+  </g>
 </svg>

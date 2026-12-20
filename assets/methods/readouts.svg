@@ -1,34 +1,29 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 136 137" fill="none" stroke-linecap="round" stroke-linejoin="round" role="img" aria-labelledby="readouts-title readouts-desc">
   <title id="readouts-title">Behavioral and physiological readouts</title>
-  <desc id="readouts-desc">A mouse sits upright on its haunches, holding a round food pellet at its mouth. Three pellets rest on the floor. Schematic ECG and glucose traces are shown below.</desc>
+  <desc id="readouts-desc">A mouse sits on its hind legs and nibbles a round pellet held between its forepaws. Three more pellets rest on the floor. A schematic ECG and glucose curve appear below.</desc>
   <defs><circle id="pellet" r="3.5" fill="#e6bf84"/></defs>
   <!-- Tail and far ear -->
-  <path fill="#102943" d="M46 70C34 74 27 84 15 79C5 75 6 64 15 60C20 58 26 54 22 48C21 47 20.2 47.8 21 49C23.7 54 17.4 56.8 13.5 58.5C3 63 1.7 77 14.2 81.5C27 87 38 76 47 73Z"/>
-  <g fill="#e0f2fd" stroke="#102943" stroke-width="2.45">
-    <path fill="#b5def8" d="M65 18C68 6 77 1 83 6C88 10 85 18 80 21Z"/>
-    <!-- Upright body and muzzle -->
-    <path d="M56 82C46 82 38 76 38 65C38 54 47 46 50 37L52 27C52 18 61 12 72 12C85 12 89 22 99 26Q103 28 99 32Q94 37 84 37Q77 37 81 43C86 51 86 59 83 66Q81 76 71 80L56 82Z"/>
-    <path d="M62 29C55 29 46 25 45 16C44 7 52 2 60 5C67 7 69 15 65 22" fill="#b5def8"/>
-    <path d="M52 18C50 12 56 9 60 14" stroke="#639ac6" stroke-width="1.8"/>
-    <!-- Rear foot and rounded haunch -->
-    <path d="M49 57C60 46 77 58 69 75L79 76Q86 76 86 82H55" />
-  </g>
-  <circle cx="82.5" cy="22.6" r="3.25" fill="#102943"/>
-  <circle cx="83.4" cy="21.6" r=".95" fill="#fff"/>
-  <ellipse cx="100.6" cy="27" rx="2.45" ry="1.95" transform="rotate(-12 100.6 27)" fill="#102943"/>
-  <!-- Whiskers -->
-  <g stroke="#44617a" stroke-width="1.05">
-    <path d="M96 24Q104 18.5 116.5 18"/>
-    <path d="M100 30Q111 28 120 29.3"/>
-    <path d="M97 33Q108 35 115 40"/>
-  </g>
-  <!-- Forepaws and food -->
-  <path d="M83 46L94 42Q100 39 100 42C100 46 93 49 83 51" fill="#b5def8" stroke="#102943" stroke-width="2.2"/>
-  <use href="#pellet" x="94.5" y="39"/>
-  <path d="M67 42Q72 45 80 45L88 40.5C90.7 38.7 94 42 92 45L85 51Q75 57 65 50" fill="#e0f2fd" stroke="#102943" stroke-width="2.3"/>
-  <use href="#pellet" x="96" y="79"/>
-  <use href="#pellet" x="108" y="79"/>
-  <use href="#pellet" x="124" y="79"/>
+  <path fill="#11344f" d="M54 69C39 71 31 83 16 78C4 74 5 64 12 58C18 53 26 55 28 47C28 56 18 55 13 60C7 65 8 73 17 75C31 79 40 66 51 65Z"/>
+  <path d="M73 18C75 9 81 4 87 7C92 9 92 15 88 21" fill="#afd3ed" stroke="#11344f" stroke-width="2.3"/>
+  <!-- Rump, arched back, neck and cheek -->
+  <path d="M58 80C44 81 36 73 36 62C36 51 42 42 51 35C57 30 57 26 62 20C68 12 79 10 88 16C95 20 97 29 107 34Q110 36 106 38Q100 41 91 40C87 41 87 48 87 52C87 65 79 75 68 78Z" fill="#aed5f1" stroke="#11344f" stroke-width="2.3"/>
+  <path d="M60 74C76 68 70 46 81 41Q85 39 94 39L89 40Q85 42 86 54Q84 71 68 77Z" fill="#ffffff"/>
+  <!-- Hind leg -->
+  <path d="M48 56C51 48 61 47 66 54C71 60 69 67 64 73Q74 73 83 77Q86 78 86 80H56" fill="#aed5f1" stroke="#11344f" stroke-width="2.3"/>
+  <!-- Ear, eye, nose and two fine whiskers -->
+  <path d="M66 30C57 30 49 19 52 11C54 5 61 3 67 7C74 11 74 17 71 23" fill="#8ec0e4" stroke="#11344f" stroke-width="2.35"/>
+  <path d="M63 24C57 20 55 14 59 11C63 8 70 14 67 20" fill="#5b92c0"/>
+  <circle cx="90" cy="26.5" r="3.5" fill="#11344f"/>
+  <circle cx="91" cy="25.6" r="1" fill="#fff"/>
+  <ellipse cx="107.5" cy="35" rx="2.4" ry="1.9" transform="rotate(-24 107.5 35)" fill="#11344f"/>
+  <path d="M99.8 33.5Q109.5 28.2 121.5 29M100.5 36.6Q114.2 36 124.3 41.6" stroke="#405970" stroke-width="1.12"/>
+  <!-- Food and paws -->
+  <path d="M87 53Q97 52 102 47Q105 45 103 43Q101 41 99 43L89 47" fill="#8ec0e4" stroke="#11344f" stroke-width="1.85"/>
+  <path d="M69 46C71 51 79 52 84 49L93 43Q95 41.5 97 44Q99 46 96 48L85 56Q77 61 68 55" fill="#aed5f1" stroke="#11344f" stroke-width="2.15"/>
+  <use href="#pellet" x="99" y="42.8"/>
+  <use href="#pellet" x="96" y="77.5"/>
+  <use href="#pellet" x="109" y="77.5"/>
+  <use href="#pellet" x="125" y="77.5"/>
   <g transform="translate(0 31)">
     <path stroke="#146ba9" stroke-width="2.8" d="M17 70h8q4-7 8 0h4l2 4 4-16 4 21 3-9h4q5-9 10 0h11q4-7 8 0h4l2 4 4-16 4 21 3-9h4q5-9 10 0h5"/>
     <!-- Conceptual glucose response, with a separate time scale from the ECG. -->

@@ -1,154 +1,184 @@
 [
   {
     "date": "2026",
-    "text": "Sri Chowdhury received Gold Recognition in the Galien Foundation’s Prix Galien Young Science Initiative."
+    "text": "Sri received Gold Recognition in the Prix Galien Young Science Initiative.",
+    "headline": "Prix Galien Gold Recognition"
   },
   {
     "date": "2026",
-    "text": "The New York Nutrition and Obesity Research Center awarded Sri a Pilot and Feasibility Grant for 2026–2027."
+    "text": "NYNORC awarded Sri a Pilot and Feasibility Grant for 2026–2027.",
+    "headline": "NYNORC pilot grant"
   },
   {
     "date": "2026",
-    "text": "Sri received a Translational Biomarkers Analytical Core Mini Pilot Award from the Columbia Diabetes Research Center. Supported by P30 DK063608."
+    "text": "Sri received a Mini Pilot Award from Columbia’s Diabetes Research Center.",
+    "headline": "Columbia DRC Mini Pilot Award"
   },
   {
     "date": "Aug 2026",
-    "text": "At the Hypothalamus Gordon Research Conference in Newry, Maine, Sri presented a poster on multisensory integration by brainstem CCK neurons."
+    "text": "Sri presented a poster on brainstem CCK neurons at the Hypothalamus GRC.",
+    "headline": "Hypothalamus GRC poster"
   },
   {
     "date": "May 2026",
-    "text": "At Cold Spring Harbor Laboratory’s Brain Body Physiology meeting, Sri presented a poster on brainstem peptidergic neurons and energy homeostasis.",
-    "label": "Brain Body Physiology meeting",
-    "url": "https://meetings.cshl.edu/posters/bbp26/bbp2026_AbstractBook.pdf#page=21"
+    "text": "Sri presented a poster on energy balance at Cold Spring Harbor’s Brain Body Physiology meeting.",
+    "label": "Brain Body Physiology",
+    "url": "https://meetings.cshl.edu/posters/bbp26/bbp2026_AbstractBook.pdf#page=21",
+    "headline": "Cold Spring Harbor poster"
   },
   {
     "date": "Jan 8, 2026",
-    "text": "Sri gave an invited lecture at the Research Institute of Environmental Medicine, Nagoya University, Japan.",
+    "text": "Sri gave an invited lecture at Nagoya University’s Research Institute of Environmental Medicine.",
     "label": "Research Institute of Environmental Medicine",
-    "url": "https://www.riem.nagoya-u.ac.jp/4/shinkei_yakuri/en/newslist.html"
+    "url": "https://www.riem.nagoya-u.ac.jp/4/shinkei_yakuri/en/newslist.html",
+    "headline": "Nagoya University lecture"
   },
   {
     "date": "Jan 7, 2026",
-    "text": "Sri delivered the seminar “From Satiety to Sleep” at the RIKEN Center for Biosystems Dynamics Research in Kobe, Japan.",
+    "text": "Sri presented “From Satiety to Sleep” at the RIKEN Center for Biosystems Dynamics Research.",
     "label": "From Satiety to Sleep",
-    "url": "https://www.bdr.riken.jp/en/meetings/seminars/seminar_15013.html"
+    "url": "https://www.bdr.riken.jp/en/meetings/seminars/seminar_15013.html",
+    "headline": "RIKEN seminar"
   },
   {
     "date": "2025",
-    "text": "AMED and the New York Academy of Sciences selected Sri as an Interstellar Initiative Fellow and awarded him the Global Team Science Award."
+    "text": "Sri became an Interstellar Initiative Fellow and received the Global Team Science Award.",
+    "headline": "Interstellar Initiative Fellowship"
   },
   {
     "date": "Dec 1, 2025",
-    "text": "Sri spoke about dorsal raphe neurons and the regulation of meal size and timing at the Harvard Brain Science Initiative’s gNeuro seminar.",
+    "text": "Sri spoke about meal size and timing at Harvard’s gNeuro seminar.",
     "label": "gNeuro seminar",
-    "url": "https://gneuro.brain.harvard.edu/past-events"
+    "url": "https://gneuro.brain.harvard.edu/past-events",
+    "headline": "Harvard gNeuro seminar"
   },
   {
     "date": "Nov 2025",
-    "text": "At Neuroscience 2025 in San Diego, Sri presented a poster on the regulation of meal size and received the Society for Neuroscience Trainee Professional Development Award."
+    "text": "Sri presented a poster on meal size and won the SfN Trainee Professional Development Award.",
+    "headline": "SfN trainee award and poster"
   },
   {
     "date": "Apr 16, 2025",
-    "text": "Sri presented his work on brainstem control of food intake and body weight at Columbia’s Department of Medicine Grand Rounds.",
-    "label": "Department of Medicine Grand Rounds",
-    "url": "https://visit.columbia.edu/events/medicine-grand-rounds-fellows-research-day-2"
+    "text": "Sri spoke about brainstem control of feeding at Columbia’s Medicine Grand Rounds.",
+    "label": "Medicine Grand Rounds",
+    "url": "https://visit.columbia.edu/events/medicine-grand-rounds-fellows-research-day-2",
+    "headline": "Columbia Grand Rounds"
   },
   {
     "date": "Feb 5, 2025",
     "text": "Cell published “Brainstem neuropeptidergic neurons link a neurohumoral axis to satiation.”",
     "label": "Brainstem neuropeptidergic neurons link a neurohumoral axis to satiation",
-    "url": "https://doi.org/10.1016/j.cell.2025.01.018"
+    "url": "https://doi.org/10.1016/j.cell.2025.01.018",
+    "headline": "Cell paper on satiation"
   },
   {
     "date": "Feb 5, 2025",
-    "text": "Columbia University Irving Medical Center featured the study in “These Neurons Send Order to Stop Eating.”",
+    "text": "Columbia featured Sri’s research in “These Neurons Send Order to Stop Eating.”",
     "label": "These Neurons Send Order to Stop Eating",
-    "url": "https://www.cuimc.columbia.edu/news/these-neurons-tell-mice-stop-eating"
+    "url": "https://www.cuimc.columbia.edu/news/these-neurons-tell-mice-stop-eating",
+    "headline": "Columbia highlights Cell study"
   },
   {
     "date": "2024",
-    "text": "The American Diabetes Association awarded Sri a Postdoctoral Fellowship for 2024–2027."
+    "text": "The American Diabetes Association awarded Sri a Postdoctoral Fellowship for 2024–2027.",
+    "headline": "ADA Postdoctoral Fellowship"
   },
   {
     "date": "2024",
-    "text": "Sri received a travel award and presented a poster on satiation at the Hypothalamus Gordon Research Conference in Lewiston, Maine."
+    "text": "Sri received a travel award and presented a poster on satiation at the Hypothalamus GRC.",
+    "headline": "Hypothalamus GRC award"
   },
   {
     "date": "Nov 2024",
-    "text": "Sri became an Associate Research Scientist in the Department of Medicine at Columbia University Irving Medical Center."
+    "text": "Sri became an Associate Research Scientist in Columbia’s Department of Medicine.",
+    "headline": "Columbia research appointment"
   },
   {
     "date": "2023",
-    "text": "Experimental Hematology published a collaborative study of immune and hematologic markers of COVID-19 severity in Bangladesh.",
-    "label": "immune and hematologic markers of COVID-19 severity",
-    "url": "https://doi.org/10.1016/j.exphem.2022.11.006"
+    "text": "Experimental Hematology published a study of markers of COVID-19 severity in Bangladesh.",
+    "label": "markers of COVID-19 severity",
+    "url": "https://doi.org/10.1016/j.exphem.2022.11.006",
+    "headline": "COVID-19 severity markers"
   },
   {
     "date": "2022",
-    "text": "Sri received a Russell Berrie Foundation Fellowship in Diabetes Research."
+    "text": "Sri received a Russell Berrie Foundation Fellowship in Diabetes Research.",
+    "headline": "Russell Berrie Fellowship"
   },
   {
     "date": "2022",
-    "text": "The University Grants Commission of Bangladesh awarded Sri its Gold Medal."
+    "text": "The University Grants Commission of Bangladesh awarded Sri its Gold Medal.",
+    "headline": "Bangladesh UGC Gold Medal"
   },
   {
     "date": "2022",
-    "text": "Frontiers in Neuroscience published a study of interactions between ventral tegmental GABA neurons and dorsal raphe serotonin neurons.",
-    "label": "interactions between ventral tegmental GABA neurons and dorsal raphe serotonin neurons",
-    "url": "https://doi.org/10.3389/fnins.2022.877054"
+    "text": "Frontiers in Neuroscience published a study of VTA GABA and dorsal raphe serotonin neurons.",
+    "label": "VTA GABA and dorsal raphe serotonin neurons",
+    "url": "https://doi.org/10.3389/fnins.2022.877054",
+    "headline": "GABA and serotonin circuits"
   },
   {
     "date": "2021",
-    "text": "Sri and Akihiro Yamanaka contributed the book chapter “Fiberless Optogenetics.”",
+    "text": "Sri and Akihiro Yamanaka coauthored the book chapter “Fiberless Optogenetics.”",
     "label": "Fiberless Optogenetics",
-    "url": "https://doi.org/10.1007/978-981-15-8763-4_26"
+    "url": "https://doi.org/10.1007/978-981-15-8763-4_26",
+    "headline": "Fiberless Optogenetics"
   },
   {
     "date": "2021",
-    "text": "Current Biology published a collaborative study of dorsal raphe serotonin neurons in model-based decision making.",
-    "label": "dorsal raphe serotonin neurons in model-based decision making",
-    "url": "https://doi.org/10.1016/j.cub.2021.03.048"
+    "text": "Current Biology published a study of dorsal raphe serotonin neurons in decision making.",
+    "label": "dorsal raphe serotonin neurons in decision making",
+    "url": "https://doi.org/10.1016/j.cub.2021.03.048",
+    "headline": "Serotonin and decision making"
   },
   {
     "date": "2020",
-    "text": "Sri joined the National Young Academy of Bangladesh."
+    "text": "Sri joined the National Young Academy of Bangladesh.",
+    "headline": "Young Academy membership"
   },
   {
     "date": "Nov 2020",
-    "text": "Science Advances published a collaborative study of circadian regulation of wakefulness by hypothalamic CRF neurons.",
-    "label": "circadian regulation of wakefulness",
-    "url": "https://doi.org/10.1126/sciadv.abd0384"
+    "text": "Science Advances published a study of how CRF neurons regulate wakefulness.",
+    "label": "how CRF neurons regulate wakefulness",
+    "url": "https://doi.org/10.1126/sciadv.abd0384",
+    "headline": "Wakefulness and CRF neurons"
   },
   {
     "date": "Sep 2020",
-    "text": "Sri joined Columbia University Irving Medical Center as a postdoctoral research fellow in the Department of Medicine."
+    "text": "Sri joined Alexander Nectow’s laboratory at Columbia as a postdoctoral research fellow.",
+    "headline": "Sri joins Columbia University"
   },
   {
     "date": "Sep 2019",
-    "text": "Science published a study of the role of REM sleep-active MCH neurons in forgetting hippocampus-dependent memories.",
-    "label": "REM sleep-active MCH neurons in forgetting",
-    "url": "https://doi.org/10.1126/science.aax9238"
+    "text": "Science published a study of how MCH neurons promote forgetting during REM sleep.",
+    "label": "how MCH neurons promote forgetting during REM sleep",
+    "url": "https://doi.org/10.1126/science.aax9238",
+    "headline": "REM sleep and forgetting"
   },
   {
     "date": "Jun 2019",
-    "text": "Sri and colleagues reported how GABA neurons in the ventral tegmental area regulate non-REM sleep in eLife.",
-    "label": "GABA neurons in the ventral tegmental area regulate non-REM sleep",
-    "url": "https://doi.org/10.7554/eLife.44928"
+    "text": "An eLife study showed how VTA GABA neurons regulate non-REM sleep.",
+    "label": "VTA GABA neurons regulate non-REM sleep",
+    "url": "https://doi.org/10.7554/eLife.44928",
+    "headline": "GABA neurons and sleep"
   },
   {
     "date": "Jun 2019",
-    "text": "A second eLife paper described the development of Orexin-Flp mice and the role of orexin in sustained wakefulness.",
+    "text": "An eLife study used Orexin-Flp mice to show how orexin sustains wakefulness.",
     "label": "Orexin-Flp mice",
-    "url": "https://doi.org/10.7554/eLife.44927"
+    "url": "https://doi.org/10.7554/eLife.44927",
+    "headline": "Orexin and wakefulness"
   },
   {
     "date": "Sep 2018",
-    "text": "Sri received his PhD in Neuroscience from Nagoya University, Japan."
+    "text": "Sri earned his PhD in Neuroscience from Nagoya University in Japan.",
+    "headline": "PhD from Nagoya University"
   },
   {
     "date": "Nov 2016",
-    "text": "Sri and Akihiro Yamanaka published their study of serotonergic regulation of inhibitory input to orexin neurons in Scientific Reports.",
-    "label": "serotonergic regulation of inhibitory input to orexin neurons",
-    "url": "https://doi.org/10.1038/srep36039"
+    "text": "Sri and Akihiro Yamanaka studied how serotonin affects inhibitory input to orexin neurons.",
+    "label": "how serotonin affects inhibitory input to orexin neurons",
+    "url": "https://doi.org/10.1038/srep36039",
+    "headline": "Serotonin and orexin neurons"
   }
 ]
