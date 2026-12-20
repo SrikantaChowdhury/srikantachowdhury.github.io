@@ -9,7 +9,11 @@
   "orcid": "https://orcid.org/0000-0002-2216-5960",
   "pubmed": "",
   "lab": false,
-  "bio": "Srikanta earned his PhD in Neuroscience from Nagoya University in Japan, where he trained with Akihiro Yamanaka. His graduate research on arousal and memory examined how chemical signals in the brain sustain wakefulness and shape which memories persist after sleep.\n\nSri then accepted a teaching position as an assistant professor in the Department of Biochemistry and Molecular Biology at the University of Chittagong in Bangladesh. He joined Columbia University in 2020 as a postdoctoral research fellow in the laboratory of Alexander Nectow. In 2024, he became an Associate Research Scientist in the Department of Medicine at Columbia University Irving Medical Center.\n\nHis research is supported by an American Diabetes Association Postdoctoral Fellowship and a Pilot and Feasibility Award from the New York Nutrition and Obesity Research Center.",
+  "bio": "Srikanta is a neurophysiologist studying bidirectional brain-body communication. He earned his PhD in Neuroscience from Nagoya University in Japan, where he trained with Akihiro Yamanaka. His graduate research identified how chemical signals in the brain sustain arousal and shape which memories persist after sleep.\n\nSri then accepted a teaching position in the Department of Biochemistry and Molecular Biology at the University of Chittagong in Bangladesh. He joined Columbia University in 2020 as a postdoctoral research fellow in Alexander Nectow's laboratory. In 2024, he became an Associate Research Scientist in the Department of Medicine at Columbia University Irving Medical Center.\n\nAs a postdoc, Sri identified and characterized brainstem peptidergic neurons in the mouse that track individual bites and help determine meal size. In a separate study, he and colleagues found that inhibitory neurons in the midbrain regulate the likelihood of starting a meal. More recently, Sri et al. traced long-range connections linking the midbrain to the heart via the autonomic nervous system that regulate stress-induced fuel mobilization and cardiac arrhythmia.\n\nHis research is supported by the American Diabetes Association, the Russell Berrie Fellowship, the New York Nutrition and Obesity Research Center, and Columbia University Diabetes Research Center (DRC).",
+  "bio_link": {
+    "label": "Columbia University Diabetes Research Center (DRC)",
+    "url": "https://www.vagelos.columbia.edu/departments-centers/diabetes-research-center-department-medicine"
+  },
   "research": [
     {
       "id": "overview",
@@ -156,7 +160,6 @@
     }
   ],
   "join": "",
-  "summary": "Sri is a neurophysiologist studying bidirectional brain-body communication. He recently identified neurons in the mouse brainstem that track individual bites and help determine meal size. In a separate study, he and his colleagues found that inhibitory neurons in the midbrain regulate the likelihood of starting a meal.\n\nMore recently, Sri and his colleagues traced long-range connections linking the midbrain to the heart through the autonomic nervous system. He investigates how the brain coordinates changes in heart function with the body’s metabolic needs.",
   "descriptions": {
     "Home": "Srikanta Chowdhury, PhD, studies how the brain regulates feeding, heart function, blood glucose, arousal, and memory at Columbia University Irving Medical Center.",
     "Research": "Sri Chowdhury investigates how neural circuits regulate food intake, how the brainstem controls heart function and blood glucose, and how neuromodulators shape arousal and memory.",

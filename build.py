@@ -76,13 +76,16 @@ news=read('news')
 email=link('mailto:'+s['email'] if s['email'] else '',s['email'])
 profiles=''.join(link(s[k],t) for k,t in [('scholar','Google Scholar'),('orcid','ORCID'),('pubmed','PubMed')] if s[k])
 bio=paragraphs(s['bio'])
+if s.get('bio_link'):
+    label=s['bio_link']['label']
+    if label not in s['bio']:
+        raise ValueError(f'Missing biography link label: {label}')
+    bio=bio.replace(e(label), '<strong>'+link(s['bio_link']['url'],label)+'</strong>', 1)
 note='<small>* Equal contribution.</small>'
 cv_pdf='Chowdhury-CV.pdf?v=4'
 download=link(cv_pdf,'Download CV',download=True)
 open_cv=link(cv_pdf,'Open PDF (4 pages)',new_tab=True)
 themes=[section for section in s['research'] if section['id'].startswith('theme-')]
-index=''.join(link('projects.html#'+t['id'],t['title'],new_tab=True) for t in themes)
-summary=paragraphs(s['summary'])
 home_name=s.get('home_name',s['name'])
 identity=e(s['title']) if s['lab'] else e(home_name)+', <span>PhD</span>'
 home=f"""<div class="hero"><div class="wrap split"><div>
@@ -91,7 +94,7 @@ home=f"""<div class="hero"><div class="wrap split"><div>
 <div class="position">{e(s['role'].split(', Columbia')[0]).replace(', Department','<br>Department')}</div></div>
 <div class="actions"><div class="links">{download}{email}</div><div class="profiles">{profiles}</div></div>
 </div></div>
-<div class="wrap"><section class="focus" aria-label="Research"><div>{summary}</div><div class="index">{index}</div></section>
+<div class="wrap">
 <section class="section"><div class="bar"><h2>Selected publications</h2>{link('publications.html','All publications →')}</div>
 <div class="features">{''.join(paper(x,True) for x in pubs if x['selected'])}</div>{note}</section>"""
 if not s['lab']:
@@ -194,7 +197,7 @@ for name,body in pages.items():
     nav,bar=page_navigation(name)
     title=e(s['title'])
     display_name=e(home_name if name=='Home' and not s['lab'] else s['name'])
-    description=e(s.get('descriptions',{}).get(name,s['summary'].split('\n\n')[0]))
+    description=e(s['descriptions'].get(name,s['descriptions']['Home']))
     if name!='Home':
         head=f'<h1>{e(name)}</h1>'
         if name=='Approach':
