@@ -22,7 +22,7 @@ header{padding:8px 0}
 .brand{font-size:20px;color:var(--ink);font-weight:650;letter-spacing:-.025em;gap:11px}
 .brand span{background:var(--ink);color:white;display:grid;place-items:center;border-radius:50%;width:35px;height:35px;font-size:15px;letter-spacing:-.02em}
 .links,.bar a,.years,.source,.map-links{font-size:16px}
-nav{font-size:18px;gap:28px;line-height:1.3}
+nav{font-size:19px;gap:clamp(36px,3.8vw,52px);line-height:1.3}
 nav a{display:flex;align-items:center;min-height:44px;color:var(--ink);font-weight:550;white-space:nowrap;text-underline-offset:.4em}
 nav a:hover,nav [aria-current],nav .in-research{color:var(--blue);text-decoration-thickness:2px;text-underline-offset:.4em}
 footer{background:#eff5fa;border-top:1px solid var(--line)}
@@ -95,7 +95,7 @@ address{font-style:normal;margin:24px 0;line-height:1.7}
 .locator .out{position:absolute;top:12px;right:12px;display:grid;place-items:center;background:#fff;font-size:20px;width:36px;height:36px;line-height:1;border-radius:5px;padding-right:5px;box-shadow:0 1px 5px #10294333}
 .locator a:hover .out{background:var(--ink);color:white}
 @media(max-width:1000px){
- nav{gap:20px}
+ header nav{gap:clamp(26px,3.5vw,35px)}
  .cuimc{width:286px}
  .position{font-size:15px}
  .cv-page .row{grid-template-columns:1fr;gap:4px}
@@ -116,7 +116,8 @@ address{font-style:normal;margin:24px 0;line-height:1.7}
  header{padding:9px 0 1px;gap:1px}
  .brand{font-size:18px;gap:8px}
  .brand span{width:30px;height:30px;font-size:13px}
- nav{font-size:17px;justify-content:space-between;width:100%;gap:0}
+ nav{justify-content:space-between;width:100%}
+ header nav{font-size:18px;gap:0}
  .contact{padding-top:26px}
  .features,.block,.cv-page .block,:is(.publications-page,.news-page) .block,.contact{grid-template-columns:1fr;gap:18px}
  .features,.contact{gap:26px}
@@ -135,7 +136,8 @@ address{font-style:normal;margin:24px 0;line-height:1.7}
  h3{font-size:20px}
 }
 @media(max-width:515px){
- nav{font-size:16px;letter-spacing:-.015em}
+ header.wrap,.research-bar nav.wrap{width:92%}
+ header nav{font-size:17px;letter-spacing:-.015em}
  .position{font-size:15px}.position::first-line{font-size:17px}
  .hero .links,.hero .profiles{font-size:14px}
  .cuimc{width:min(73vw,274px)}.hero h1{font-size:7.35vw;margin:9px 0 6px}
@@ -168,12 +170,14 @@ nav .in-research{text-decoration:underline}
 .research-options a:is(:hover,:focus-visible){background:#eff5fa;color:var(--blue);text-decoration:none}
 @media(max-width:780px){
  .research-bar nav{justify-content:space-between;gap:0}
- .research-bar a{font-size:clamp(14px,3.85vw,16px);min-height:42px}
+ .research-bar a{font-size:clamp(14px,3.8vw,16px);min-height:42px}
+ .research-options a{font-size:15px}
 }
 @media(max-width:374px){
- .research-bar nav{width:94%}
+ header.wrap,.research-bar nav.wrap{width:94%}
  .research-bar a{font-size:13.5px}
- header nav{font-size:15px}
+ header nav{font-size:clamp(15px,4.5vw,16px)}
+ .research-options a{font-size:14px}
 }
 
 /* Keep the funders' original artwork, with a shared baseline for captions. */

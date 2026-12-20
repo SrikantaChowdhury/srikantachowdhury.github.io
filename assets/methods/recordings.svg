@@ -1,9 +1,16 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 88 76" fill="none" stroke="#102943" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
-  <title>Calcium imaging field and activity trace</title>
-  <path d="M12 21V10h12m40 0h12v11M12 36v11h12m40 0h12V36"/>
-  <g stroke="none">
-    <g fill="#a2d4f6"><circle cx="30" cy="21" r="5.8"/><circle cx="46" cy="15" r="3.2"/><circle cx="57" cy="38" r="5.4"/><circle cx="21" cy="33" r="3"/></g>
-    <g fill="#156ca9"><circle cx="34" cy="37" r="4.6"/><circle cx="62" cy="21" r="4.2"/><circle cx="47" cy="28" r="6.1"/></g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 88 76" fill="none" stroke-linejoin="round" stroke-linecap="round">
+  <title>Imaged neurons and a calcium signal</title>
+  <path d="M9 19V8h12m46 0h12v11M9 33v11h12m46 0h12V33" stroke="#102943" stroke-width="2.5"/>
+  <g fill="#92caef">
+    <ellipse cx="26" cy="20" rx="6" ry="5" transform="rotate(-30 26 20)"/>
+    <circle cx="44" cy="13" r="3.4"/>
+    <ellipse cx="56" cy="36" rx="5" ry="4" transform="rotate(26 56 36)"/>
+    <circle cx="19" cy="34" r="2.9"/>
   </g>
-  <path d="M11 65h11c5 0 3-9 6-9s1 9 10 9h4c5 0 3-17 7-17 4 0 2 17 13 17h15" stroke="#146ba9"/>
+  <g fill="#146ba9">
+    <circle cx="33" cy="34" r="4.6"/>
+    <ellipse cx="64" cy="20" rx="4.5" ry="5.5" transform="rotate(32 64 20)"/>
+    <ellipse cx="47" cy="25" rx="6" ry="5" transform="rotate(-20 47 25)"/>
+  </g>
+  <path d="M8 65h10c4 0 3-12 6-12s2 12 12 12h3c5 0 3-20 7-20 5 0 3 20 20 20h14" stroke="#146ba9" stroke-width="2.5"/>
 </svg>

@@ -120,32 +120,37 @@
     {
       "id": "approach",
       "title": "Approach",
-      "intro": "I study how signals between neurons influence when a meal ends, how the heart responds to stress, and what wakes a sleeping animal.",
+      "intro": "We study how neural circuits shape meal timing and size, coordinate the heart and liver during stress, and regulate the transition from sleep to wakefulness.",
       "methods": [
         {
           "id": "mapping",
           "heading": "Circuit mapping",
-          "body": "I use single-cell and spatial transcriptomics to identify distinct types of neurons and locate them in the brainstem. Viral tracing reveals the pathways that carry signals into and out of each population."
+          "body": "We use single-cell and spatial transcriptomics to identify brainstem cell types. With monosynaptic and polysynaptic viral tracing, we map their direct connections and follow the relays that link the brainstem to the heart and liver.",
+          "diagram": "A direct connection above and a two-synapse pathway through one relay neuron below."
         },
         {
           "id": "recordings",
           "heading": "In vivo imaging and recording",
-          "body": "In freely moving mice, I track calcium signals with imaging and fiber photometry. High-density electrodes capture individual spikes. I align these recordings with each bite to see how neural activity changes over a meal."
+          "body": "We track neural activity in freely moving mice with calcium imaging, fiber photometry, and high-density electrophysiology. We align the recordings with food cues and individual bites to distinguish anticipation from feedback during a meal.",
+          "diagram": "Neurons in an imaging field above a calcium trace."
         },
         {
           "id": "manipulation",
           "heading": "Neuronal manipulation",
-          "body": "I use intersectional genetics to target specific neurons, then activate or silence them with optogenetics or chemogenetics. Activating cholecystokinin (CCK) neurons in the dorsal raphe reduced meal size without changing meal frequency."
+          "body": "We test whether a circuit influences the likelihood of starting a meal, the amount eaten, or both. We use intersectional genetics to target specific neurons and optogenetics or chemogenetics to activate or silence them.",
+          "diagram": "An optical fiber illuminates one of two connected neurons."
         },
         {
           "id": "electrophysiology",
           "heading": "Slice electrophysiology",
-          "body": "With whole-cell patch-clamp recordings in brain slices, I can test how one neuron affects another. We found that GABA neurons in the ventral tegmental area directly inhibit the orexin neurons that sustain wakefulness."
+          "body": "To study arousal, we examine how inhibitory signals from the midbrain change the firing of orexin neurons. Whole-cell patch-clamp recordings in brain slices reveal the strength and timing of these inputs.",
+          "diagram": "A patch pipette records from a neuron receiving a synaptic input."
         },
         {
           "id": "readouts",
           "heading": "Behavioral and physiological readouts",
-          "body": "I track individual bites, meal size, and the time between meals. During stress and recovery, I pair ECG telemetry with continuous glucose monitoring to ask whether heart rate and blood glucose return to baseline together."
+          "body": "We measure how the size of one meal influences the timing of the next. During stress and recovery, we pair ECG telemetry with continuous glucose monitoring to ask whether heart rate and blood glucose rise and fall together.",
+          "diagram": "A mouse above an electrocardiogram trace."
         }
       ]
     }
@@ -160,7 +165,7 @@
     "News": "Publications, invited seminars, conference presentations, grants, and awards from Sri Chowdhury’s research career.",
     "Contact": "Email, office address, and campus maps for Sri Chowdhury in the Department of Medicine at Columbia University Irving Medical Center.",
     "Projects": "Research projects on meal timing and satiation, brainstem control of the heart and liver, and the neural circuits of arousal and memory.",
-    "Approach": "Sri Chowdhury combines circuit mapping, in vivo imaging, neuronal manipulation, slice electrophysiology, and measurements of behavior and physiology."
+    "Approach": "How we trace, record, and test neural circuits in mice to study feeding, the response to stress, and the transition from sleep to wakefulness."
   },
   "campus_map": "https://www.cuimc.columbia.edu/about-us/explore-cuimc/visiting-cuimc/campus-map-cuimc",
   "map_alt": "630 West 168th Street is between Fort Washington Avenue and Broadway, west of the 168th Street subway station on the 1, A and C lines.",
