@@ -81,7 +81,7 @@ cv_pdf='Chowdhury-CV.pdf?v=4'
 download=link(cv_pdf,'Download CV',download=True)
 open_cv=link(cv_pdf,'Open PDF (4 pages)',new_tab=True)
 themes=[section for section in s['research'] if section['id'].startswith('theme-')]
-index=''.join(link('research.html#'+t['id'],t['title'],new_tab=True) for t in themes)
+index=''.join(link('projects.html#'+t['id'],t['title'],new_tab=True) for t in themes)
 summary=paragraphs(s['summary'])
 home_name=s.get('home_name',s['name'])
 identity=e(s['title']) if s['lab'] else e(home_name)+', <span>PhD</span>'
@@ -97,6 +97,12 @@ home=f"""<div class="hero"><div class="wrap split"><div>
 if not s['lab']:
     home+='<section class="block"><div>'+heading('News')+link('news.html','All news →')+'</div><div>'+news_rows(news[:3],preview=True)+'</div></section>'
     home+='<section class="block">'+heading('Biography')+'<div>'+bio+'</div></section>'
+def funder(item):
+    logo=f'<img class="logo-{e(item["logo"])}" src="assets/{e(item["logo"])}.svg" alt="{e(item["name"])}">'
+    label=f'<span class="funding-mark">{logo}</span>{e(item["award"])}'
+    return '<li>'+link(item['url'],label,markup=True)+'</li>'
+if s.get('funding'):
+    home+='<section class="funding" id="funding">'+heading('Funding')+'<ul>'+''.join(map(funder,s['funding']))+'</ul></section>'
 home+='</div>'
 def block(title,body,anchor=''):
     return f'<section class="block" id="{anchor or title.lower().replace(" ","-")}">{heading(title)}<div>{body}</div></section>'
@@ -114,7 +120,16 @@ def research_section(section):
     title=label+heading(section['title'])
     body=''.join(map(study,section['studies']))
     return '<section class="block" id="'+e(section['id'])+'"><div>'+title+'</div><div>'+body+'</div></section>'
-research='\n'.join(map(research_section,s['research']))
+areas={t['id']:t for t in s['research']}
+research=research_section(areas['overview'])
+def project_link(theme):
+    anchor=e(theme['id'])
+    return f'<a id="{anchor}" href="projects.html#{anchor}">{e(theme["title"])}<span aria-hidden="true">→</span></a>'
+research+=block('Research areas','<div class="index">'+''.join(map(project_link,themes))+'</div>','areas')
+projects='\n'.join(research_section(t) for t in s['research'] if t['id'] not in ('overview','approach'))
+methods=areas['approach']['studies'][0]['body'].split('\n\n')
+approach=block('Identifying cells and mapping circuits',para(methods[0]),'approach')
+approach+=block('Recording and testing circuit function',''.join(map(para,methods[1:])),'recordings')
 years=list(dict.fromkeys(x['year'] for x in pubs))
 papers='<div class="years">'+''.join(link('#year-'+str(y),str(y)) for y in years)+'</div>'+note
 papers+=''.join(block(str(y),''.join(map(paper,g)),'year-'+str(y)) for y,g in itertools.groupby(pubs,lambda x:x['year']))
@@ -134,7 +149,7 @@ contact=f"""<div class="contact">
   </div>
   <div class="locator">{link(maps,map_image,new_tab=True,markup=True)}</div>
 </div>"""
-pages={'Home':home,'Research':research,'Publications':papers,'CV':cv,'News':news_rows(news),'Contact':contact}
+pages={'Home':home,'Research':research,'Projects':projects,'Approach':approach,'Publications':papers,'CV':cv,'News':news_rows(news),'Contact':contact}
 for name in ['people','join']:
     if not s['lab']:
         Path(name+'.html').unlink(missing_ok=True)
@@ -143,14 +158,35 @@ if s['lab']:
     pages['Join']=para(s['join'])
 def filename(k):
     return ('index' if k=='Home' else k.lower())+'.html'
-navigation=[page for page in pages if page!='CV']
+research_tabs=('Research','Projects','Approach','Publications')
+navigation=[p for p in pages if p!='CV' and p not in research_tabs[1:]]
+def nav_link(page,active):
+    current=' aria-current="page"' if page==active else ''
+    return f'<a href="{filename(page)}"{current}>{e(page)}</a>'
+def page_navigation(active):
+    in_research=active in research_tabs
+    items=''
+    tabs=''.join(nav_link(k,active) for k in research_tabs)
+    for k in navigation:
+        if k!='Research':
+            items+=nav_link(k,active)
+        elif in_research:
+            items+='<a class="in-research" href="research.html">Research</a>'
+        else:
+            items+=f"""<div class="research-menu"><a href="research.html">Research</a>
+<details><summary aria-label="Research menu"><span aria-hidden="true"></span></summary>
+<div class="research-options">{tabs}</div></details></div>"""
+    bar=''
+    if in_research:
+        bar=f'<div class="research-bar"><nav class="wrap" aria-label="Research sections">{tabs}</nav></div>'
+    return items,bar
 copyright_year=datetime.now().year
 footer=f"""<footer><div class="wrap footer-inner">
 <small>© {copyright_year} {e(home_name)}, PhD</small>
 <div class="profiles">{profiles}</div>
 </div></footer>"""
 for name,body in pages.items():
-    nav=''.join(f'<a href="{filename(k)}"'+(' aria-current="page"' if k==name else '')+'>'+k+'</a>' for k in navigation)
+    nav,bar=page_navigation(name)
     title=e(s['title'])
     display_name=e(home_name if name=='Home' and not s['lab'] else s['name'])
     description=e(s.get('descriptions',{}).get(name,s['summary'].split('\n\n')[0]))
@@ -159,12 +195,15 @@ for name,body in pages.items():
         if name=='CV':
             head=f'<div class="page-title"><h1>Curriculum vitae</h1><div class="links">{open_cv}{download}</div></div>'
         body=f'<div class="wrap inside {name.lower()}-page">{head}{body}</div>'
-    extra_css='<link rel="stylesheet" href="research.css">' if name=='Research' else ''
+    extra_css='<link rel="stylesheet" href="research.css?v=2">' if name in ('Research','Projects','Approach') else ''
+    behavior='<script src="navigation.js" defer></script>' if name not in research_tabs else ''
+    if name=='Research':
+        behavior='<script src="research-links.js"></script>'
     Path(filename(name)).write_text(f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{display_name}, PhD | {name} · {title}</title><meta name="description" content="{description}">
-<link rel="stylesheet" href="style.css?v=13">{extra_css}</head><body>
+<link rel="stylesheet" href="style.css?v=14">{extra_css}{behavior}</head><body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="wrap"><a class="brand" href="index.html" aria-label="{title} home"><span aria-hidden="true">SC</span>{title}</a><nav aria-label="Main">{nav}</nav></header>
+<header class="wrap"><a class="brand" href="index.html" aria-label="{title} home"><span aria-hidden="true">SC</span>{title}</a><nav aria-label="Main">{nav}</nav></header>{bar}
 <main id="main">{body}</main>
 {footer}</body></html>""")

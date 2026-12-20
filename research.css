@@ -1,10 +1,10 @@
-.research-page .label {margin:0 0 .6rem;letter-spacing:.11em}
-.research-page p {text-wrap:pretty}
+:is(.research-page,.projects-page,.approach-page) .label {margin:0 0 .6rem;letter-spacing:.11em}
+:is(.research-page,.projects-page,.approach-page) p {text-wrap:pretty}
 #overview p:first-child {font-size:clamp(22px,2.1vw,28px);font-weight:610;letter-spacing:-.023em;line-height:1.25;text-wrap:balance;margin:0 0 .8em}
-.research-page .status,.research-page .refs {font-size:16px;line-height:1.5}
-.research-page .status {color:var(--muted);font-style:italic}
-.research-page article:has(>.status) p:nth-last-child(2),.research-page article:has(>.refs) p:nth-last-child(2){margin-bottom:.65em}
-.research-page .block {row-gap:20px}
+:is(.research-page,.projects-page,.approach-page) .status,:is(.research-page,.projects-page,.approach-page) .refs {font-size:16px;line-height:1.5}
+:is(.research-page,.projects-page,.approach-page) .status {color:var(--muted);font-style:italic}
+:is(.research-page,.projects-page,.approach-page) article:has(>.status) p:nth-last-child(2),:is(.research-page,.projects-page,.approach-page) article:has(>.refs) p:nth-last-child(2){margin-bottom:.65em}
+:is(.research-page,.projects-page,.approach-page) .block {row-gap:20px}
 @media print {
  header,nav,footer,.skip{display:none}
  .block {display:block;padding:15pt 0}
@@ -14,7 +14,16 @@
  .inside{padding:0}
  h3{font-size:13pt}
  #overview p:first-child{font-size:14pt}
- .research-page .refs,.research-page .status{font-size:10pt}
+ :is(.research-page,.projects-page,.approach-page) .refs,:is(.research-page,.projects-page,.approach-page) .status{font-size:10pt}
  h2, h3, .label {break-after:avoid}
  article{break-inside:avoid}
 }
+
+#areas .index a{padding:17px 0;line-height:1.5;font-size:18px}
+#areas .index a:first-child{border:0;padding-top:0}
+#areas .index a:last-child{border:0;padding-bottom:0}
+#areas .index{grid-auto-rows:auto}
+#areas .index span{color:var(--blue)}
+.projects-page .block{scroll-margin-top:22px}
+@media(max-width:780px){#areas .index a{font-size:17px}}
+@media print{.research-bar{display:none}}

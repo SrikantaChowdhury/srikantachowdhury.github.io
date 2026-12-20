@@ -135,7 +135,9 @@
     "Publications": "Scientific publications by Sri Chowdhury and colleagues on feeding, sleep, wakefulness, and memory, with links to the original studies.",
     "CV": "View or download Srikanta Chowdhury’s four-page curriculum vitae, including his education, appointments, publications, research funding, and mentoring.",
     "News": "Publications, invited seminars, conference presentations, grants, and awards from Sri Chowdhury’s research career.",
-    "Contact": "Email, office address, and campus maps for Sri Chowdhury in the Department of Medicine at Columbia University Irving Medical Center."
+    "Contact": "Email, office address, and campus maps for Sri Chowdhury in the Department of Medicine at Columbia University Irving Medical Center.",
+    "Projects": "Research projects on meal timing and satiation, brainstem control of the heart and liver, and the neural circuits of arousal and memory.",
+    "Approach": "How Sri Chowdhury combines neural recordings, genetic targeting, circuit tracing, and physiological measurements to study brain–body communication."
   },
   "campus_map": "https://www.cuimc.columbia.edu/about-us/explore-cuimc/visiting-cuimc/campus-map-cuimc",
   "map_alt": "630 West 168th Street is between Fort Washington Avenue and Broadway, west of the 168th Street subway station on the 1, A and C lines.",
@@ -163,6 +165,26 @@
       "title": "Academy membership",
       "date": "2020",
       "body": "Selected for membership in the National Young Academy of Bangladesh."
+    }
+  ],
+  "funding": [
+    {
+      "name": "American Diabetes Association",
+      "logo": "ada",
+      "award": "Postdoctoral Fellowship",
+      "url": "https://professional.diabetes.org/research-grants/current-funding-opportunities/postdoctoral-fellowships"
+    },
+    {
+      "name": "Columbia University New York Nutrition and Obesity Research Center",
+      "logo": "nynorc",
+      "award": "Pilot and Feasibility Award",
+      "url": "https://www.nynorc.cuimc.columbia.edu/funding-opportunities/pilot-and-feasibility-program-obesity"
+    },
+    {
+      "name": "Columbia University Diabetes Research Center",
+      "logo": "columbia-drc",
+      "award": "Mini Pilot Award",
+      "url": "https://www.vagelos.columbia.edu/departments-centers/diabetes-research-center/core-facilities-and-services/translational-biomarker-analysis-diabetes-hormone-metabolites"
     }
   ]
 }

@@ -24,7 +24,7 @@ header{padding:16px 0}
 .links,.bar a,.years,.source,.map-links{font-size:16px}
 nav{font-size:18px;gap:28px;line-height:1.3}
 nav a{display:flex;align-items:center;min-height:44px;color:var(--ink);font-weight:550;white-space:nowrap;text-underline-offset:.4em}
-nav a:hover,nav [aria-current]{color:var(--blue);text-decoration-thickness:2px;text-underline-offset:.4em}
+nav a:hover,nav [aria-current],nav .in-research{color:var(--blue);text-decoration-thickness:2px;text-underline-offset:.4em}
 footer{background:#eff5fa;border-top:1px solid var(--line)}
 .footer-inner{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px 28px;padding-block:20px}
 .footer-inner small{color:var(--ink);font-size:16px;font-weight:500}
@@ -141,6 +141,54 @@ address{font-style:normal;margin:24px 0;line-height:1.7}
  .footer-inner{flex-direction:column;align-items:flex-start;gap:0;padding-block:20px 14px}
  .footer-inner small,.footer-inner .profiles{font-size:15px}
 }
+/* The research pages share a second level of navigation. */
+nav .in-research{text-decoration:underline}
+.research-bar{background:#f1f6fb;border-block:1px solid var(--line)}
+.research-bar nav{justify-content:flex-end;gap:clamp(22px,3vw,42px)}
+.research-bar a{min-height:49px;font-size:16px;position:relative;color:#365772;font-weight:530}
+.research-bar a[aria-current]{color:var(--blue);font-weight:650;text-decoration:none}
+.research-bar a[aria-current]::after{content:"";position:absolute;inset:auto 0 -1px;height:3px;background:var(--blue)}
+.research-menu,.research-menu summary{display:flex;align-items:center}
+.research-menu{position:relative}
+.research-menu summary{cursor:pointer;list-style:none;justify-content:center;width:30px;min-height:44px;margin-right:-8px;color:var(--ink)}
+.research-menu summary::-webkit-details-marker{display:none}
+.research-menu summary span{width:8px;height:8px;transform:translateY(-2px) rotate(45deg);border:solid currentColor;border-width:0 1.7px 1.7px 0}
+.research-menu details[open] summary span{transform:translateY(2px) rotate(225deg)}
+.research-menu:has(details[open])>a,.research-menu summary:hover{color:var(--blue)}
+.research-options{position:absolute;top:100%;left:50%;transform:translateX(-50%);z-index:5;background:white;border:1px solid var(--line);box-shadow:0 8px 24px #1029431c;border-radius:8px;min-width:190px;padding:6px}
+.research-options a{font-size:16px;padding-inline:14px;border-radius:4px}
+.research-options a:is(:hover,:focus-visible){background:#eff5fa;color:var(--blue);text-decoration:none}
+.funding{border-top:1px solid var(--line);padding:38px 0 46px}
+.funding h2{font-size:clamp(24px,2.1vw,28px)}
+.funding ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3.5%;list-style:none;margin:28px 0 0;padding:0}
+.funding a{display:block;text-align:center;font-size:16px;font-weight:530;line-height:1.5}
+.funding-mark{display:flex;justify-content:center;align-items:center;height:90px;margin-bottom:19px}
+.funding img{display:block;height:auto;max-width:96%}
+.logo-ada{width:194px}
+.logo-nynorc{width:265px}
+.logo-columbia-drc{width:253px}
+@media(max-width:880px){
+ .funding ul{gap:2%}
+ .funding a{font-size:15px}
+ .funding .logo-ada{max-width:70%}
+ .funding-mark{height:77px}
+}
+@media(max-width:780px){
+ .research-bar nav{justify-content:space-between;gap:0}
+ .research-bar a{font-size:clamp(14px,3.85vw,16px);min-height:46px}
+}
+@media(max-width:700px){
+ .funding{padding:28px 0 36px}
+ .funding ul{grid-template-columns:1fr;gap:35px;margin-top:26px}
+ .funding-mark{height:auto;margin-bottom:12px}
+ .funding a{font-size:16px}
+ .funding img{max-width:92%}
+ .logo-ada{width:177px}
+ .logo-nynorc{width:248px}
+ .logo-columbia-drc{width:237px}
+}
 @media(max-width:374px){
- nav a[href="index.html"]{display:none}
+ .research-bar nav{width:94%}
+ .research-bar a{font-size:13.5px}
+ header nav{font-size:15px}
 }
