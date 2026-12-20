@@ -76,11 +76,6 @@ news=read('news')
 email=link('mailto:'+s['email'] if s['email'] else '',s['email'])
 profiles=''.join(link(s[k],t) for k,t in [('scholar','Google Scholar'),('orcid','ORCID'),('pubmed','PubMed')] if s[k])
 bio=paragraphs(s['bio'])
-if s.get('bio_link'):
-    label=s['bio_link']['label']
-    if label not in s['bio']:
-        raise ValueError(f'Missing biography link label: {label}')
-    bio=bio.replace(e(label), '<strong>'+link(s['bio_link']['url'],label)+'</strong>', 1)
 note='<small>* Equal contribution.</small>'
 cv_pdf='Chowdhury-CV.pdf?v=4'
 download=link(cv_pdf,'Download CV',download=True)
