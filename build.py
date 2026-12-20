@@ -83,10 +83,12 @@ open_cv=link(cv_pdf,'Open PDF (4 pages)',new_tab=True)
 themes=[section for section in s['research'] if section['id'].startswith('theme-')]
 home_name=s.get('home_name',s['name'])
 identity=e(s['title']) if s['lab'] else e(home_name)+', <span>PhD</span>'
-home=f"""<div class="hero"><div class="wrap split"><div>
+position, _, department = s['role'].split(', Columbia')[0].partition(', Department')
+affiliation = f'<span>Department{e(department)}</span>' if department else ''
+home=f"""<div class="hero wrap"><div class="split"><div>
 <img class="cuimc" src="assets/cuimc.svg" width="516" height="45" alt="Columbia University Irving Medical Center">
 <h1>{identity}</h1>
-<div class="position">{e(s['role'].split(', Columbia')[0]).replace(', Department','<br>Department')}</div></div>
+<div class="position">{e(position)}{affiliation}</div></div>
 <div class="actions"><div class="links">{download}{email}</div><div class="profiles">{profiles}</div></div>
 </div></div>
 <div class="wrap">
@@ -94,7 +96,10 @@ home=f"""<div class="hero"><div class="wrap split"><div>
 <div class="features">{''.join(paper(x,True) for x in pubs if x['selected'])}</div>{note}</section>"""
 if not s['lab']:
     home+='<section class="block"><div>'+heading('News')+link('news.html','All news →')+'</div><div>'+news_rows(news[:3],preview=True)+'</div></section>'
-    home+='<section class="block">'+heading('Biography')+'<div>'+bio+'</div></section>'
+    home+=f"""<section class="block biography" id="biography">
+<h2>Biography</h2>
+<img class="portrait" src="assets/srikanta-chowdhury.jpg" alt="{e(home_name)}" width="1130" height="1130" decoding="async">
+<div>{bio}</div></section>"""
 def funder(item):
     asset=e(item['logo'])
     logo=f'<img src="assets/{asset}" alt="{e(item["name"])}" loading="lazy">'
@@ -205,7 +210,7 @@ for name,body in pages.items():
     Path(filename(name)).write_text(f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{display_name}, PhD | {name} · {title}</title><meta name="description" content="{description}">
-<link rel="stylesheet" href="style.css?v=18">{extra_css}{behavior}</head><body>
+<link rel="stylesheet" href="style.css?v=19">{extra_css}{behavior}</head><body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="wrap"><a class="brand" href="index.html" aria-label="{title} home"><span aria-hidden="true">SC</span>{title}</a><nav aria-label="Main">{nav}</nav></header>{bar}
 <main id="main">{body}</main>

@@ -33,16 +33,16 @@ footer{background:#eff5fa;border-top:1px solid var(--line)}
 .profiles{font-size:15px;gap:18px}
 .links{gap:14px;align-items:flex-start;flex-direction:column}
 .links a[download]{background:var(--ink);color:white;padding:10px 17px;border-radius:5px;font-weight:600}
-.hero{background:#112f4d;color:white}
+.hero{background:#112f4d;color:white;border-radius:6px}
 .split,.block,.features,.row,.contact{display:grid}
-.split{grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:28px;padding:21px 0}
+.split{grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:24px;padding:17px clamp(20px,2.5vw,32px)}
 .label{font-size:12px;text-transform:uppercase;letter-spacing:.105em;font-weight:670;color:var(--blue)}
 .cuimc{display:block;width:min(323px,100%);height:auto}
 .hero a,.hero .out,.hero h1 span{color:var(--sky)}
-.hero h1{font-size:min(4.45vw,54px);line-height:1.1;margin:11px 0 7px;white-space:nowrap}
+.hero h1{font-size:min(3.65vw,44px);line-height:1.1;margin:9px 0 6px;white-space:nowrap}
 .hero h1 span{font-size:.5em;letter-spacing:-.02em;white-space:nowrap}
-.position{color:#e0eef9;font-size:16px;line-height:1.45}
-.position::first-line{font-size:18px;color:white;font-weight:550}
+.position{font-size:18px;line-height:1.45;color:white;font-weight:550}
+.position span{display:block;text-wrap:balance;color:#e0eef9;font-size:16px;font-weight:400}
 .actions{border-left:1px solid #4c6680;padding:4px 0 4px clamp(22px,4vw,60px)}
 .hero .links{gap:9px}
 .hero .profiles{margin-top:6px}
@@ -51,7 +51,10 @@ footer{background:#eff5fa;border-top:1px solid var(--line)}
 .index a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;border-top:1px solid var(--line);color:var(--ink);padding:10px 0;font-size:17px;font-weight:570;line-height:1.45;text-wrap:balance}
 .index a:last-child{border-bottom:1px solid var(--line)}
 .section{padding:40px 0}
-.hero + .wrap .block p{text-wrap:pretty}
+.biography p{text-wrap:pretty}
+.biography.block{grid-template-rows:auto 1fr;row-gap:20px}
+.biography .portrait{display:block;width:min(100%,282px);height:auto;grid-column:1;grid-row:2;border-radius:6px}
+.biography>div{grid-column:2;grid-row:1/3}
 .features{grid-template-columns:repeat(3,minmax(0,1fr));gap:3.5%;margin:29px 0 18px}
 article{padding:20px 0;border-top:1px solid var(--line)}
 .features article{border-top:2px solid var(--blue);padding:17px 0 0}
@@ -94,14 +97,14 @@ address{font-style:normal;margin:24px 0;line-height:1.7}
 @media(max-width:1000px){
  header nav{gap:clamp(26px,3.5vw,35px)}
  .cuimc{width:286px}
- .position{font-size:15px}
+ .position span{font-size:15px}
  .cv-page .row{grid-template-columns:1fr;gap:4px}
  .contact{gap:3%;grid-template-columns:minmax(0,43%) minmax(0,1fr)}
 }
 @media(max-width:880px){
- .split{grid-template-columns:1fr;gap:14px;padding:19px 0}
+ .split{grid-template-columns:1fr;gap:12px;padding:16px 20px}
  .actions{border:0;padding:0}
- .hero h1{font-size:min(7.2vw,44px)}
+ .hero h1{font-size:min(6.45vw,36px)}
  .hero .links{flex-direction:row;align-items:center;gap:10px 18px}
  .hero .profiles{margin-top:7px}
  .index{grid-auto-rows:auto}
@@ -117,6 +120,9 @@ address{font-style:normal;margin:24px 0;line-height:1.7}
  .contact{padding-top:26px}
  .features,.block,.cv-page .block,:is(.publications-page,.news-page) .block,.contact{grid-template-columns:1fr;gap:18px}
  .features,.contact{gap:26px}
+ .biography.block{display:flow-root}
+ .biography h2{margin-bottom:18px}
+ .biography .portrait{float:left;width:32%;margin:0 23px 12px 0}
  .section{padding:32px 0}
  .inside{padding:19px 0 32px}
  .block,:is(.publications-page,.news-page) .block{padding:26px 0}
@@ -131,12 +137,17 @@ address{font-style:normal;margin:24px 0;line-height:1.7}
  .locator .out{width:30px;height:30px;top:8px;right:8px;font-size:17px}
  h3{font-size:20px}
 }
+@media(max-width:560px){
+ .biography .portrait{float:none;width:min(64%,232px);margin:0 auto 20px}
+}
 @media(max-width:515px){
  header.wrap,.research-bar nav.wrap{width:92%}
  header nav{font-size:17px;letter-spacing:-.015em}
- .position{font-size:15px}.position::first-line{font-size:17px}
+ .position{font-size:17px}
  .hero .links,.hero .profiles{font-size:14px}
- .cuimc{width:min(73vw,274px)}.hero h1{font-size:7.35vw;margin:9px 0 6px}
+ .hero.wrap{width:92%}
+ .split{padding:15px 14px}
+ .cuimc{width:min(68vw,256px)}.hero h1{font-size:6.5vw;margin:8px 0 5px}
  .hero .links a[download]{padding:6px 10px}
  .hero .links{gap:6px 12px}
  .map-links{font-size:15px;column-gap:16px}
