@@ -120,9 +120,32 @@
     {
       "id": "approach",
       "title": "Approach",
-      "studies": [
+      "intro": "I study how signals between neurons influence when a meal ends, how the heart responds to stress, and what wakes a sleeping animal.",
+      "methods": [
         {
-          "body": "I use single-cell and spatial transcriptomics to identify distinct neuronal populations. With intersectional genetics and viral tracing, I target these cells and map their connections.\n\nIn freely behaving mice, I record neural activity with fiber photometry and high-density electrophysiology. I then use optogenetics and chemogenetics to test how these circuits influence behavior and physiology. I pair quantitative behavioral analysis with ECG telemetry and continuous glucose monitoring."
+          "id": "mapping",
+          "heading": "Circuit mapping",
+          "body": "I use single-cell and spatial transcriptomics to identify distinct types of neurons and locate them in the brainstem. Viral tracing reveals the pathways that carry signals into and out of each population."
+        },
+        {
+          "id": "recordings",
+          "heading": "In vivo imaging and recording",
+          "body": "In freely moving mice, I track calcium signals with imaging and fiber photometry. High-density electrodes capture individual spikes. I align these recordings with each bite to see how neural activity changes over a meal."
+        },
+        {
+          "id": "manipulation",
+          "heading": "Neuronal manipulation",
+          "body": "I use intersectional genetics to target specific neurons, then activate or silence them with optogenetics or chemogenetics. Activating cholecystokinin (CCK) neurons in the dorsal raphe reduced meal size without changing meal frequency."
+        },
+        {
+          "id": "electrophysiology",
+          "heading": "Slice electrophysiology",
+          "body": "With whole-cell patch-clamp recordings in brain slices, I can test how one neuron affects another. We found that GABA neurons in the ventral tegmental area directly inhibit the orexin neurons that sustain wakefulness."
+        },
+        {
+          "id": "readouts",
+          "heading": "Behavioral and physiological readouts",
+          "body": "I track individual bites, meal size, and the time between meals. During stress and recovery, I pair ECG telemetry with continuous glucose monitoring to ask whether heart rate and blood glucose return to baseline together."
         }
       ]
     }
@@ -137,7 +160,7 @@
     "News": "Publications, invited seminars, conference presentations, grants, and awards from Sri Chowdhury’s research career.",
     "Contact": "Email, office address, and campus maps for Sri Chowdhury in the Department of Medicine at Columbia University Irving Medical Center.",
     "Projects": "Research projects on meal timing and satiation, brainstem control of the heart and liver, and the neural circuits of arousal and memory.",
-    "Approach": "How Sri Chowdhury combines neural recordings, genetic targeting, circuit tracing, and physiological measurements to study brain–body communication."
+    "Approach": "Sri Chowdhury combines circuit mapping, in vivo imaging, neuronal manipulation, slice electrophysiology, and measurements of behavior and physiology."
   },
   "campus_map": "https://www.cuimc.columbia.edu/about-us/explore-cuimc/visiting-cuimc/campus-map-cuimc",
   "map_alt": "630 West 168th Street is between Fort Washington Avenue and Broadway, west of the 168th Street subway station on the 1, A and C lines.",
@@ -170,21 +193,34 @@
   "funding": [
     {
       "name": "American Diabetes Association",
-      "logo": "ada",
-      "award": "Postdoctoral Fellowship",
-      "url": "https://professional.diabetes.org/research-grants/current-funding-opportunities/postdoctoral-fellowships"
+      "logo": "ada.svg",
+      "award": "Postdoctoral Fellowship"
     },
     {
       "name": "Columbia University New York Nutrition and Obesity Research Center",
-      "logo": "nynorc",
-      "award": "Pilot and Feasibility Award",
-      "url": "https://www.nynorc.cuimc.columbia.edu/funding-opportunities/pilot-and-feasibility-program-obesity"
+      "logo": "nynorc.svg",
+      "award": "Pilot and Feasibility Award"
     },
     {
       "name": "Columbia University Diabetes Research Center",
-      "logo": "columbia-drc",
-      "award": "Mini Pilot Award",
-      "url": "https://www.vagelos.columbia.edu/departments-centers/diabetes-research-center/core-facilities-and-services/translational-biomarker-analysis-diabetes-hormone-metabolites"
+      "logo": "columbia-drc.svg",
+      "award": "Mini Pilot Award"
+    },
+    {
+      "name": "The Russell Berrie Foundation",
+      "logo": "berrie.jpg",
+      "award": "Fellowship in Diabetes Research"
+    },
+    {
+      "name": "The New York Academy of Sciences",
+      "logo": "nyas.png",
+      "award": "Interstellar Initiative Fellowship"
+    },
+    {
+      "name": "CREST",
+      "logo": "crest.svg",
+      "agency": "Japan Science and Technology Agency",
+      "award": "JST CREST Collaborative Fellowship"
     }
   ]
 }

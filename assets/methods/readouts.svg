@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 88 76" stroke="#102943" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none">
+  <title>Bite timing, heartbeats, and glucose over time</title>
+  <path d="M11 12v9m6-9v9m6-9v9m5-9v9m12-9v9m6-9v9m16-9v9m5-9v9m9-9v9"/>
+  <path d="M9 39h7l4-3 3 6 4-14 4 19 4-9 5 1h9l4-3 3 6 4-14 4 19 4-9 4 1h7" stroke="#146ba9"/>
+  <path d="M10 63c10 0 15-1 21-5s12-6 23-2c10 4 14 4 23 4"/>
+  <g stroke="none" fill="#146ba9"><circle cx="10" cy="63" r="3.3"/><circle cx="43" cy="54" r="3.3"/><circle cx="77" cy="60" r="3.3"/></g>
+</svg>

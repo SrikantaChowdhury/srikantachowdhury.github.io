@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 88 76" fill="none" stroke="#102943" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+  <title>Calcium imaging field and activity trace</title>
+  <path d="M12 21V10h12m40 0h12v11M12 36v11h12m40 0h12V36"/>
+  <g stroke="none">
+    <g fill="#a2d4f6"><circle cx="30" cy="21" r="5.8"/><circle cx="46" cy="15" r="3.2"/><circle cx="57" cy="38" r="5.4"/><circle cx="21" cy="33" r="3"/></g>
+    <g fill="#156ca9"><circle cx="34" cy="37" r="4.6"/><circle cx="62" cy="21" r="4.2"/><circle cx="47" cy="28" r="6.1"/></g>
+  </g>
+  <path d="M11 65h11c5 0 3-9 6-9s1 9 10 9h4c5 0 3-17 7-17 4 0 2 17 13 17h15" stroke="#146ba9"/>
+</svg>

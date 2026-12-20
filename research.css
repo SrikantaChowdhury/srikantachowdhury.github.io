@@ -27,3 +27,32 @@
 .projects-page .block{scroll-margin-top:22px}
 @media(max-width:780px){#areas .index a{font-size:17px}}
 @media print{.research-bar{display:none}}
+
+/* Each method pairs a small schematic with the question it addresses. */
+.methods-heading,.method{
+ display:grid;align-items:center;
+ grid-template-columns:clamp(66px,7vw,88px) minmax(0,1fr) 61%;column-gap:2%;
+}
+.methods-heading{padding:0 0 24px}
+.methods-heading h1{grid-column:span 2}
+.methods-heading p{font-size:clamp(18px,1.58vw,21px);letter-spacing:-.015em;font-weight:500;line-height:1.45}
+.method{padding:23px 0;border-top:1px solid var(--line);scroll-margin-top:16px}
+.method img{display:block;width:100%;height:auto}
+.method h2{font-size:clamp(21px,1.9vw,25px);line-height:1.2;letter-spacing:-.023em}
+.method p{font-size:17px;line-height:1.57}
+@media(max-width:980px){
+ .methods-heading,.method{grid-template-columns:64px minmax(0,1fr) 57%}
+ .method h2{font-size:20px}
+}
+@media(max-width:780px){
+ .methods-heading{display:block;padding-bottom:18px}
+ .methods-heading p{margin-top:12px}
+ .method{grid-template-columns:62px 1fr;gap:12px 15px;padding:20px 0}
+ .method h2{font-size:clamp(20px,4vw,23px)}
+ .method p{grid-column:1/-1}
+}
+@media print{
+ .method{break-inside:avoid;padding:10pt 0}
+ .method img{width:44pt}
+ .method p{font-size:11pt}
+}

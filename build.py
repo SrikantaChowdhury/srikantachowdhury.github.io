@@ -86,7 +86,7 @@ summary=paragraphs(s['summary'])
 home_name=s.get('home_name',s['name'])
 identity=e(s['title']) if s['lab'] else e(home_name)+', <span>PhD</span>'
 home=f"""<div class="hero"><div class="wrap split"><div>
-<div class="label">Columbia University Irving Medical Center</div>
+<img class="cuimc" src="assets/cuimc.svg" width="516" height="45" alt="Columbia University Irving Medical Center">
 <h1>{identity}</h1>
 <div class="position">{e(s['role'].split(', Columbia')[0]).replace(', Department','<br>Department')}</div></div>
 <div class="actions"><div class="links">{download}{email}</div><div class="profiles">{profiles}</div></div>
@@ -98,9 +98,11 @@ if not s['lab']:
     home+='<section class="block"><div>'+heading('News')+link('news.html','All news →')+'</div><div>'+news_rows(news[:3],preview=True)+'</div></section>'
     home+='<section class="block">'+heading('Biography')+'<div>'+bio+'</div></section>'
 def funder(item):
-    logo=f'<img class="logo-{e(item["logo"])}" src="assets/{e(item["logo"])}.svg" alt="{e(item["name"])}">'
-    label=f'<span class="funding-mark">{logo}</span>{e(item["award"])}'
-    return '<li>'+link(item['url'],label,markup=True)+'</li>'
+    asset=e(item['logo'])
+    logo=f'<img src="assets/{asset}" alt="{e(item["name"])}" loading="lazy">'
+    agency=f'<span class="agency">{e(item["agency"])}</span>' if item.get('agency') else ''
+    return (f'<li class="logo-{Path(asset).stem}"><div class="funding-mark">{logo}{agency}</div>'
+            f'<span>{e(item["award"])}</span></li>')
 if s.get('funding'):
     home+='<section class="funding" id="funding">'+heading('Funding')+'<ul>'+''.join(map(funder,s['funding']))+'</ul></section>'
 home+='</div>'
@@ -127,9 +129,13 @@ def project_link(theme):
     return f'<a id="{anchor}" href="projects.html#{anchor}">{e(theme["title"])}<span aria-hidden="true">→</span></a>'
 research+=block('Research areas','<div class="index">'+''.join(map(project_link,themes))+'</div>','areas')
 projects='\n'.join(research_section(t) for t in s['research'] if t['id'] not in ('overview','approach'))
-methods=areas['approach']['studies'][0]['body'].split('\n\n')
-approach=block('Identifying cells and mapping circuits',para(methods[0]),'approach')
-approach+=block('Recording and testing circuit function',''.join(map(para,methods[1:])),'recordings')
+def method(item):
+    anchor=e(item['id'])
+    diagram=f'<img src="assets/methods/{anchor}.svg" alt="" width="88" height="76">'
+    return (f'<section class="method" id="{anchor}">{diagram}'
+            f'{heading(item["heading"])}{para(item["body"])}</section>')
+methods=areas['approach']
+approach='<div id="approach">'+''.join(map(method,methods['methods']))+'</div>'
 years=list(dict.fromkeys(x['year'] for x in pubs))
 papers='<div class="years">'+''.join(link('#year-'+str(y),str(y)) for y in years)+'</div>'+note
 papers+=''.join(block(str(y),''.join(map(paper,g)),'year-'+str(y)) for y,g in itertools.groupby(pubs,lambda x:x['year']))
@@ -170,10 +176,9 @@ def page_navigation(active):
     for k in navigation:
         if k!='Research':
             items+=nav_link(k,active)
-        elif in_research:
-            items+='<a class="in-research" href="research.html">Research</a>'
         else:
-            items+=f"""<div class="research-menu"><a href="research.html">Research</a>
+            selected=' class="in-research"' if in_research else ''
+            items+=f"""<div class="research-menu"><a{selected} href="research.html">Research</a>
 <details><summary aria-label="Research menu"><span aria-hidden="true"></span></summary>
 <div class="research-options">{tabs}</div></details></div>"""
     bar=''
@@ -192,17 +197,19 @@ for name,body in pages.items():
     description=e(s.get('descriptions',{}).get(name,s['summary'].split('\n\n')[0]))
     if name!='Home':
         head=f'<h1>{e(name)}</h1>'
+        if name=='Approach':
+            head=f'<div class="methods-heading">{head}{para(methods["intro"])}</div>'
         if name=='CV':
             head=f'<div class="page-title"><h1>Curriculum vitae</h1><div class="links">{open_cv}{download}</div></div>'
         body=f'<div class="wrap inside {name.lower()}-page">{head}{body}</div>'
-    extra_css='<link rel="stylesheet" href="research.css?v=2">' if name in ('Research','Projects','Approach') else ''
-    behavior='<script src="navigation.js" defer></script>' if name not in research_tabs else ''
+    extra_css='<link rel="stylesheet" href="research.css?v=3">' if name in ('Research','Projects','Approach') else ''
+    behavior='<script src="navigation.js?v=2" defer></script>'
     if name=='Research':
-        behavior='<script src="research-links.js"></script>'
+        behavior+='<script src="research-links.js"></script>'
     Path(filename(name)).write_text(f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{display_name}, PhD | {name} · {title}</title><meta name="description" content="{description}">
-<link rel="stylesheet" href="style.css?v=14">{extra_css}{behavior}</head><body>
+<link rel="stylesheet" href="style.css?v=15">{extra_css}{behavior}</head><body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="wrap"><a class="brand" href="index.html" aria-label="{title} home"><span aria-hidden="true">SC</span>{title}</a><nav aria-label="Main">{nav}</nav></header>{bar}
 <main id="main">{body}</main>

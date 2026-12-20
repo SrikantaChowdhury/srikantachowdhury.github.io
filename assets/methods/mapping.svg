@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 88 76" fill="none" stroke="#102943" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+  <title>Axon branching to two target cells</title>
+  <path d="M9 26l11 12L9 50m12-12V21l-7-7m7 7 5-9m-5 26v17l-6 8m6-8 7 8"/>
+  <path d="M24 38h9c14 0 7-20 21-20h4M33 38c14 0 7 20 21 20h4" stroke="#146ba9"/>
+  <path d="M65 11q-7 7 0 14m-3-7h9l7-7m-7 7 7 7M65 51q-7 7 0 14m-3-7h9l7-7m-7 7 7 7"/>
+  <circle cx="21" cy="38" r="7.5" fill="#c3e4fa"/>
+  <circle cx="21" cy="38" r="2.6" fill="#146ba9" stroke="none"/>
+  <g fill="#146ba9" stroke="none"><circle cx="56" cy="18" r="3.6"/><circle cx="56" cy="58" r="3.6"/></g>
+  <g fill="#102943"><circle cx="71" cy="18" r="3.4"/><circle cx="71" cy="58" r="3.4"/></g>
+</svg>
