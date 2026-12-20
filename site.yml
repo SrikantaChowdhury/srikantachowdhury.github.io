@@ -131,7 +131,7 @@
           "id": "recordings",
           "heading": "In vivo imaging",
           "body": "In freely moving mice, we use fiber photometry and calcium imaging to record neuronal activity alongside behavioral and physiological measures.",
-          "diagram": "A calcium signal with two peaks of different amplitudes."
+          "diagram": "Short vertical ticks mark pellet retrieval times above a schematic calcium trace. Each rise begins at a retrieval."
         },
         {
           "id": "manipulation",
@@ -149,8 +149,8 @@
           "id": "readouts",
           "heading": "Behavioral and physiological readouts",
           "body": "We measure how the interval between meals varies with the size of the preceding meal. During stress and recovery, we pair ECG telemetry with continuous glucose monitoring to ask whether heart rate and blood glucose rise and fall together.",
-          "diagram_height": 106,
-          "diagram": "A mouse eats a small pellet held in its forepaws. Three more lie on the floor. The blue ECG and teal blood glucose curves below are schematic and use different time scales."
+          "diagram_height": 137,
+          "diagram": "A mouse sits upright and holds a round food pellet to its mouth. Three more rest on the floor. The blue ECG and teal blood glucose curves below are schematic and use different time scales."
         }
       ]
     }

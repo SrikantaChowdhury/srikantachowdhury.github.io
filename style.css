@@ -55,12 +55,10 @@ footer{background:#eff5fa;border-top:1px solid var(--line)}
 .biography.block{display:flow-root}
 .biography h2{margin-bottom:22px}
 .biography .portrait{
- float:left;position:relative;width:min(28%,248px);aspect-ratio:1;overflow:hidden;
- margin:3px clamp(24px,2.6vw,32px) 14px 0;border-radius:10px;
- background:radial-gradient(ellipse at 42% 38%,#e8f1f8,#bdd1e3 85%);
+ float:left;width:min(28%,248px);aspect-ratio:1;overflow:hidden;
+ margin:3px clamp(24px,2.6vw,32px) 14px 0;background:#fff;border-radius:50%;
 }
-.portrait img{display:block;width:100%;height:auto;transform:translateY(4%);filter:grayscale(1) contrast(1.07)}
-.portrait::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(16,41,67,.20);pointer-events:none}
+.portrait img{display:block;width:106%;margin-left:-3%;height:auto;filter:grayscale(1) contrast(1.07) brightness(.95)}
 .features{grid-template-columns:repeat(3,minmax(0,1fr));gap:3.5%;margin:29px 0 18px}
 article{padding:20px 0;border-top:1px solid var(--line)}
 .features article{border-top:2px solid var(--blue);padding:17px 0 0}
@@ -143,7 +141,7 @@ address{font-style:normal;margin:24px 0;line-height:1.7}
  h3{font-size:20px}
 }
 @media(max-width:560px){
- .biography .portrait{width:36%;margin-right:16px;margin-bottom:5px;border-radius:7px}
+ .biography .portrait{width:36%;margin-right:16px;margin-bottom:5px}
 }
 @media(max-width:515px){
  header.wrap,.research-bar nav.wrap{width:92%}
