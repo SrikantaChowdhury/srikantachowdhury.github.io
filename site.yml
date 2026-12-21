@@ -17,7 +17,7 @@
       "title": "Overview",
       "studies": [
         {
-          "body": "How does the brain anticipate what the body will need?\n\nMany behavioral and physiological responses are anticipatory. We stop eating long before absorbing most of the nutrients in a meal. The heart beats faster, and the liver can release glucose in anticipation of danger. Both responses begin before the muscles require additional fuel. These adaptive responses can also become maladaptive during stress.\n\nI investigate how brainstem circuits integrate negative feedback from the body with predictions learned from experience. I ask how signals from the gut and bloodstream determine when a meal ends. During stress and recovery, I examine how brainstem circuits communicate with peripheral organs, including the heart and liver.\n\nIn mice, I record neural activity alongside behavioral and physiological readouts. By manipulating genetically defined populations of neurons at specific times, I determine when they influence meal size or the body’s response to stress."
+          "body": "How does the brain anticipate what the body will need?\n\nMany behavioral and physiological responses are anticipatory. We stop eating long before absorbing most of the nutrients in a meal. The heart beats faster, and the liver can release glucose in anticipation of danger. Both responses begin before the muscles require additional fuel. These adaptive responses can also become maladaptive during stress.\n\nWe investigate how brainstem circuits integrate negative feedback from the body with predictions learned from experience. We ask how signals from the gut and bloodstream determine when a meal ends. During stress and recovery, we examine how brainstem circuits communicate with peripheral organs, including the heart and liver.\n\nIn mice, we record neural activity alongside behavioral and physiological readouts. By manipulating genetically defined populations of neurons at specific times, we determine when they influence meal size or the body’s response to stress."
         }
       ]
     },
@@ -58,7 +58,7 @@
       "studies": [
         {
           "heading": "Coordinating the heart and liver during stress",
-          "body": "During acute stress, the liver releases glucose into the bloodstream and the heart beats faster. Together, these responses deliver fuel to working muscles to help produce behavioral responses. Our study points to a pathway through the sympathetic nerves that supply the liver. This pathway may allow the brain to mobilize glucose independently of adrenal hormones. We also traced long-range projections from the midbrain to circuits that control sympathetic input to the heart.\n\nI am particularly interested in what happens as the threat passes. Does the signal that slows the heart also tell the liver to release less glucose, or can the brain adjust each response independently?",
+          "body": "During acute stress, the liver releases glucose into the bloodstream and the heart beats faster. Together, these responses deliver fuel to working muscles to help produce behavioral responses. Our study points to a pathway through the sympathetic nerves that supply the liver. This pathway may allow the brain to mobilize glucose independently of adrenal hormones. We also traced long-range projections from the midbrain to circuits that control sympathetic input to the heart.\n\nWe are particularly interested in what happens as the threat passes. Does the signal that slows the heart also tell the liver to release less glucose, or can the brain adjust each response independently?",
           "status": "In preparation"
         }
       ]
@@ -69,11 +69,11 @@
       "studies": [
         {
           "heading": "When does nutrient selectivity emerge?",
-          "body": "Weaning marks a shift from milk to a more varied diet. I am asking when DRN CCK neurons begin to respond differently to sugars, fats, and proteins, and whether the first foods an animal eats shape those responses."
+          "body": "Weaning marks a shift from milk to a more varied diet. We are asking when DRN CCK neurons begin to respond differently to sugars, fats, and proteins, and whether the first foods an animal eats shape those responses."
         },
         {
           "heading": "Which pathways carry signals from the gut?",
-          "body": "A meal rich in sugar and one rich in fat can provide the same number of calories. The gut can distinguish between them. I want to identify the pathways that carry these signals to the dorsal raphe and learn whether they preserve that distinction."
+          "body": "A meal rich in sugar and one rich in fat can provide the same number of calories. The gut can distinguish between them. We want to identify the pathways that carry these signals to the dorsal raphe and learn whether they preserve that distinction."
         },
         {
           "heading": "Which signals from the body wake us?",
@@ -88,7 +88,7 @@
       "studies": [
         {
           "heading": "What sustains wakefulness?",
-          "body": "During my doctoral research, I developed Orexin-Flp mice to distinguish the effects of orexin from those of other chemical messengers released by the same neurons. Activating these neurons increased the total time mice spent awake even in the absence of orexin. Extending individual periods of wakefulness required orexin.",
+          "body": "As part of Sri’s doctoral research, we developed Orexin-Flp mice to distinguish the effects of orexin from those of other chemical messengers released by the same neurons. Activating these neurons increased the total time mice spent awake even in the absence of orexin. Extending individual periods of wakefulness required orexin.",
           "papers": [
             [
               "eLife, 2019",

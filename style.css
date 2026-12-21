@@ -53,7 +53,10 @@ footer{background:#eff5fa;border-top:1px solid var(--line)}
 .section{padding:40px 0}
 /* Align the news year with the first line next to the portrait. */
 .home-news,.biography{--portrait-size:min(29%,290px);--portrait-gap:clamp(24px,2.6vw,32px)}
-.biography p{text-wrap:pretty}
+.biography p{
+ text-align:justify;text-align-last:start;text-wrap:pretty;
+ -webkit-hyphens:auto;hyphens:auto;hyphenate-limit-chars:8 4 4;
+}
 .biography.block{display:flow-root}
 .bio-heading{float:left;width:var(--portrait-size);margin:0 var(--portrait-gap) 14px 0}
 .biography h2{margin-bottom:22px}
