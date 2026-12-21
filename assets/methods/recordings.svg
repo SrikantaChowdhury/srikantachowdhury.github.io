@@ -2,8 +2,8 @@
   <title id="imaging-title">In vivo calcium imaging</title>
   <desc id="imaging-desc">The schematic calcium signal begins to rise before each meal and peaks at the final pellet retrieval. The gray raster shows five retrievals in the first meal and three in the second.</desc>
   <path stroke="#146ba9" stroke-width="3" d="M7 56H13C20 56 21 13 29 13C36 13 32 56 64 56H79C85 56 84 20 91 20C98 20 94 56 123 56H129"/>
-  <g stroke="#898f96" stroke-width="1.55">
-    <path d="M17 65v9 M20 65v9 M23 65v9 M26 65v9 M29 65v9"/>
-    <path d="M85 65v9 M88 65v9 M91 65v9"/>
+  <g stroke="#808890" stroke-width="1.25">
+    <path d="M19.4 62v9 M21.8 62v9 M24.2 62v9 M26.6 62v9 M29 62v9"/>
+    <path d="M86.2 62v9 M88.6 62v9 M91 62v9"/>
   </g>
 </svg>

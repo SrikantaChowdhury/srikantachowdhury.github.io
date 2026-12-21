@@ -189,11 +189,11 @@ address{font-style:normal;margin:24px 0;line-height:1.7}
 }
 /* The research pages share a second level of navigation. */
 nav .in-research{text-decoration:underline}
-.research-bar{background:#fff;border-bottom:1px solid var(--line)}
+.research-bar{background:#fff}
 .research-bar nav{justify-content:flex-end;gap:clamp(22px,3vw,42px)}
 .research-bar a{min-height:43px;font-size:16px;position:relative;color:#365772;font-weight:530}
 .research-bar a[aria-current]{color:var(--blue);font-weight:650;text-decoration:none}
-.research-bar a[aria-current]::after{content:"";position:absolute;inset:auto 0 -1px;height:3px;background:var(--blue)}
+.research-bar a[aria-current]::after{content:"";position:absolute;inset:auto 0 0;height:3px;background:var(--blue)}
 .research-menu,.research-menu summary{display:flex;align-items:center}
 .research-menu{position:relative}
 .research-menu summary{cursor:pointer;list-style:none;justify-content:center;width:30px;min-height:44px;margin-right:-8px;color:var(--ink)}

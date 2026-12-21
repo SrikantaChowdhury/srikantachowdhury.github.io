@@ -138,7 +138,7 @@ research+=block('Research areas','<div class="index">'+''.join(map(project_link,
 projects='\n'.join(research_section(t) for t in s['research'] if t['id'] not in ('overview','approach'))
 def method(item):
     anchor=e(item['id'])
-    diagram=f'<img src="assets/methods/{anchor}.svg?v=11" alt="{e(item["diagram"])}" width="136" height="{item.get("diagram_height",86)}">'
+    diagram=f'<img src="assets/methods/{anchor}.svg?v=12" alt="{e(item["diagram"])}" width="136" height="{item.get("diagram_height",86)}">'
     body=para(item['body']).replace('*ex vivo*','<i lang="la">ex vivo</i>')
     return (f'<section class="method" id="{anchor}">{diagram}'
             f'{heading(item["heading"])}{body}</section>')
@@ -217,7 +217,7 @@ for name,body in pages.items():
     Path(filename(name)).write_text(f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{display_name}, {credentials} | {name} · {title}</title><meta name="description" content="{description}">
-<link rel="stylesheet" href="style.css?v=25">{extra_css}{behavior}</head><body>
+<link rel="stylesheet" href="style.css?v=26">{extra_css}{behavior}</head><body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="wrap"><a class="brand" href="index.html" aria-label="{title} home"><span aria-hidden="true">SC</span>{title}</a><nav aria-label="Main">{nav}</nav></header>{bar}
 <main id="main">{body}</main>
