@@ -83,7 +83,8 @@ download=link(cv_pdf,'Download CV',download=True)
 open_cv=link(cv_pdf,'Open PDF (4 pages)',new_tab=True)
 themes=[section for section in s['research'] if section['id'].startswith('theme-')]
 home_name=s.get('home_name',s['name'])
-identity=e(s['title']) if s['lab'] else e(home_name)+', <span>PhD</span>'
+credentials=e(s['credentials'])
+identity=e(s['title']) if s['lab'] else f'{e(home_name)}, <span>{credentials}</span>'
 position, _, department = s['role'].split(', Columbia')[0].partition(', Department')
 affiliation = f'<span>Department{e(department)}</span>' if department else ''
 home=f"""<div class="hero"><div class="wrap split"><div>
@@ -137,7 +138,7 @@ research+=block('Research areas','<div class="index">'+''.join(map(project_link,
 projects='\n'.join(research_section(t) for t in s['research'] if t['id'] not in ('overview','approach'))
 def method(item):
     anchor=e(item['id'])
-    diagram=f'<img src="assets/methods/{anchor}.svg?v=10" alt="{e(item["diagram"])}" width="136" height="{item.get("diagram_height",86)}">'
+    diagram=f'<img src="assets/methods/{anchor}.svg?v=11" alt="{e(item["diagram"])}" width="136" height="{item.get("diagram_height",86)}">'
     body=para(item['body']).replace('*ex vivo*','<i lang="la">ex vivo</i>')
     return (f'<section class="method" id="{anchor}">{diagram}'
             f'{heading(item["heading"])}{body}</section>')
@@ -194,7 +195,7 @@ def page_navigation(active):
     return items,bar
 copyright_year=datetime.now().year
 footer=f"""<footer><div class="wrap footer-inner">
-<small>© {copyright_year} {e(home_name)}, PhD</small>
+<small>© {copyright_year} {e(home_name)}, {credentials}</small>
 <div class="profiles">{profiles}</div>
 </div></footer>"""
 for name,body in pages.items():
@@ -215,7 +216,7 @@ for name,body in pages.items():
         behavior+='<script src="research-links.js"></script>'
     Path(filename(name)).write_text(f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{display_name}, PhD | {name} · {title}</title><meta name="description" content="{description}">
+<title>{display_name}, {credentials} | {name} · {title}</title><meta name="description" content="{description}">
 <link rel="stylesheet" href="style.css?v=25">{extra_css}{behavior}</head><body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="wrap"><a class="brand" href="index.html" aria-label="{title} home"><span aria-hidden="true">SC</span>{title}</a><nav aria-label="Main">{nav}</nav></header>{bar}

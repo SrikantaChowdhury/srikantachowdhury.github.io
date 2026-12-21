@@ -2,6 +2,7 @@
   "title": "srichowdhury",
   "name": "Sri Chowdhury",
   "home_name": "Srikanta Chowdhury",
+  "credentials": "MS, PhD",
   "role": "Associate Research Scientist, Department of Medicine, Vagelos College of Physicians and Surgeons, Columbia University Irving Medical Center",
   "address": "Department of Medicine, Columbia University Irving Medical Center, 630 West 168th Street, New York, NY 10032",
   "email": "sc4846@cumc.columbia.edu",
@@ -137,7 +138,7 @@
           "id": "recordings",
           "heading": "In vivo imaging",
           "body": "To understand how brain circuits drive behavior and regulate bodily functions in real time, we record neuronal activity in freely moving mice using fiber photometry and calcium imaging alongside continuous behavioral and physiological tracking.",
-          "diagram": "The schematic calcium signal begins to rise before the first pellet retrieval of each meal. Gray ticks below the trace mark seven retrievals in the first meal and four in the second."
+          "diagram": "The schematic calcium signal rises before the first pellet retrieval of each meal and peaks at the last. Gray ticks mark five retrievals in the first meal and three in the second."
         },
         {
           "id": "manipulation",
@@ -157,7 +158,7 @@
   ],
   "join": "",
   "descriptions": {
-    "Home": "Srikanta Chowdhury, PhD, studies how the brain regulates feeding, heart function, blood glucose, arousal, and memory at Columbia University Irving Medical Center.",
+    "Home": "Srikanta Chowdhury, MS, PhD, studies how the brain regulates feeding, heart function, blood glucose, arousal, and memory at Columbia University Irving Medical Center.",
     "Research": "Sri Chowdhury investigates how neural circuits regulate food intake, how the brainstem controls heart function and blood glucose, and how neuromodulators shape arousal and memory.",
     "Publications": "Scientific publications by Sri Chowdhury and colleagues on feeding, sleep, wakefulness, and memory, with links to the original studies.",
     "CV": "View or download Srikanta Chowdhury’s four-page curriculum vitae, including his education, appointments, publications, research funding, and mentoring.",
