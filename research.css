@@ -25,6 +25,9 @@
 #areas .index{grid-auto-rows:auto}
 #areas .index span{color:var(--blue)}
 .projects-page .block{scroll-margin-top:22px}
+@media(min-width:781px){
+ :is(.research-page,.projects-page) .block{column-gap:3%}
+}
 @media(max-width:780px){#areas .index a{font-size:17px}}
 @media print{.research-bar{display:none}}
 

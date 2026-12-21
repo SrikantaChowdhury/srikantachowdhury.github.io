@@ -96,7 +96,9 @@ home=f"""<div class="hero wrap"><div class="split"><div>
 <section class="section"><div class="bar"><h2>Selected publications</h2>{link('publications.html','All publications →')}</div>
 <div class="features">{''.join(paper(x,True) for x in pubs if x['selected'])}</div>{note}</section>"""
 if not s['lab']:
-    home+='<section class="block home-news" id="news"><div>'+heading('News')+link('news.html','All news →')+'</div><div>'+news_rows(news[:3],preview=True)+'</div></section>'
+    home+=f'''<section class="block home-news" id="news">{heading('News')}
+<div>{news_rows(news[:3],preview=True)}
+<div class="all-news">{link('news.html','All news →')}</div></div></section>'''
     home+=f"""<section class="block biography" id="biography">
 <h2>Biography</h2>
 <span class="portrait"><img src="assets/sri-portrait.webp" alt="{e(home_name)}" width="1254" height="1254" decoding="async"></span>
@@ -135,9 +137,10 @@ research+=block('Research areas','<div class="index">'+''.join(map(project_link,
 projects='\n'.join(research_section(t) for t in s['research'] if t['id'] not in ('overview','approach'))
 def method(item):
     anchor=e(item['id'])
-    diagram=f'<img src="assets/methods/{anchor}.svg?v=8" alt="{e(item["diagram"])}" width="136" height="{item.get("diagram_height",86)}">'
+    diagram=f'<img src="assets/methods/{anchor}.svg?v=9" alt="{e(item["diagram"])}" width="136" height="{item.get("diagram_height",86)}">'
+    body=para(item['body']).replace('*ex vivo*','<i lang="la">ex vivo</i>')
     return (f'<section class="method" id="{anchor}">{diagram}'
-            f'{heading(item["heading"])}{para(item["body"])}</section>')
+            f'{heading(item["heading"])}{body}</section>')
 methods=areas['approach']
 approach='<div id="approach">'+''.join(map(method,methods['methods']))+'</div>'
 years=list(dict.fromkeys(x['year'] for x in pubs))
@@ -204,7 +207,7 @@ for name,body in pages.items():
         if name=='CV':
             head=f'<div class="page-title"><h1>Curriculum vitae</h1><div class="links">{open_cv}{download}</div></div>'
         body=f'<div class="wrap inside {name.lower()}-page">{head}{body}</div>'
-    extra_css='<link rel="stylesheet" href="research.css?v=5">' if name in ('Research','Projects','Approach') else ''
+    extra_css='<link rel="stylesheet" href="research.css?v=6">' if name in ('Research','Projects','Approach') else ''
     behavior='<script src="navigation.js?v=2" defer></script>'
     if name in ('Home','News'):
         behavior+='<script src="news.js" defer></script>'
@@ -213,7 +216,7 @@ for name,body in pages.items():
     Path(filename(name)).write_text(f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{display_name}, PhD | {name} · {title}</title><meta name="description" content="{description}">
-<link rel="stylesheet" href="style.css?v=23">{extra_css}{behavior}</head><body>
+<link rel="stylesheet" href="style.css?v=24">{extra_css}{behavior}</head><body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="wrap"><a class="brand" href="index.html" aria-label="{title} home"><span aria-hidden="true">SC</span>{title}</a><nav aria-label="Main">{nav}</nav></header>{bar}
 <main id="main">{body}</main>

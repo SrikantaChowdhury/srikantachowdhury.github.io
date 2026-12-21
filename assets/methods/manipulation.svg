@@ -1,16 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 136 86" fill="none" stroke-linecap="round" stroke-linejoin="round">
-  <title>Selective optical stimulation</title>
-  <desc>An optical fiber illuminates a neuron that projects to a second cell.</desc>
-  <path d="M19 25h14l16 49H3Z" fill="#d9effe"/>
-  <path d="M19 5v20h14V5M15 25h22" stroke="#102943" stroke-width="3.2"/>
-  <path d="M26 32v9m-7-9-3 8m17-8 3 8" stroke="#146ba9" stroke-width="2.7"/>
-  <g transform="translate(26 60)">
-    <path fill="#146ba9" d="M-10 0a10 10 0 0 1 18.2-5.72Q11-1.35 17-1.35v2.7Q11 1.35 8.2 5.72A10 10 0 0 1-10 0Z"/>
-    <circle r="4.5" fill="#fff"/>
-  </g>
-  <path d="M42 60H91Q98 60 108 54.2M91 60Q98 60 108 65.8" stroke="#146ba9" stroke-width="2.7"/>
-  <g transform="translate(120 60)">
-    <circle r="10" fill="#146ba9"/>
-    <circle r="4.5" fill="#fff"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 136 86" fill="none" stroke-linecap="round" stroke-linejoin="round" role="img" aria-labelledby="light-title light-desc">
+  <title id="light-title">Optical stimulation of a neuronal population</title>
+  <desc id="light-desc">A single optical fiber illuminates three targeted neurons in the same field.</desc>
+  <path d="M60 23H76L126 78H10Z" fill="#d9effe"/>
+  <path d="M61 5V23H75V5M57 23H79" stroke="#102943" stroke-width="3.2"/>
+  <path d="M68 30v9m-9-9-6 9m24-9 6 9" stroke="#146ba9" stroke-width="2.7"/>
+  <g stroke="#146ba9" stroke-width="5.5" fill="#fff">
+    <circle cx="42" cy="65" r="7.25"/>
+    <circle cx="68" cy="55" r="7.25"/>
+    <circle cx="94" cy="65" r="7.25"/>
   </g>
 </svg>
