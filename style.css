@@ -26,10 +26,8 @@ nav{font-size:19px;gap:clamp(36px,3.8vw,52px);line-height:1.3}
 nav a{display:flex;align-items:center;min-height:44px;color:var(--ink);font-weight:550;white-space:nowrap;text-underline-offset:.4em}
 nav a:hover,nav [aria-current],nav .in-research{color:var(--blue);text-decoration-thickness:2px;text-underline-offset:.4em}
 footer{background:#eff5fa;border-top:1px solid var(--line)}
-.footer-inner{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px 28px;padding-block:20px}
-.footer-inner small{color:var(--ink);font-size:16px;font-weight:500}
-.footer-inner .profiles{font-size:16px;gap:22px}
-.footer-inner a{display:inline-block;padding-block:8px}
+.footer-inner{padding-block:20px;line-height:1.45}
+.footer-inner small{color:var(--ink);font-size:clamp(14px,3.8vw,16px)}
 .profiles{font-size:15px;gap:18px}
 .links{gap:14px;align-items:flex-start;flex-direction:column}
 .links a[download]{background:var(--ink);color:white;padding:10px 17px;border-radius:5px;font-weight:600}
@@ -38,7 +36,7 @@ footer{background:#eff5fa;border-top:1px solid var(--line)}
 .split{grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:24px;padding:17px 0}
 .label{font-size:12px;text-transform:uppercase;letter-spacing:.105em;font-weight:670;color:var(--blue)}
 .cuimc{display:block;width:min(323px,100%);height:auto}
-.hero a,.hero .out,.hero h1 span{color:var(--sky)}
+.hero a,.hero .out{color:var(--sky)}
 .hero h1{font-size:min(3.65vw,44px);line-height:1.1;margin:9px 0 6px;white-space:nowrap}
 .position{font-size:18px;line-height:1.45;color:white;font-weight:550}
 .position span{display:block;text-wrap:balance;color:#e0eef9;font-size:16px;font-weight:400}
@@ -184,10 +182,6 @@ address{font-style:normal;margin:24px 0;line-height:1.7}
  .cv-page .links{font-size:14px;gap:10px 18px}
  .cv-page .links a[download]{padding:8px 12px}
 }
-@media(max-width:570px){
- .footer-inner{flex-direction:column;align-items:flex-start;gap:0;padding-block:20px 14px}
- .footer-inner small,.footer-inner .profiles{font-size:15px}
-}
 /* The research pages share a second level of navigation. */
 nav .in-research{text-decoration:underline}
 .research-bar{background:#fff}
@@ -217,32 +211,25 @@ nav .in-research{text-decoration:underline}
  .research-options a{font-size:14px}
 }
 
-/* Keep the funders' original artwork, with a shared baseline for captions. */
-.funding{border-top:1px solid var(--line);padding:32px 0 42px}
-.funding ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:38px 3%;list-style:none;margin:24px 0 0;padding:0}
-.funding li{text-align:center;font-size:16px;line-height:1.4;color:var(--muted);text-wrap:balance}
-.funding-mark{display:flex;flex-direction:column;justify-content:center;align-items:center;height:88px;margin-bottom:14px}
-.funding img{display:block;height:auto;max-width:98%}
-.logo-ada img{width:182px}
-.logo-nynorc img{width:250px}
-.logo-columbia-drc img{width:242px}
-.logo-berrie img{width:282px;max-width:110%}
-.logo-nyas img{width:216px}
-.logo-crest img{width:224px}
-.agency{font-size:13px;font-weight:600;letter-spacing:-.012em;line-height:1.25;color:var(--ink);margin-top:10px}
-@media(max-width:950px){
- .funding li{font-size:15px}
- .funding ul{gap:26px 3%}
- .funding-mark{height:76px;margin-bottom:10px}
- .logo-ada img{max-width:75%}
- .logo-nyas img{max-width:88%}
+/* Size each wordmark for its proportions and built-in whitespace. */
+.funding{border-top:1px solid var(--line);padding:34px 0 42px}
+.funding ul{
+ display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+ gap:clamp(20px,2.5vw,32px) 3%;list-style:none;margin:26px 0 0;padding:0;
 }
+.funding li{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.funding img{display:block;height:auto;max-width:92%}
+.logo-ada img{width:188px;max-width:76%}
+.logo-nynorc img,.logo-columbia-drc img{width:244px}
+.logo-berrie img{width:280px;max-width:100%}
+.logo-nyas img{width:208px;max-width:82%}
+.logo-crest img{width:205px;max-width:84%}
+.funding .agency{margin-top:9px;line-height:1.25;font-size:13px;font-weight:550;letter-spacing:-.012em;text-wrap:balance}
 @media(max-width:820px){
- .funding ul{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .funding ul{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:28px}
 }
-@media(max-width:570px){
- .funding{padding:26px 0 30px}
- .funding ul{grid-template-columns:1fr;gap:32px}
- .funding-mark{height:auto;margin-bottom:12px}
- .logo-berrie .funding-mark{margin:-14px 0 -2px}
+@media(max-width:500px){
+ .funding{padding:26px 0 36px}
+ .funding ul{grid-template-columns:1fr;gap:30px;margin-top:24px}
+ .logo-berrie{margin-block:-16px}
 }

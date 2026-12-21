@@ -90,7 +90,7 @@ open_cv=link(cv_pdf,'Open PDF (4 pages)',new_tab=True)
 themes=[section for section in s['research'] if section['id'].startswith('theme-')]
 home_name=s.get('home_name',s['name'])
 credentials=e(s['credentials'])
-identity=e(s['title']) if s['lab'] else f'{e(home_name)}, <span>{credentials}</span>'
+identity=e(s['title']) if s['lab'] else f'{e(home_name)}, {credentials}'
 position, _, department = s['role'].split(', Columbia')[0].partition(', Department')
 affiliation = f'<span>Department{e(department)}</span>' if department else ''
 home=f"""<div class="hero"><div class="wrap split"><div>
@@ -114,8 +114,7 @@ def funder(item):
     asset=e(item['logo'])
     logo=f'<img src="assets/{asset}" alt="{e(item["name"])}" loading="lazy">'
     agency=f'<span class="agency">{e(item["agency"])}</span>' if item.get('agency') else ''
-    return (f'<li class="logo-{Path(asset).stem}"><div class="funding-mark">{logo}{agency}</div>'
-            f'<span>{e(item["award"])}</span></li>')
+    return f'<li class="logo-{Path(asset).stem}">{logo}{agency}</li>'
 if s.get('funding'):
     home+='<section class="funding" id="funding">'+heading('Funding')+'<ul>'+''.join(map(funder,s['funding']))+'</ul></section>'
 home+='</div>'
@@ -201,7 +200,7 @@ def page_navigation(active):
     return items,bar
 copyright_year=datetime.now().year
 footer=f"""<footer><div class="wrap footer-inner">
-<small><b>© {copyright_year} {e(home_name)}</b></small>
+<small><b>© {copyright_year} {e(home_name)}, MS PhD</b></small>
 </div></footer>"""
 for name,body in pages.items():
     nav,bar=page_navigation(name)
@@ -222,7 +221,7 @@ for name,body in pages.items():
     Path(filename(name)).write_text(f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{display_name}, {credentials} | {name} · {title}</title><meta name="description" content="{description}">
-<link rel="stylesheet" href="style.css?v=28">{extra_css}{behavior}</head><body>
+<link rel="stylesheet" href="style.css?v=29">{extra_css}{behavior}</head><body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="wrap"><a class="brand" href="index.html" aria-label="{title} home"><span aria-hidden="true">SC</span>{title}</a><nav aria-label="Main">{nav}</nav></header>{bar}
 <main id="main">{body}</main>
