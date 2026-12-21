@@ -38,7 +38,7 @@
         },
         {
           "heading": "What the brain expects from a meal",
-          "body": "DRN CCK neurons respond even before the first bite. Once mice learn that a cue predicts food, the cue alone evokes a response. We also see a weaker response to a familiar food that provides no calories. I am testing whether mice learn to anticipate a food’s energy content and use that information to adjust meal size.",
+          "body": "DRN CCK neurons track individual bites during a meal, yet their activity ramps up before consumption even begins. Once mice learn that a cue predicts food, the cue alone is sufficient to activate these neurons. Conversely, neural responses to non-caloric food diminish as its lack of caloric value becomes familiar. We are now testing whether mice learn to anticipate a food’s energy content and use this predictive signal to calibrate meal size.",
           "status": "In preparation"
         },
         {
