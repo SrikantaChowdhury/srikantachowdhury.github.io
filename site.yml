@@ -208,14 +208,14 @@
       "award": "Pilot and Feasibility Award"
     },
     {
-      "name": "Columbia University Diabetes Research Center",
-      "logo": "columbia-drc.svg",
-      "award": "Mini Pilot Award"
-    },
-    {
       "name": "The Russell Berrie Foundation",
       "logo": "berrie.jpg",
       "award": "Fellowship in Diabetes Research"
+    },
+    {
+      "name": "Columbia University Diabetes Research Center",
+      "logo": "columbia-drc.svg",
+      "award": "Mini Pilot Award"
     },
     {
       "name": "The New York Academy of Sciences",

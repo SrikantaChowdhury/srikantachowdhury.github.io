@@ -211,25 +211,30 @@ nav .in-research{text-decoration:underline}
  .research-options a{font-size:14px}
 }
 
-/* Size each wordmark for its proportions and built-in whitespace. */
+/* Keep all six funders on one line when the lettering has room. */
 .funding{border-top:1px solid var(--line);padding:34px 0 42px}
 .funding ul{
- display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
- gap:clamp(20px,2.5vw,32px) 3%;list-style:none;margin:26px 0 0;padding:0;
+ display:grid;grid-template-columns:.88fr 1.18fr 1fr 1.18fr .98fr .94fr;
+ gap:24px 2.4%;list-style:none;margin:26px 0 0;padding:0;
 }
-.funding li{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
-.funding img{display:block;height:auto;max-width:92%}
-.logo-ada img{width:188px;max-width:76%}
-.logo-nynorc img,.logo-columbia-drc img{width:244px}
-.logo-berrie img{width:280px;max-width:100%}
-.logo-nyas img{width:208px;max-width:82%}
-.logo-crest img{width:205px;max-width:84%}
-.funding .agency{margin-top:9px;line-height:1.25;font-size:13px;font-weight:550;letter-spacing:-.012em;text-wrap:balance}
-@media(max-width:820px){
- .funding ul{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:28px}
+.funding li{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:0;text-align:center}
+.funding img{display:block;width:100%;height:auto}
+/* The Berrie artwork has white space on both sides. */
+.logo-berrie img{width:124%}
+.funding .agency{margin-top:7px;line-height:1.2;font-size:12px;font-weight:550;letter-spacing:-.012em;text-wrap:balance}
+@media(max-width:1023px){
+ .funding ul{grid-template-columns:repeat(3,minmax(0,1fr));column-gap:4%}
+ .funding img{max-width:244px}
+ .logo-ada img{width:78%;max-width:188px}
+ .logo-berrie img{width:106%;max-width:280px}
+ .logo-nyas img{width:86%;max-width:208px}
+ .logo-crest img{width:85%;max-width:205px}
+}
+@media(max-width:680px){
+ .funding{padding:26px 0 34px}
+ .funding ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 6%;margin-top:24px}
 }
 @media(max-width:500px){
- .funding{padding:26px 0 36px}
- .funding ul{grid-template-columns:1fr;gap:30px;margin-top:24px}
- .logo-berrie{margin-block:-16px}
+ .funding .agency{font-size:11px}
+ .logo-berrie img{width:115%}
 }

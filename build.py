@@ -223,7 +223,7 @@ for name,body in pages.items():
     Path(filename(name)).write_text(f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{display_name}, {credentials} | {name} · {title}</title><meta name="description" content="{description}">
-<link rel="stylesheet" href="style.css?v=30">{extra_css}{behavior}</head><body>
+<link rel="stylesheet" href="style.css?v=31">{extra_css}{behavior}</head><body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="wrap"><a class="brand" href="index.html" aria-label="{title} home"><span aria-hidden="true">SC</span>{title}</a><nav aria-label="Main">{nav}</nav></header>{bar}
 <main id="main">{body}</main>
