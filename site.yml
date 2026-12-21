@@ -6,6 +6,7 @@
   "role": "Associate Research Scientist, Department of Medicine, Vagelos College of Physicians and Surgeons, Columbia University Irving Medical Center",
   "address": "Department of Medicine, Columbia University Irving Medical Center, 630 West 168th Street, New York, NY 10032",
   "email": "sc4846@cumc.columbia.edu",
+  "contact_email": "sc4846@columbia.edu",
   "scholar": "https://scholar.google.com/citations?hl=en&user=xzMPqM0AAAAJ",
   "orcid": "https://orcid.org/0000-0002-2216-5960",
   "pubmed": "",
@@ -149,7 +150,7 @@
         {
           "id": "readouts",
           "heading": "Behavioral and physiological readouts",
-          "body": "We measure how the interval between meals varies with the size of the preceding meal. During stress and recovery, we pair ECG telemetry with continuous glucose monitoring to ask whether heart rate and blood glucose rise and fall together.",
+          "body": "We measure behavior and organ physiology at high resolution. In feeding experiments, we record the timing of individual bites and licks. In cue-reward paradigms, we separate what an animal anticipates from what it ingests. During stress and recovery, we pair ECG telemetry with continuous glucose monitoring to ask whether heart rate and blood glucose rise and fall together.",
           "diagram_height": 137,
           "diagram": "A seated mouse holds a pellet to its mouth. Three more pellets lie close together on the floor. The blue ECG and teal blood glucose curves below are schematic and use different time scales."
         }

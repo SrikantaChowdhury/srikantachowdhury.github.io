@@ -80,7 +80,9 @@ def news_rows(items, *, preview=False):
         out.append(f'<section class="{layout}" id="year-{year}">{label}<div>{stories}</div></section>')
     return ''.join(out)
 news=read('news')
-email=link('mailto:'+s['email'] if s['email'] else '',s['email'])
+def email_link(address):
+    return link('mailto:'+address,address) if address else ''
+email=email_link(s['email'])
 profiles=''.join(link(s[k],t) for k,t in [('scholar','Google Scholar'),('orcid','ORCID'),('pubmed','PubMed')] if s[k])
 bio=paragraphs(s['bio'])
 note='<small>* Equal contribution.</small>'
@@ -162,7 +164,7 @@ maps='https://www.google.com/maps/search/?api=1&query='+quote_plus(street+', '+c
 map_image=f'<img src="campus.svg" width="600" height="400" alt="{e(s["map_alt"])}">'
 contact=f"""<div class="contact">
   <div class="contact-info">
-    {email}
+    {email_link(s.get('contact_email',s['email']))}
     <address><strong>{e(department)}</strong><br>{e(institution)}<br>{e(street)}<br>{e(city)}</address>
     <div class="map-links">{link(maps,'Google Maps')}{link(s['campus_map'],'CUIMC campus map')}</div>
   </div>
@@ -200,7 +202,7 @@ def page_navigation(active):
     return items,bar
 copyright_year=datetime.now().year
 footer=f"""<footer><div class="wrap footer-inner">
-<small><b>© {copyright_year} {e(home_name)}, MS PhD</b></small>
+<small><b>© {copyright_year} {e(home_name)}</b></small>
 </div></footer>"""
 for name,body in pages.items():
     nav,bar=page_navigation(name)
@@ -221,7 +223,7 @@ for name,body in pages.items():
     Path(filename(name)).write_text(f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{display_name}, {credentials} | {name} · {title}</title><meta name="description" content="{description}">
-<link rel="stylesheet" href="style.css?v=29">{extra_css}{behavior}</head><body>
+<link rel="stylesheet" href="style.css?v=30">{extra_css}{behavior}</head><body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="wrap"><a class="brand" href="index.html" aria-label="{title} home"><span aria-hidden="true">SC</span>{title}</a><nav aria-label="Main">{nav}</nav></header>{bar}
 <main id="main">{body}</main>
