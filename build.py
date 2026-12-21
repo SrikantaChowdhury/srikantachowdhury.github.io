@@ -1,5 +1,5 @@
 """Build the static site with Python 3. Data uses the JSON subset of YAML."""
-import json, itertools
+import json, itertools, re
 from pathlib import Path
 from urllib.parse import quote_plus
 from html import escape as e
@@ -39,6 +39,11 @@ def paper(x,featured=False):
     if featured:
         journal=source.split('.')[0].split(',')[0]
         return f'<article><div class="label">{journal} &nbsp; / &nbsp; {x["year"]}</div><h3>{title}</h3><div class="authors">{authors}.</div></article>'
+    # Journal citations start with the journal name followed by a period or
+    # comma and the year. Skip status lines and multipart book references.
+    journal=re.fullmatch(r'([^;]+?)([.,]\s+\d{4}\b.*)',parts[2])
+    if journal:
+        source=f'<cite>{e(journal[1])}</cite>{e(journal[2])}'
     identifier=link(url,'doi:'+doi) if doi else ''
     return f'<article><h3>{title}</h3><div class="authors">{authors}.</div><div class="source">{source} {identifier}</div></article>'
 def rows(items):
