@@ -195,7 +195,7 @@ def page_navigation(active):
     return items,bar
 copyright_year=datetime.now().year
 footer=f"""<footer><div class="wrap footer-inner">
-<small>© {copyright_year} {e(home_name)}, {credentials}</small>
+<small><b>© {copyright_year} {e(home_name)}</b></small>
 <div class="profiles">{profiles}</div>
 </div></footer>"""
 for name,body in pages.items():
