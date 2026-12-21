@@ -66,17 +66,17 @@
   },
   {
     "date": "Feb 5, 2025",
-    "text": "Cell published “Brainstem neuropeptidergic neurons link a neurohumoral axis to satiation.”",
+    "text": "*Cell* published “Brainstem neuropeptidergic neurons link a neurohumoral axis to satiation.”",
     "label": "Brainstem neuropeptidergic neurons link a neurohumoral axis to satiation",
     "url": "https://doi.org/10.1016/j.cell.2025.01.018",
-    "headline": "Cell paper on satiation"
+    "headline": "*Cell* paper on satiation"
   },
   {
     "date": "Feb 5, 2025",
     "text": "Columbia featured Sri’s research in “These Neurons Send Order to Stop Eating.”",
     "label": "These Neurons Send Order to Stop Eating",
     "url": "https://www.cuimc.columbia.edu/news/these-neurons-tell-mice-stop-eating",
-    "headline": "Columbia highlights Cell study"
+    "headline": "Columbia highlights *Cell* study"
   },
   {
     "date": "2024",
@@ -95,7 +95,7 @@
   },
   {
     "date": "2023",
-    "text": "Experimental Hematology published a study of markers of COVID-19 severity in Bangladesh.",
+    "text": "*Experimental Hematology* published a study of markers of COVID-19 severity in Bangladesh.",
     "label": "markers of COVID-19 severity",
     "url": "https://doi.org/10.1016/j.exphem.2022.11.006",
     "headline": "COVID-19 severity markers"
@@ -112,7 +112,7 @@
   },
   {
     "date": "2022",
-    "text": "Frontiers in Neuroscience published a study of VTA GABA and dorsal raphe serotonin neurons.",
+    "text": "*Frontiers in Neuroscience* published a study of VTA GABA and dorsal raphe serotonin neurons.",
     "label": "VTA GABA and dorsal raphe serotonin neurons",
     "url": "https://doi.org/10.3389/fnins.2022.877054",
     "headline": "GABA and serotonin circuits"
@@ -126,7 +126,7 @@
   },
   {
     "date": "2021",
-    "text": "Current Biology published a study of dorsal raphe serotonin neurons in decision making.",
+    "text": "*Current Biology* published a study of dorsal raphe serotonin neurons in decision making.",
     "label": "dorsal raphe serotonin neurons in decision making",
     "url": "https://doi.org/10.1016/j.cub.2021.03.048",
     "headline": "Serotonin and decision making"
@@ -138,7 +138,7 @@
   },
   {
     "date": "Nov 2020",
-    "text": "Science Advances published a study of how CRF neurons regulate wakefulness.",
+    "text": "*Science Advances* published a study of how CRF neurons regulate wakefulness.",
     "label": "how CRF neurons regulate wakefulness",
     "url": "https://doi.org/10.1126/sciadv.abd0384",
     "headline": "Wakefulness and CRF neurons"
@@ -150,21 +150,21 @@
   },
   {
     "date": "Sep 2019",
-    "text": "Science published a study of how MCH neurons promote forgetting during REM sleep.",
+    "text": "*Science* published a study of how MCH neurons promote forgetting during REM sleep.",
     "label": "how MCH neurons promote forgetting during REM sleep",
     "url": "https://doi.org/10.1126/science.aax9238",
     "headline": "REM sleep and forgetting"
   },
   {
     "date": "Jun 2019",
-    "text": "An eLife study showed how VTA GABA neurons regulate non-REM sleep.",
+    "text": "An *eLife* study showed how VTA GABA neurons regulate non-REM sleep.",
     "label": "VTA GABA neurons regulate non-REM sleep",
     "url": "https://doi.org/10.7554/eLife.44928",
     "headline": "GABA neurons and sleep"
   },
   {
     "date": "Jun 2019",
-    "text": "An eLife study used Orexin-Flp mice to show how orexin sustains wakefulness.",
+    "text": "An *eLife* study used Orexin-Flp mice to show how orexin sustains wakefulness.",
     "label": "Orexin-Flp mice",
     "url": "https://doi.org/10.7554/eLife.44927",
     "headline": "Orexin and wakefulness"
