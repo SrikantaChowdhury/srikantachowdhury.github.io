@@ -1,12 +1,20 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 136 86" fill="none" stroke-linecap="round" stroke-linejoin="round" role="img" aria-labelledby="light-title light-desc">
   <title id="light-title">Optical stimulation of a neuronal population</title>
-  <desc id="light-desc">A single optical fiber illuminates three targeted neurons in the same field.</desc>
-  <path d="M60 23H76L126 78H10Z" fill="#d9effe"/>
-  <path d="M61 5V23H75V5M57 23H79" stroke="#102943" stroke-width="3.2"/>
-  <path d="M68 30v9m-9-9-6 9m24-9 6 9" stroke="#146ba9" stroke-width="2.7"/>
-  <g stroke="#146ba9" stroke-width="5.5" fill="#fff">
-    <circle cx="42" cy="65" r="7.25"/>
-    <circle cx="68" cy="55" r="7.25"/>
-    <circle cx="94" cy="65" r="7.25"/>
+  <desc id="light-desc">A narrow cone of light illuminates three closely spaced cell bodies. Each neuron extends its own branching axon.</desc>
+  <path d="M42 21H56L79 80H19Z" fill="#d9effe"/>
+  <path d="M42 4V21H56V4M38 21H60" stroke="#102943" stroke-width="3.2"/>
+  <defs>
+    <g id="cell">
+      <path fill="#146ba9" d="M-9 0a9 9 0 0 1 16.4-5.1Q10-1.3 15-1.3V1.3Q10 1.3 7.4 5.1A9 9 0 0 1-9 0Z"/>
+      <circle r="4" fill="white"/>
+    </g>
+  </defs>
+  <use href="#cell" x="44" y="40"/>
+  <use href="#cell" x="59" y="55"/>
+  <use href="#cell" x="41" y="69"/>
+  <g stroke="#146ba9" stroke-width="2.6">
+    <path d="M58 40C73 40 75 33 90 33Q97 33 107 27M90 33Q97 33 107 39"/>
+    <path d="M73 55H103Q110 55 120 49M103 55Q110 55 120 61"/>
+    <path d="M55 69C70 69 73 75 88 75Q95 75 105 69M88 75Q95 75 105 81"/>
   </g>
 </svg>

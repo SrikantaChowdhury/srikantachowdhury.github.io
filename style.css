@@ -33,9 +33,9 @@ footer{background:#eff5fa;border-top:1px solid var(--line)}
 .profiles{font-size:15px;gap:18px}
 .links{gap:14px;align-items:flex-start;flex-direction:column}
 .links a[download]{background:var(--ink);color:white;padding:10px 17px;border-radius:5px;font-weight:600}
-.hero{background:#112f4d;color:white;border-radius:6px}
+.hero{background:#112f4d;color:white}
 .split,.block,.features,.row,.contact{display:grid}
-.split{grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:24px;padding:17px clamp(20px,2.5vw,32px)}
+.split{grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:24px;padding:17px 0}
 .label{font-size:12px;text-transform:uppercase;letter-spacing:.105em;font-weight:670;color:var(--blue)}
 .cuimc{display:block;width:min(323px,100%);height:auto}
 .hero a,.hero .out,.hero h1 span{color:var(--sky)}
@@ -55,10 +55,12 @@ footer{background:#eff5fa;border-top:1px solid var(--line)}
 .home-news,.biography{--portrait-size:min(29%,290px);--portrait-gap:clamp(24px,2.6vw,32px)}
 .biography p{text-wrap:pretty}
 .biography.block{display:flow-root}
+.bio-heading{float:left;width:var(--portrait-size);margin:0 var(--portrait-gap) 14px 0}
 .biography h2{margin-bottom:22px}
+.bio-copy{padding-top:clamp(2px,calc(1.3vw - 11px),6px)}
 .biography .portrait{
- float:left;width:var(--portrait-size);aspect-ratio:1;overflow:hidden;
- margin:3px var(--portrait-gap) 14px 0;background:#f2f3f4;border-radius:50%;
+ display:block;width:100%;aspect-ratio:1;overflow:hidden;
+ background:#f2f3f4;border-radius:50%;
 }
 .portrait img{
  display:block;width:106%;margin-left:-3%;height:auto;filter:grayscale(1) contrast(1.07) brightness(.95);
@@ -88,7 +90,7 @@ main>.wrap>.block:last-child{padding-bottom:52px}
 .all-news{text-align:right;margin-top:15px;font-size:16px}
 .news-page .block{grid-template-columns:10% minmax(0,1fr);gap:3%}
 .news-page .block>div{max-width:none}
-.news-preview{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(16px,1.75vw,22px)}
+.news-preview{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(34px,calc(12vw - 96px),56px)}
 .news-preview+.news-preview{border-top:1px solid var(--line);padding-top:20px;margin-top:20px}
 .news-preview h3{color:var(--blue);margin:0;font-size:20px;line-height:1.46}
 .news-page .years{margin-bottom:28px}
@@ -130,7 +132,7 @@ address{font-style:normal;margin:24px 0;line-height:1.7}
  .contact{gap:3%;grid-template-columns:minmax(0,43%) minmax(0,1fr)}
 }
 @media(max-width:880px){
- .split{grid-template-columns:1fr;gap:12px;padding:16px 20px}
+ .split{grid-template-columns:1fr;gap:12px;padding:16px 0}
  .actions{border:0;padding:0}
  .hero h1{font-size:min(6.45vw,36px)}
  .hero .links{flex-direction:row;align-items:center;gap:10px 18px}
@@ -150,7 +152,8 @@ address{font-style:normal;margin:24px 0;line-height:1.7}
  .features,.contact{gap:26px}
  .biography h2{margin-bottom:18px}
  .home-news,.biography{--portrait-size:min(40%,204px);--portrait-gap:22px}
- .biography .portrait{margin-bottom:6px}
+ .bio-heading{margin-bottom:6px}
+ .bio-copy{padding-top:4px}
  .section{padding:32px 0}
  .inside{padding:19px 0 32px}
  .block,:is(.publications-page,.news-page) .block{padding:26px 0}
@@ -172,8 +175,7 @@ address{font-style:normal;margin:24px 0;line-height:1.7}
  header nav{font-size:17px;letter-spacing:-.015em}
  .position{font-size:17px}
  .hero .links,.hero .profiles{font-size:14px}
- .hero.wrap{width:92%}
- .split{padding:15px 14px}
+ .split{padding:15px 0}
  .cuimc{width:min(68vw,256px)}.hero h1{font-size:6.5vw;margin:8px 0 5px}
  .hero .links a[download]{padding:6px 10px}
  .hero .links{gap:6px 12px}
